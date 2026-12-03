@@ -87,9 +87,30 @@
     .watermark-bg img {
       width: min(460px, 65vw);
       height: auto;
-      opacity: 0.035;
+      opacity: 0.04;
       filter: grayscale(20%);
       user-select: none;
+    }
+
+    /* Velo luminoso y tarjetas cristal claro para Portada (01) y Despedida (14) */
+    .hero-light-veil {
+      background: linear-gradient(180deg, rgba(248, 251, 255, 0.72) 0%, rgba(255, 255, 255, 0.80) 55%, rgba(238, 246, 255, 0.86) 100%);
+    }
+    .hero-glass-card {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(10, 46, 92, 0.14);
+      box-shadow: 0 18px 42px rgba(6, 31, 62, 0.12);
+    }
+
+    /* Pulso sutil para el botón +5 min al habilitarse en el minuto 10 */
+    @keyframes plusFivePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+    }
+    .pulse-amber {
+      animation: plusFivePulse 1.8s infinite;
     }
 
     /* Encuadre inteligente para evidencias verticales (foto1..foto9) y horizontal (foto10) */
@@ -140,9 +161,80 @@
 
       <!-- Mini logos institucionales en barra superior -->
       <div class="hidden md:flex items-center gap-1.5 shrink-0 pr-1 border-r border-slate-200">
-        <div data-slot="logo-bg-header" class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
-        <div data-slot="logo-alcaldia-header" class="w-8 h-8 rounded-lg bg-black border border-slate-300 flex items-center justify-center overflow-hidden p-0.5"></div>
+        <div data-slot="logo-bg-header" class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
+        <div data-slot="logo-alcaldia-header" class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
       </div>
+
+      <span id="topCounter" class="px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
+      <h1 id="topTitle" class="text-xs sm:text-sm md:text-base font-extrabold text-[#0B3B66] truncate">Hoja de Presentación</h1>
+    </div>
+
+    <!-- Derecha: Temporizador 15 min + Estado Archivos (16) + Pantalla Completa -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Widget Temporizador de Sustentación (15:00 + opción +5 min al min 10) -->
+      <div class="relative flex items-center gap-1 px-2 py-1 rounded-xl border border-slate-200 bg-slate-50" id="timerWidget">
+        <button onclick="toggleTimerPopover(event)" id="timerDisplayBtn" class="px-2 py-0.5 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm text-[#061F3E] hover:bg-white transition cursor-pointer" title="Clic para detalles del temporizador y prueba de hito 10 min">
+          15:00
+        </button>
+
+        <button onclick="toggleTimer()" id="timerPlayBtn" class="w-6 h-6 rounded-lg bg-[#0B3B66] hover:bg-[#125B9A] text-white text-[11px] font-bold flex items-center justify-center transition cursor-pointer" title="Iniciar / Pausar (Tecla T)">
+          ▶
+        </button>
+
+        <button onclick="resetTimer()" class="w-6 h-6 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center transition cursor-pointer" title="Reiniciar a 15:00">
+          ↺
+        </button>
+
+        <button onclick="addFiveMinutes()" id="timerPlus5Btn" disabled class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition" title="Disponible al cumplirse los 10 minutos transcurridos">
+          +5 min
+        </button>
+
+        <!-- Popover de detalles del temporizador -->
+        <div id="timerPopover" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-50 text-xs space-y-2.5" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="font-extrabold text-[#061F3E]">Temporizador Sustentación</span>
+            <span id="timerStateBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">En pausa</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[10px] text-slate-500 font-semibold">Transcurrido</p>
+              <p id="timerElapsedText" class="font-mono tabular-nums font-extrabold text-[#061F3E] text-sm">00:00</p>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+              <p class="text-[10px] text-slate-500 font-semibold">Total asignado</p>
+              <p id="timerTotalText" class="font-mono tabular-nums font-extrabold text-[#004B8D] text-sm">15:00</p>
+            </div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <button onclick="simulateTenMinMilestone()" class="w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-[11px] transition cursor-pointer">
+              Probar hito de 10 min
+            </button>
+            <button onclick="resetTimer(); closeTimerPopover();" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition cursor-pointer">
+              Reiniciar a 15:00
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="openAssetsModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Verificar los 16 archivos en la raíz de main">
+        <span id="assetsStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span class="hidden md:inline">Archivos (16)</span>
+        <span class="md:hidden">16</span>
+        <span id="assetsCountBadge" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B3B66]">0/16</span>
+      </button>
+
+      <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Pantalla Completa (Tecla F)">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+        <span class="hidden xl:inline">Pantalla Completa</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Notificación Toast no intrusiva para el temporizador -->
+  <div id="timerToast" class="fixed top-16 right-4 z-50 hidden max-w-sm bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-3 shadow-xl flex items-start gap-2.5 text-xs">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mt-1 shrink-0"></span>
+    <p id="timerToastMsg" class="font-bold leading-snug"></p>
+  </div>
 
       <span id="topCounter" class="px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
       <h1 id="topTitle" class="text-xs sm:text-sm md:text-base font-extrabold text-[#0B3B66] truncate">Hoja de Presentación</h1>
@@ -177,79 +269,73 @@
     <!-- ======================================================= -->
     <!-- SLIDE 01: PORTADA (#01-portada)                         -->
     <!-- ======================================================= -->
-    <section id="slide-1" data-hash="01-portada" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#0B3B66]">
-      <!-- Fondo panorámico Fondo UNIMAG.jpg + overlay degradado -->
+    <section id="slide-1" data-hash="01-portada" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#EEF6FF]">
+      <!-- Fondo panorámico Fondo UNIMAG.jpg luminoso + velo claro traslúcido -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div data-slot="fondo-portada" class="w-full h-full"></div>
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0B3B66]/92 via-[#0B3B66]/82 to-[#072642]/92"></div>
+        <div class="absolute inset-0 hero-light-veil"></div>
       </div>
 
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
-        <!-- Franja superior de logos institucionales -->
+        <!-- Franja superior de logos institucionales sobre tarjetas blancas limpias -->
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <!-- Pastilla blanca limpia: Log AC.png + '+ Incluyente.png' -->
-          <div class="bg-white rounded-2xl px-4 py-2.5 shadow-lg border border-white/60 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div class="bg-white/95 rounded-2xl px-4 py-2.5 shadow-md border border-[#061F3E]/10 flex flex-wrap items-center gap-3 sm:gap-4">
             <div data-slot="logo-ac-portada" class="h-12 sm:h-14 flex items-center justify-center"></div>
             <div class="hidden sm:block h-9 w-px bg-slate-200"></div>
             <div data-slot="slogan-portada" class="h-8 sm:h-10 flex items-center justify-center"></div>
           </div>
 
-          <!-- Medallón oscuro para Log Alcaldía.jpg + texto HTML de alto contraste -->
-          <div class="bg-black/95 rounded-2xl px-4 py-2.5 shadow-lg border border-white/20 flex items-center gap-3">
-            <div data-slot="logo-alcaldia-portada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-black border border-white/15 flex items-center justify-center overflow-hidden p-0.5 shrink-0"></div>
-            <div class="text-left">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-[#D99B00]">Entidad Receptora</p>
-              <p class="text-xs sm:text-sm font-extrabold text-white leading-tight">ALCALDÍA MUNICIPAL DE<br/>CHIRIGUANÁ · CESAR</p>
-            </div>
+          <div class="bg-white/95 rounded-2xl px-4 py-2.5 shadow-md border border-[#061F3E]/10 flex items-center justify-center">
+            <div data-slot="banner-alcaldia-portada" class="h-12 sm:h-14 flex items-center justify-center"></div>
           </div>
         </div>
 
-        <!-- Tarjeta Central de Portada -->
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-2xl">
+        <!-- Tarjeta Central de Portada (Cristal Claro + Tipografía AAA) -->
+        <div class="hero-glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
           <div class="max-w-4xl space-y-4">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7FB800]/25 border border-[#7FB800]/50 text-lime-200 text-xs font-extrabold tracking-wider uppercase">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs font-extrabold tracking-wider uppercase">
               Sustentación de Prácticas Profesionales • SG-SST
             </span>
 
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-[#061F3E]">
               Presentación Sustentación Informe de Prácticas Empresariales en la Alcaldía Municipal de Chiriguaná
             </h2>
 
-            <div class="pt-1 space-y-1.5 text-sm sm:text-base text-slate-100">
-              <p class="text-lg sm:text-xl font-extrabold text-white">
+            <div class="pt-1 space-y-1.5 text-sm sm:text-base text-[#1E293B]">
+              <p class="text-lg sm:text-xl font-extrabold text-[#061F3E]">
                 Alvaro Javier Paba Fontalvo
-                <span class="ml-2 inline-block px-3 py-0.5 rounded-full bg-[#D99B00]/25 border border-[#D99B00]/50 text-amber-200 text-xs font-bold align-middle">Código: 20202231106</span>
+                <span class="ml-2 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-[#92400E]/25 text-[#92400E] text-xs font-extrabold align-middle">Código: 20202231106</span>
               </p>
-              <p><strong class="text-lime-300">Universidad:</strong> Universidad del Magdalena — CREO — Facultad de Ciencias Empresariales</p>
-              <p><strong class="text-lime-300">Ciclo Profesional:</strong> Administración de la Seguridad y Salud en el Trabajo</p>
+              <p><strong class="text-[#004B8D]">Universidad:</strong> Universidad del Magdalena — CREO — Facultad de Ciencias Empresariales</p>
+              <p><strong class="text-[#0C6B43]">Ciclo Profesional:</strong> Administración de la Seguridad y Salud en el Trabajo</p>
             </div>
 
-            <!-- Metadatos en 4 tarjetas -->
+            <!-- Metadatos en 4 tarjetas claras -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
-              <div class="bg-black/25 border border-white/15 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-lime-300 font-bold">Tutor Académico</p>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Eusebio Segundo De La Hoz Luna</p>
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-[#004B8D] font-extrabold">Tutor de Prácticas</p>
+                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Eusebio Segundo De La Hoz Luna</p>
               </div>
-              <div class="bg-black/25 border border-white/15 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-lime-300 font-bold">Tutor Empresarial</p>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Silvia Mileth Rivera Moreno</p>
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-[#0C6B43] font-extrabold">Tutor Empresarial</p>
+                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Silvia Mileth Rivera Moreno</p>
               </div>
-              <div class="bg-black/25 border border-white/15 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Periodo de Práctica</p>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">5 jun – 4 oct de 2026 (480 h)</p>
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-[#9A3412] font-extrabold">Periodo de Práctica</p>
+                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">5 jun – 4 oct de 2026 (480 h)</p>
               </div>
-              <div class="bg-black/25 border border-white/15 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Fecha de Presentación</p>
-                <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Octubre de 2026</p>
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-[#92400E] font-extrabold">Lugar y Fecha</p>
+                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Santa Marta / Chiriguaná · Oct 2026</p>
               </div>
             </div>
 
             <div class="pt-3 flex flex-wrap items-center gap-3">
-              <button onclick="goToSlide(2)" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#7FB800] hover:bg-[#6da000] text-[#072642] font-extrabold text-sm shadow-lg transition cursor-pointer">
+              <button onclick="goToSlide(2)" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm shadow-md transition cursor-pointer">
                 Iniciar Sustentación
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
               </button>
-              <button onclick="goToSlide(12)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition cursor-pointer">
+              <button onclick="goToSlide(12)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-bold text-sm transition cursor-pointer">
                 Ver Evidencias (10)
               </button>
             </div>
@@ -317,7 +403,7 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div data-slot="logo-alcaldia-s3" class="w-11 h-11 rounded-xl bg-black border border-slate-300 flex items-center justify-center overflow-hidden p-0.5 shrink-0"></div>
+            <div data-slot="logo-alcaldia-s3" class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden p-1 shrink-0"></div>
             <div>
               <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 03 • Entidad Receptora</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Generalidades de la Empresa</h2>
@@ -395,11 +481,11 @@
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gobierno</span>
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Víctimas</span>
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Salud</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Sisbén</span>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 font-bold text-[#15803D]">Servicios Públicos y PTAP</span>
-                <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-bold text-amber-800">Agricultura (Coliseo de Ferias)</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gestión e Inclusión Social / Casa Adulto Mayor</span>
-              </div>
+            <!-- Banner institucional Alcaldia.jpg sobre fondo blanco limpio -->
+            <div class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#004B8D]">Identidad Institucional</span>
+              <div data-slot="banner-alcaldia-s3" class="my-3 flex items-center justify-center min-h-[90px] overflow-hidden rounded-xl bg-white p-2"></div>
+              <p class="text-[11px] text-[#334155] font-semibold text-center">Alcaldía Municipal de Chiriguaná · Cesar</p>
             </div>
           </div>
         </div>
@@ -1061,43 +1147,48 @@
     <!-- ======================================================= -->
     <!-- SLIDE 14: CIERRE / GRACIAS (#14-gracias)                -->
     <!-- ======================================================= -->
-    <section id="slide-14" data-hash="14-gracias" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#0B3B66]">
+    <section id="slide-14" data-hash="14-gracias" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#EEF6FF]">
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div data-slot="fondo-gracias" class="w-full h-full"></div>
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0B3B66]/92 via-[#0B3B66]/84 to-[#15803D]/85"></div>
+        <div class="absolute inset-0 hero-light-veil"></div>
       </div>
 
       <div class="relative z-10 max-w-4xl w-full mx-auto my-auto">
-        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-7 sm:p-10 text-center text-white shadow-2xl space-y-6">
-          <!-- Franja de logos -->
+        <div class="hero-glass-card rounded-3xl p-7 sm:p-10 text-center space-y-6">
+          <!-- Franja de logos sobre tarjetas blancas nítidas -->
           <div class="flex flex-wrap items-center justify-center gap-4">
-            <div class="bg-white rounded-2xl px-4 py-2 flex items-center gap-3 shadow-md">
+            <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center gap-3 shadow-sm">
               <div data-slot="logo-ac-gracias" class="h-11 sm:h-12 flex items-center justify-center"></div>
               <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
               <div data-slot="slogan-gracias" class="h-7 sm:h-8 flex items-center justify-center"></div>
             </div>
-            <div class="bg-black/95 rounded-2xl px-3.5 py-2 border border-white/20 flex items-center gap-2.5 shadow-md">
-              <div data-slot="logo-alcaldia-gracias" class="w-11 h-11 rounded-xl bg-black overflow-hidden p-0.5 flex items-center justify-center"></div>
-              <span class="text-xs font-extrabold text-left leading-tight">ALCALDÍA DE<br/>CHIRIGUANÁ</span>
+            <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center justify-center shadow-sm">
+              <div data-slot="banner-alcaldia-gracias" class="h-11 sm:h-12 flex items-center justify-center"></div>
             </div>
           </div>
 
           <div>
-            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">¡Muchas Gracias!</h2>
-            <p class="text-sm sm:text-base text-lime-200 font-semibold mt-2">Quedo atento a sus preguntas y observaciones</p>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs font-extrabold uppercase tracking-wider mb-2">
+              Fin de la Presentación
+            </span>
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#061F3E]">¡Muchas Gracias!</h2>
+            <p class="text-sm sm:text-base text-[#004B8D] font-bold mt-2">Quedo atento a las preguntas y observaciones del jurado</p>
           </div>
 
-          <div class="bg-black/25 border border-white/15 rounded-2xl p-5 text-xs sm:text-sm space-y-1.5">
-            <p class="text-base sm:text-lg font-extrabold text-white">Alvaro Javier Paba Fontalvo <span class="text-amber-300 font-bold">· Código 20202231106</span></p>
-            <p class="text-slate-200">Administración de la Seguridad y Salud en el Trabajo · Universidad del Magdalena — CREO</p>
-            <p class="text-lime-200 font-semibold">Alcaldía Municipal de Chiriguaná, Cesar · 2026</p>
+          <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-5 text-xs sm:text-sm space-y-1.5 text-[#1E293B]">
+            <p class="text-base sm:text-lg font-extrabold text-[#061F3E]">
+              Alvaro Javier Paba Fontalvo
+              <span class="ml-1.5 inline-block px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-extrabold align-middle">Código 20202231106</span>
+            </p>
+            <p class="text-[#334155] font-medium">Administración de la Seguridad y Salud en el Trabajo · Universidad del Magdalena — CREO</p>
+            <p class="text-[#0C6B43] font-extrabold">Alcaldía Municipal de Chiriguaná, Cesar · Octubre de 2026</p>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button onclick="goToSlide(1)" class="px-6 py-2.5 rounded-xl bg-white text-[#0B3B66] hover:bg-slate-100 font-extrabold text-sm transition cursor-pointer shadow-sm">
+            <button onclick="goToSlide(1)" class="px-6 py-2.5 rounded-xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm transition cursor-pointer shadow-sm">
               Volver al Inicio (01)
             </button>
-            <button onclick="goToSlide(12)" class="px-6 py-2.5 rounded-xl bg-[#7FB800] hover:bg-[#6da000] text-[#072642] font-extrabold text-sm transition cursor-pointer shadow-sm">
+            <button onclick="goToSlide(12)" class="px-6 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-extrabold text-sm transition cursor-pointer shadow-sm">
               Abrir Evidencias (12)
             </button>
           </div>
@@ -1140,7 +1231,7 @@
     </div>
     <nav id="drawerNav" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-1"></nav>
     <div class="p-3.5 border-t border-white/10 text-[11px] text-slate-300 bg-black/20">
-      Atajos: <strong>← / →</strong> navegar · <strong>Home/End</strong> · <strong>F</strong> fullscreen · <strong>M</strong> índice · <strong>Esc</strong> cerrar
+      Atajos: <strong>← / →</strong> navegar · <strong>T</strong> temporizador · <strong>F</strong> fullscreen · <strong>M</strong> índice · <strong>Esc</strong> cerrar
     </div>
   </aside>
 
@@ -1240,8 +1331,8 @@
       'Log AC.png':       { group: 'Logos y Ambientación', label: 'Logo Unimagdalena (Alta Calidad)', loaded: false, src: './' + encodeURIComponent('Log AC.png') },
       '+ Incluyente.png': { group: 'Logos y Ambientación', label: 'Slogan AÚN + Incluyente e Innovadora', loaded: false, src: './' + encodeURIComponent('+ Incluyente.png') },
       'Log BG.png':       { group: 'Logos y Ambientación', label: 'Escudo Unimagdalena 1962 (Marca de agua)', loaded: false, src: './' + encodeURIComponent('Log BG.png') },
-      'Log Alcaldía.jpg': { group: 'Logos y Ambientación', label: 'Escudo Alcaldía de Chiriguaná', loaded: false, src: './' + encodeURIComponent('Log Alcaldía.jpg') },
-      'Alcaldía.jpg':     { group: 'Logos y Ambientación', label: 'Banner Horizontal Alcaldía de Chiriguaná', loaded: false, src: './' + encodeURIComponent('Alcaldía.jpg') }
+      'Alcaldia.jpg':     { group: 'Logos y Ambientación', label: 'Logo Horizontal Alcaldía de Chiriguaná', loaded: false, src: './' + encodeURIComponent('Alcaldia.jpg') },
+      'Log_Alcaldia.jpg': { group: 'Logos y Ambientación', label: 'Escudo Alcaldía de Chiriguaná', loaded: false, src: './' + encodeURIComponent('Log_Alcaldia.jpg') }
     };
     EVIDENCES.forEach(ev => {
       ASSETS[ev.file] = {
@@ -1286,12 +1377,15 @@
       renderBudgetSvgChart();
       renderEvidenceGrid();
       probeAllRootAssets();
+      updateTimerUI();
 
       goToSlide(getSlideFromHash(), false);
       window.addEventListener('hashchange', () => {
         const s = getSlideFromHash();
         if (s !== currentSlide) goToSlide(s, false);
       });
+      document.addEventListener('click', () => closeTimerPopover());
+    });
     });
 
     // =========================================================
@@ -1377,8 +1471,9 @@
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
       else if (e.key === 'Home') { e.preventDefault(); goToSlide(1); }
       else if (e.key === 'End') { e.preventDefault(); goToSlide(14); }
-      else if (e.key === 'Escape') { toggleDrawer(false); closeAssetsModal(); closeLightbox(); }
+      else if (e.key === 'Escape') { toggleDrawer(false); closeAssetsModal(); closeLightbox(); closeTimerPopover(); }
       else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+      else if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTimer(); }
       else if (e.key === 'm' || e.key === 'M') {
         const closed = document.getElementById('indexDrawer').classList.contains('-translate-x-full');
         toggleDrawer(closed);
@@ -1479,25 +1574,25 @@
       document.querySelectorAll('[data-slot="watermark"]').forEach(el => {
         el.innerHTML = bg.loaded ? `<img src="${bg.src}" alt="" />` : '';
       });
-
-      // Log Alcaldía.jpg (Header, Portada, Slide 03, Gracias)
-      const alc = ASSETS['Log Alcaldía.jpg'];
-      ['logo-alcaldia-header', 'logo-alcaldia-portada', 'logo-alcaldia-s3', 'logo-alcaldia-gracias'].forEach(slotName => {
+      // Log_Alcaldia.jpg (Header y Slide 03 sobre fondo blanco limpio)
+      const alc = ASSETS['Log_Alcaldia.jpg'];
+      ['logo-alcaldia-header', 'logo-alcaldia-s3'].forEach(slotName => {
         const el = document.querySelector(`[data-slot="${slotName}"]`);
         if (!el) return;
         el.innerHTML = alc.loaded
-          ? `<img src="${alc.src}" alt="Escudo Alcaldía de Chiriguaná" class="w-full h-full object-contain bg-black" />`
-          : `<span class="text-[10px] font-extrabold text-amber-400">AC</span>`;
+          ? `<img src="${alc.src}" alt="Escudo Alcaldía de Chiriguaná" class="w-full h-full object-contain bg-white" />`
+          : `<span class="text-[10px] font-extrabold text-[#004B8D]">AC</span>`;
       });
 
-      // Alcaldía.jpg (Banner Slide 03)
-      const ban = ASSETS['Alcaldía.jpg'];
-      const banEl = document.querySelector('[data-slot="banner-alcaldia-s3"]');
-      if (banEl) {
-        banEl.innerHTML = ban.loaded
-          ? `<img src="${ban.src}" alt="Banner Alcaldía de Chiriguaná" class="max-h-24 w-auto object-contain" />`
-          : `<span class="text-xs font-mono text-slate-400">Alcaldía.jpg (pendiente)</span>`;
-      }
+      // Alcaldia.jpg (Portada 01, Generalidades 03 y Despedida 14 sobre fondo blanco limpio)
+      const ban = ASSETS['Alcaldia.jpg'];
+      ['banner-alcaldia-portada', 'banner-alcaldia-s3', 'banner-alcaldia-gracias'].forEach(slotName => {
+        const el = document.querySelector(`[data-slot="${slotName}"]`);
+        if (!el) return;
+        el.innerHTML = ban.loaded
+          ? `<img src="${ban.src}" alt="Alcaldía de Chiriguaná" class="h-full max-h-24 w-auto object-contain" />`
+          : `<span class="text-xs font-extrabold text-[#061F3E] px-2">ALCALDÍA DE CHIRIGUANÁ</span>`;
+      });
 
       // Evidencias Slide 12
       renderEvidenceGrid();
@@ -1784,6 +1879,141 @@
       document.getElementById('lbMedia').innerHTML = asset.loaded
         ? `<img src="${asset.src}" alt="Fotografía ${pad}" class="max-h-[64vh] w-auto object-contain rounded-lg" />`
         : `<div class="text-center text-slate-300 p-8"><p class="font-extrabold text-base text-white">Fotografía N.° ${ev.id} pendiente en main</p><p class="text-xs mt-1 font-mono text-lime-300">Archivo esperado: ./${ev.file}</p></div>`;
+    }
+
+    // =========================================================
+    // 8. TEMPORIZADOR DE 15 MIN + OPCIÓN +5 MIN AL MINUTO 10
+    // =========================================================
+    let timerInterval = null;
+    let timerRunning = false;
+    let totalAllocatedSeconds = 900; // 15:00
+    let remainingSeconds = 900;
+    let elapsedSeconds = 0;
+    let milestone10Triggered = false;
+    let toastTimeout = null;
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function showTimerToast(msg) {
+      const toast = document.getElementById('timerToast');
+      document.getElementById('timerToastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 5500);
+    }
+
+    function updateTimerUI() {
+      const displayBtn = document.getElementById('timerDisplayBtn');
+      const playBtn = document.getElementById('timerPlayBtn');
+      const plus5Btn = document.getElementById('timerPlus5Btn');
+      const widget = document.getElementById('timerWidget');
+      const stateBadge = document.getElementById('timerStateBadge');
+
+      displayBtn.textContent = remainingSeconds === 0 ? 'Tiempo' : formatMMSS(remainingSeconds);
+      playBtn.textContent = timerRunning ? '⏸' : '▶';
+      document.getElementById('timerElapsedText').textContent = formatMMSS(elapsedSeconds);
+      document.getElementById('timerTotalText').textContent = formatMMSS(totalAllocatedSeconds);
+
+      // Estado visual del reloj según tiempo restante / hito 10 min
+      widget.className = 'relative flex items-center gap-1 px-2 py-1 rounded-xl border transition ';
+      displayBtn.className = 'px-2 py-0.5 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm hover:bg-white transition cursor-pointer ';
+
+      if (remainingSeconds <= 120) {
+        widget.className += 'border-red-300 bg-red-50';
+        displayBtn.className += 'text-red-700';
+      } else if (elapsedSeconds >= 600) {
+        widget.className += 'border-amber-300 bg-amber-50';
+        displayBtn.className += 'text-amber-900';
+      } else {
+        widget.className += 'border-slate-200 bg-slate-50';
+        displayBtn.className += 'text-[#061F3E]';
+      }
+
+      // Habilitación de +5 min al cumplirse los 10 minutos transcurridos (600 s)
+      if (elapsedSeconds >= 600) {
+        plus5Btn.disabled = false;
+        plus5Btn.title = 'Agregar 5 minutos adicionales (+5:00)';
+        plus5Btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-amber-400 bg-amber-500 hover:bg-amber-600 text-white cursor-pointer transition pulse-amber';
+      } else {
+        plus5Btn.disabled = true;
+        plus5Btn.title = 'Disponible al cumplirse los 10 minutos transcurridos';
+        plus5Btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition';
+      }
+
+      stateBadge.textContent = remainingSeconds === 0 ? 'Finalizado' : timerRunning ? 'En curso' : 'En pausa';
+      stateBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${
+        remainingSeconds === 0 ? 'bg-red-100 text-red-700' : timerRunning ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+      }`;
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        if (remainingSeconds === 0) return;
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            elapsedSeconds++;
+            if (elapsedSeconds === 600 && !milestone10Triggered) {
+              milestone10Triggered = true;
+              showTimerToast('10 minutos cumplidos — ya puedes agregar +5 min si lo necesitas.');
+            }
+            if (remainingSeconds === 0) {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              showTimerToast('Tiempo finalizado. Puedes agregar +5 min si el jurado concede extensión.');
+            }
+            updateTimerUI();
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function addFiveMinutes() {
+      if (elapsedSeconds < 600) return;
+      remainingSeconds += 300;
+      totalAllocatedSeconds += 300;
+      showTimerToast(`+5 min añadidos (Nuevo total asignado: ${formatMMSS(totalAllocatedSeconds)}).`);
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      totalAllocatedSeconds = 900;
+      remainingSeconds = 900;
+      elapsedSeconds = 0;
+      milestone10Triggered = false;
+      updateTimerUI();
+    }
+
+    function simulateTenMinMilestone() {
+      elapsedSeconds = 600;
+      totalAllocatedSeconds = 900;
+      remainingSeconds = 300;
+      milestone10Triggered = true;
+      showTimerToast('10 minutos cumplidos — ya puedes agregar +5 min si lo necesitas.');
+      updateTimerUI();
+      closeTimerPopover();
+    }
+
+    function toggleTimerPopover(e) {
+      e.stopPropagation();
+      document.getElementById('timerPopover').classList.toggle('hidden');
+    }
+
+    function closeTimerPopover() {
+      const pop = document.getElementById('timerPopover');
+      if (pop) pop.classList.add('hidden');
     }
   </script>
 </body>

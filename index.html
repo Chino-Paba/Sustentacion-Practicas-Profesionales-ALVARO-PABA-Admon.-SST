@@ -92,16 +92,16 @@
       user-select: none;
     }
 
-    /* Velo luminoso y tarjetas cristal claro para Portada (01) y Despedida (14) */
+    /* Velo atmosférico sutil para conservar la nitidez y color de Fondo UNIMAG.jpg */
     .hero-light-veil {
-      background: linear-gradient(180deg, rgba(248, 251, 255, 0.72) 0%, rgba(255, 255, 255, 0.80) 55%, rgba(238, 246, 255, 0.86) 100%);
+      background: linear-gradient(180deg, rgba(6, 31, 62, 0.16) 0%, rgba(6, 31, 62, 0.06) 45%, rgba(6, 31, 62, 0.26) 100%);
     }
     .hero-glass-card {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(10, 46, 92, 0.14);
-      box-shadow: 0 18px 42px rgba(6, 31, 62, 0.12);
+      border: 1px solid rgba(10, 46, 92, 0.16);
+      box-shadow: 0 20px 48px rgba(6, 31, 62, 0.20);
     }
 
     /* Pulso sutil para el botón +5 min al habilitarse en el minuto 10 */
@@ -161,8 +161,8 @@
 
       <!-- Mini logos institucionales en barra superior -->
       <div class="hidden md:flex items-center gap-1.5 shrink-0 pr-1 border-r border-slate-200">
-        <div data-slot="logo-bg-header" class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
-        <div data-slot="logo-alcaldia-header" class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
+        <div data-slot="logo-bg-header" class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
+        <div data-slot="logo-alcaldia-header" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
       </div>
 
       <span id="topCounter" class="px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
@@ -259,21 +259,21 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <!-- Franja superior de logos institucionales sobre tarjetas blancas limpias -->
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="bg-white/95 rounded-2xl px-4 py-2.5 shadow-md border border-[#061F3E]/10 flex flex-wrap items-center gap-3 sm:gap-4">
-            <div data-slot="logo-ac-portada" class="h-12 sm:h-14 flex items-center justify-center"></div>
-            <div class="hidden sm:block h-9 w-px bg-slate-200"></div>
-            <div data-slot="slogan-portada" class="h-8 sm:h-10 flex items-center justify-center"></div>
+          <div class="bg-white/95 rounded-2xl px-5 py-3 shadow-lg border border-[#061F3E]/12 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div data-slot="logo-ac-portada" class="h-20 sm:h-24 flex items-center justify-center"></div>
+            <div class="hidden sm:block h-14 w-px bg-slate-200"></div>
+            <div data-slot="slogan-portada" class="h-10 sm:h-12 flex items-center justify-center"></div>
           </div>
 
-          <div class="bg-white/95 rounded-2xl px-4 py-2.5 shadow-md border border-[#061F3E]/10 flex items-center justify-center">
-            <div data-slot="banner-alcaldia-portada" class="h-12 sm:h-14 flex items-center justify-center"></div>
+          <div class="bg-white/95 rounded-2xl px-5 py-3 shadow-lg border border-[#061F3E]/12 flex items-center justify-center">
+            <div data-slot="banner-alcaldia-portada" class="h-14 sm:h-16 flex items-center justify-center"></div>
           </div>
         </div>
 
         <!-- Tarjeta Central de Portada (Cristal Claro + Tipografía AAA) -->
         <div class="hero-glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
           <div class="max-w-4xl space-y-4">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs font-extrabold tracking-wider uppercase">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-sm font-extrabold tracking-wider uppercase">
               Sustentación de Prácticas Profesionales • SG-SST
             </span>
 
@@ -281,10 +281,10 @@
               Presentación Sustentación Informe de Prácticas Empresariales en la Alcaldía Municipal de Chiriguaná
             </h2>
 
-            <div class="pt-1 space-y-1.5 text-sm sm:text-base text-[#1E293B]">
+            <div class="pt-1 space-y-1.5 text-base sm:text-lg text-[#1E293B]">
               <p class="text-lg sm:text-xl font-extrabold text-[#061F3E]">
                 Alvaro Javier Paba Fontalvo
-                <span class="ml-2 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-[#92400E]/25 text-[#92400E] text-xs font-extrabold align-middle">Código: 20202231106</span>
+                <span class="ml-2 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-[#92400E]/25 text-[#92400E] text-xs sm:text-sm font-extrabold align-middle">Código: 20202231106</span>
               </p>
               <p><strong class="text-[#004B8D]">Universidad:</strong> Universidad del Magdalena — CREO — Facultad de Ciencias Empresariales</p>
               <p><strong class="text-[#0C6B43]">Ciclo Profesional:</strong> Administración de la Seguridad y Salud en el Trabajo</p>
@@ -293,29 +293,29 @@
             <!-- Metadatos en 4 tarjetas claras -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
               <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-[#004B8D] font-extrabold">Tutor de Prácticas</p>
-                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Eusebio Segundo De La Hoz Luna</p>
+                <p class="text-xs uppercase tracking-wider text-[#004B8D] font-extrabold">Tutor de Prácticas</p>
+                <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Eusebio Segundo De La Hoz Luna</p>
               </div>
               <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-[#0C6B43] font-extrabold">Tutor Empresarial</p>
-                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Silvia Mileth Rivera Moreno</p>
+                <p class="text-xs uppercase tracking-wider text-[#0C6B43] font-extrabold">Tutor Empresarial</p>
+                <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Silvia Mileth Rivera Moreno</p>
               </div>
               <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-[#9A3412] font-extrabold">Periodo de Práctica</p>
-                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">5 jun – 4 oct de 2026 (480 h)</p>
+                <p class="text-xs uppercase tracking-wider text-[#9A3412] font-extrabold">Periodo de Práctica</p>
+                <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">5 jun – 4 oct de 2026 (480 h)</p>
               </div>
               <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-[#92400E] font-extrabold">Lugar y Fecha</p>
-                <p class="text-xs sm:text-sm font-bold text-[#061F3E] mt-0.5">Santa Marta / Chiriguaná · Oct 2026</p>
+                <p class="text-xs uppercase tracking-wider text-[#92400E] font-extrabold">Lugar y Fecha</p>
+                <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Santa Marta / Chiriguaná · Oct 2026</p>
               </div>
             </div>
 
             <div class="pt-3 flex flex-wrap items-center gap-3">
-              <button onclick="goToSlide(2)" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+              <button onclick="goToSlide(2)" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
                 Iniciar Sustentación
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
               </button>
-              <button onclick="goToSlide(12)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-bold text-sm transition cursor-pointer">
+              <button onclick="goToSlide(12)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-bold text-sm sm:text-base transition cursor-pointer">
                 Ver Evidencias (10)
               </button>
             </div>
@@ -331,13 +331,13 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 02 • Marco Direccional</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Objetivos de la Práctica Profesional</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 02 • Marco Direccional</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Objetivos de la Práctica Profesional</h2>
         </div>
 
         <div class="bg-gradient-to-r from-[#0B3B66] to-[#125B9A] text-white rounded-3xl p-6 sm:p-7 shadow-md">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#7FB800]/25 border border-[#7FB800]/50 text-lime-200 text-xs font-extrabold uppercase tracking-wider mb-3">Objetivo General</span>
-          <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-100 font-medium">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#7FB800]/25 border border-[#7FB800]/50 text-lime-200 text-sm font-extrabold uppercase tracking-wider mb-3">Objetivo General</span>
+          <p class="text-base sm:text-lg leading-relaxed text-slate-100 font-medium">
             Realizar el diagnóstico del Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST) de la Alcaldía Municipal de Chiriguaná, Cesar, mediante la evaluación del nivel de cumplimiento de los requisitos legales del Decreto 1072 de 2015, para formular propuestas de mejora continua y recomendaciones que fortalezcan la prevención de riesgos laborales y el bienestar de los trabajadores.
           </p>
         </div>
@@ -346,29 +346,29 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex gap-4 items-start">
             <div class="w-10 h-10 rounded-xl bg-[#0B3B66] text-white font-extrabold flex items-center justify-center shrink-0">01</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1">Verificación Legal (Decreto 1072/2015)</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Verificar el cumplimiento legal del SG-SST conforme a los artículos 2.2.4.6.15, 2.2.4.6.22 y 2.2.4.6.25 del Decreto 1072 de 2015.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-base uppercase mb-1">Verificación Legal (Decreto 1072/2015)</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Verificar el cumplimiento legal del SG-SST conforme a los artículos 2.2.4.6.15, 2.2.4.6.22 y 2.2.4.6.25 del Decreto 1072 de 2015.</p>
             </div>
           </div>
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex gap-4 items-start">
             <div class="w-10 h-10 rounded-xl bg-[#15803D] text-white font-extrabold flex items-center justify-center shrink-0">02</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1">Brechas, Peligros y Amenazas</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Identificar brechas normativas, peligros, riesgos y amenazas en procesos, instalaciones y sedes, evaluando la eficacia de los controles.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-base uppercase mb-1">Brechas, Peligros y Amenazas</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Identificar brechas normativas, peligros, riesgos y amenazas en procesos, instalaciones y sedes, evaluando la eficacia de los controles.</p>
             </div>
           </div>
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex gap-4 items-start">
             <div class="w-10 h-10 rounded-xl bg-[#125B9A] text-white font-extrabold flex items-center justify-center shrink-0">03</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1">Plan de Acción y Cultura SST</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Diseñar propuestas de intervención y un plan de acción basado en el diagnóstico para prevenir accidentes/enfermedades y fortalecer la cultura SST.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-base uppercase mb-1">Plan de Acción y Cultura SST</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Diseñar propuestas de intervención y un plan de acción basado en el diagnóstico para prevenir accidentes/enfermedades y fortalecer la cultura SST.</p>
             </div>
           </div>
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex gap-4 items-start">
             <div class="w-10 h-10 rounded-xl bg-[#D99B00] text-white font-extrabold flex items-center justify-center shrink-0">04</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1">Informe Técnico de Mejora</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Elaborar el informe técnico con hallazgos, prioridades, aportes realizados, conclusiones y recomendaciones para la mejora continua.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-base uppercase mb-1">Informe Técnico de Mejora</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Elaborar el informe técnico con hallazgos, prioridades, aportes realizados, conclusiones y recomendaciones para la mejora continua.</p>
             </div>
           </div>
         </div>
@@ -383,88 +383,88 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div data-slot="logo-alcaldia-s3" class="w-11 h-11 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden p-1 shrink-0"></div>
+            <div data-slot="logo-alcaldia-s3" class="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden p-1 shrink-0"></div>
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 03 • Entidad Receptora</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Generalidades de la Empresa</h2>
+              <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 03 • Entidad Receptora</span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Generalidades de la Empresa</h2>
             </div>
           </div>
 
           <div class="inline-flex p-1 rounded-xl bg-slate-200/90 self-start">
-            <button onclick="switchSubTab('gen', 'gen-datos')" id="btn-gen-datos" class="gen-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0B3B66] text-white transition cursor-pointer">Ficha Técnica (13 Ítems Oficiales)</button>
-            <button onclick="switchSubTab('gen', 'gen-org')" id="btn-gen-org" class="gen-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Aspectos Organizacionales</button>
+            <button onclick="switchSubTab('gen', 'gen-datos')" id="btn-gen-datos" class="gen-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Ficha Técnica (13 Ítems Oficiales)</button>
+            <button onclick="switchSubTab('gen', 'gen-org')" id="btn-gen-org" class="gen-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Aspectos Organizacionales</button>
           </div>
         </div>
 
         <!-- Pestaña A: 13 Ítems Oficiales -->
         <div id="gen-datos" class="gen-tab-panel bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200">
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">1. Razón Social</span>
-              <p class="text-xs sm:text-sm font-bold text-[#0B3B66] mt-0.5">Municipio de Chiriguaná (Alcaldía Municipal de Chiriguaná - Cesar)</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">1. Razón Social</span>
+              <p class="text-sm sm:text-base font-bold text-[#0B3B66] mt-0.5">Municipio de Chiriguaná (Alcaldía Municipal de Chiriguaná - Cesar)</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">2. NIT</span>
-              <p class="text-xs sm:text-sm font-bold text-[#0B3B66] mt-0.5">800.096.585-0</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">2. NIT</span>
+              <p class="text-sm sm:text-base font-bold text-[#0B3B66] mt-0.5">800.096.585-0</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">3. Actividad Económica</span>
-              <p class="text-xs text-slate-700 mt-0.5"><strong>CIIU 8412 / ARL 1854401:</strong> Administración pública ejecutiva y regulación de servicios sociales, educativos, culturales y de salud.</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">3. Actividad Económica</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug"><strong>CIIU 8412 / ARL 1854401:</strong> Administración pública ejecutiva y regulación de servicios sociales, educativos, culturales y de salud.</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">4. Dirección</span>
-              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">Calle 7 # 5-40 Calle Bolívar, Palacio Municipal, Chiriguaná, Cesar</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">4. Dirección</span>
+              <p class="text-sm sm:text-base text-slate-700 mt-0.5">Calle 7 # 5-40 Calle Bolívar, Palacio Municipal, Chiriguaná, Cesar</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">5. Teléfonos</span>
-              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">310 366 5686 · 320 759 1208 · 310 335 5307</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">5. Teléfonos</span>
+              <p class="text-sm sm:text-base text-slate-700 mt-0.5">310 366 5686 · 320 759 1208 · 310 335 5307</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">6. Representante Legal</span>
-              <p class="text-xs sm:text-sm font-bold text-[#0B3B66] mt-0.5">Ing. Juan Carlos García Mejía (Alcalde Municipal)</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">6. Representante Legal</span>
+              <p class="text-sm sm:text-base font-bold text-[#0B3B66] mt-0.5">Ing. Juan Carlos García Mejía (Alcalde Municipal)</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">7. Número de Trabajadores</span>
-              <p class="text-xs text-slate-700 mt-0.5"><strong>67 directos</strong> (30 jefatura/prof./técnicos; 37 auxiliares/operativos) + contratistas OPS</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">7. Número de Trabajadores</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug"><strong>67 directos</strong> (30 jefatura/prof./técnicos; 37 auxiliares/operativos) + contratistas OPS</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">8. Nivel de Riesgo</span>
-              <p class="text-xs text-slate-700 mt-0.5"><strong class="text-[#15803D]">Riesgo I (0,522%)</strong> oficinas hasta <strong class="text-red-700">Riesgo V (6,960%)</strong> obras públicas, mantenimiento y PTAP</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">8. Nivel de Riesgo</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug"><strong class="text-[#15803D]">Riesgo I (0,522%)</strong> oficinas hasta <strong class="text-red-700">Riesgo V (6,960%)</strong> obras públicas, mantenimiento y PTAP</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">9. ARL</span>
-              <p class="text-xs sm:text-sm font-bold text-[#125B9A] mt-0.5">Positiva Compañía de Seguros S.A.</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">9. ARL</span>
+              <p class="text-sm sm:text-base font-bold text-[#125B9A] mt-0.5">Positiva Compañía de Seguros S.A.</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">10. Responsable SST</span>
-              <p class="text-xs text-slate-700 mt-0.5">Silvia Mileth Rivera Moreno / Alvaro Javier Paba Fontalvo (Apoyo práctica profesional)</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">10. Responsable SST</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug">Silvia Mileth Rivera Moreno / Alvaro Javier Paba Fontalvo (Apoyo práctica profesional)</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">11. Cargo</span>
-              <p class="text-xs text-slate-700 mt-0.5">Jefe Oficina Talento Humano / Pasante Administración SST</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">11. Cargo</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug">Jefe Oficina Talento Humano / Pasante Administración SST</p>
             </div>
-            <div class="bg-white p-3.5">
-              <span class="text-[10px] font-bold uppercase text-slate-400">12. Horario de Trabajo</span>
-              <p class="text-xs text-slate-700 mt-0.5"><strong>Entidad:</strong> L-V 8:00 a.m.–12:00 m. y 2:00–6:00 p.m.<br/><strong>Prácticas:</strong> L-V 8:00–11:00 a.m. y 2:00–5:00 p.m. (5 jun – 4 oct 2026, 480 h)</p>
+            <div class="bg-white p-4">
+              <span class="text-xs font-bold uppercase text-slate-500">12. Horario de Trabajo</span>
+              <p class="text-sm text-slate-700 mt-0.5 leading-snug"><strong>Entidad:</strong> L-V 8:00 a.m.–12:00 m. y 2:00–6:00 p.m.<br/><strong>Prácticas:</strong> L-V 8:00–11:00 a.m. y 2:00–5:00 p.m. (5 jun – 4 oct 2026, 480 h)</p>
             </div>
             <div class="bg-slate-50 p-4 sm:col-span-2 lg:col-span-3">
-              <span class="text-[10px] font-bold uppercase text-slate-500 block mb-2">13. Procesos y Áreas de Trabajo</span>
-              <div class="flex flex-wrap gap-1.5 text-xs">
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Despacho Alcalde</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Secretaría General</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Talento Humano</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Archivo General</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Hacienda</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Contabilidad</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Jurídica</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Planeación e Infraestructura</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gobierno</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Víctimas</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Salud</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Sisbén</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Servicios Públicos y PTAP</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Agricultura (Coliseo de Ferias)</span>
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gestión e Inclusión Social / Casa del Adulto Mayor</span>
+              <span class="text-xs font-bold uppercase text-slate-500 block mb-2">13. Procesos y Áreas de Trabajo</span>
+              <div class="flex flex-wrap gap-2 text-sm">
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Despacho Alcalde</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Secretaría General</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Talento Humano</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Archivo General</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Hacienda</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Contabilidad</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Jurídica</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Planeación e Infraestructura</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Gobierno</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Víctimas</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Salud</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Sisbén</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Servicios Públicos y PTAP</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Agricultura (Coliseo de Ferias)</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Gestión e Inclusión Social / Casa del Adulto Mayor</span>
               </div>
             </div>
           </div>
@@ -473,99 +473,61 @@
         <!-- Pestaña B: Aspectos Organizacionales -->
         <div id="gen-org" class="gen-tab-panel hidden space-y-4">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <span class="text-[11px] font-extrabold uppercase text-[#0B3B66]">Misión</span>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Asegurar la prestación de servicios públicos y sociales que demanda la comunidad, impulsando obras y programas que mejoren la calidad de vida en la cabecera municipal, corregimientos y veredas.</p>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+                <span class="text-sm font-extrabold uppercase text-[#0B3B66]">Misión</span>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">Asegurar la prestación de servicios públicos y sociales que demanda la comunidad, impulsando obras y programas que mejoren la calidad de vida en la cabecera municipal, corregimientos y veredas.</p>
               </div>
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <span class="text-[11px] font-extrabold uppercase text-[#15803D]">Visión (PDM 2024–2027 "¡Unidos por Chiriguaná!")</span>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Posicionarse como una entidad organizada y eficiente en el Cesar, con avances en agua potable, saneamiento, apoyo al campo, prevención de desastres y trabajo seguro.</p>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+                <span class="text-sm font-extrabold uppercase text-[#15803D]">Visión (PDM 2024–2027 "¡Unidos por Chiriguaná!")</span>
+                <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">Posicionarse como una entidad organizada y eficiente en el Cesar, con avances en agua potable, saneamiento, apoyo al campo, prevención de desastres y trabajo seguro.</p>
               </div>
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span class="text-[11px] font-extrabold uppercase text-[#D99B00] block mb-1.5">5 Valores del Código de Integridad</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Honestidad</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Respeto</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Compromiso</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Diligencia</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Justicia</span>
+                  <span class="text-sm font-extrabold uppercase text-[#D99B00] block mb-2">5 Valores del Código de Integridad</span>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">Honestidad</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">Respeto</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">Compromiso</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">Diligencia</span>
+                    <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-sm font-bold">Justicia</span>
                   </div>
                 </div>
-                <div class="text-xs text-slate-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                <div class="text-sm text-slate-700 bg-emerald-50 px-3.5 py-2.5 rounded-xl border border-emerald-200 leading-snug">
                   <strong class="text-[#15803D]">Política SST (TH-SST-D-001 · v04 · 18/07/2024):</strong> Cumplimiento legal, prevención de ATEL, COPASST, recursos y mejora continua.
                 </div>
               </div>
             </div>
 
             <!-- Banner institucional Alcaldia.jpg sobre fondo blanco limpio -->
-            <div class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#004B8D]">Identidad Institucional</span>
-              <div data-slot="banner-alcaldia-s3" class="my-3 flex items-center justify-center min-h-[90px] overflow-hidden rounded-xl bg-white p-2"></div>
-              <p class="text-[11px] text-[#334155] font-semibold text-center">Alcaldía Municipal de Chiriguaná · Cesar</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pestaña B: Aspectos Organizacionales -->
-        <div id="gen-org" class="gen-tab-panel hidden space-y-4">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <span class="text-[11px] font-extrabold uppercase text-[#0B3B66]">Misión</span>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Asegurar la prestación de servicios públicos y sociales que demanda la comunidad, impulsando obras y programas que mejoren la calidad de vida en la cabecera municipal, corregimientos y veredas.</p>
-              </div>
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <span class="text-[11px] font-extrabold uppercase text-[#15803D]">Visión (PDM 2024–2027 "¡Unidos por Chiriguaná!")</span>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Posicionarse como una entidad organizada y eficiente en el Cesar, con avances en agua potable, saneamiento, apoyo al campo, prevención de desastres y trabajo seguro.</p>
-              </div>
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span class="text-[11px] font-extrabold uppercase text-[#D99B00] block mb-1.5">5 Valores del Código de Integridad</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Honestidad</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Respeto</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Compromiso</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Diligencia</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Justicia</span>
-                  </div>
-                </div>
-                <div class="text-xs text-slate-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
-                  <strong class="text-[#15803D]">Política SST (TH-SST-D-001 · v04 · 18/07/2024):</strong> Cumplimiento legal, prevención de ATEL, COPASST, recursos y mejora continua.
-                </div>
-              </div>
-            </div>
-
-            <!-- Banner institucional Alcaldía.jpg en marco oscuro sutil -->
-            <div class="lg:col-span-4 bg-black rounded-2xl p-4 border border-slate-800 flex flex-col justify-between text-white">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-[#D99B00]">Identidad Institucional</span>
-              <div data-slot="banner-alcaldia-s3" class="my-3 flex items-center justify-center min-h-[90px] overflow-hidden rounded-xl bg-black"></div>
-              <p class="text-[11px] text-slate-300 text-center">Alcaldía Municipal de Chiriguaná · Cesar</p>
+            <div class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#004B8D]">Identidad Institucional</span>
+              <div data-slot="banner-alcaldia-s3" class="my-3 flex items-center justify-center min-h-[100px] overflow-hidden rounded-xl bg-white p-2"></div>
+              <p class="text-sm text-[#334155] font-semibold text-center">Alcaldía Municipal de Chiriguaná · Cesar</p>
             </div>
           </div>
 
           <!-- Organigrama Administración Central -->
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-            <span class="text-[11px] font-extrabold uppercase text-[#0B3B66] block mb-3 text-center">Organigrama — Administración Central del Municipio de Chiriguaná</span>
-            <div class="flex flex-col items-center gap-2.5">
-              <div class="px-5 py-2 rounded-xl bg-[#0B3B66] text-white font-extrabold text-xs shadow-xs">DESPACHO DEL ALCALDE</div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+            <span class="text-sm font-extrabold uppercase text-[#0B3B66] block mb-3 text-center">Organigrama — Administración Central del Municipio de Chiriguaná</span>
+            <div class="flex flex-col items-center gap-3">
+              <div class="px-5 py-2 rounded-xl bg-[#0B3B66] text-white font-extrabold text-sm shadow-xs">DESPACHO DEL ALCALDE</div>
               <div class="flex flex-wrap justify-center gap-2">
-                <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Oficina de Talento Humano</span>
-                <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Oficina Asesora Jurídica</span>
-                <span class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Oficina de Gestión e Inclusión Social</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold">Oficina de Talento Humano</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold">Oficina Asesora Jurídica</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold">Oficina de Gestión e Inclusión Social</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 w-full pt-1">
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. Local de Salud</div>
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. de Hacienda</div>
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. General</div>
-                <div class="p-2 rounded-lg bg-[#15803D] text-white text-[11px] font-bold text-center flex flex-col items-center justify-center">
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. Local de Salud</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. de Hacienda</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. General</div>
+                <div class="p-2.5 rounded-lg bg-[#15803D] text-white text-xs sm:text-sm font-bold text-center flex flex-col items-center justify-center">
                   <span>Sec. de Planeación</span>
-                  <span class="text-[9px] bg-white/20 px-1.5 py-0.5 rounded mt-1">Of. Servicios Públicos</span>
+                  <span class="text-xs bg-white/20 px-2 py-0.5 rounded mt-1">Of. Servicios Públicos</span>
                 </div>
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. Agricultura, Des. Econ. y Amb.</div>
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. de Gobierno</div>
-                <div class="p-2 rounded-lg bg-[#125B9A] text-white text-[11px] font-bold text-center flex items-center justify-center">Sec. de Obras Públicas</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. Agricultura, Des. Econ. y Amb.</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. de Gobierno</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. de Obras Públicas</div>
               </div>
             </div>
           </div>
@@ -581,110 +543,110 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 04 • Desarrollo del Informe</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Diagnóstico de la Empresa — Decreto 1072 de 2015</h2>
+            <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 04 • Desarrollo del Informe</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Diagnóstico de la Empresa — Decreto 1072 de 2015</h2>
           </div>
-          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Cumple</span>
-            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Cumple Parcial</span>
-            <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800">No Cumple</span>
-            <span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">No Aplica</span>
+          <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">Cumple</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">Cumple Parcial</span>
+            <span class="px-3 py-1 rounded-full bg-red-100 text-red-800">No Cumple</span>
+            <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700">No Aplica</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button onclick="switchSubTab('diag', 'diag-15')" id="btn-diag-15" class="diag-tab-btn text-left p-3.5 rounded-2xl border-2 border-[#0B3B66] bg-[#0B3B66] text-white transition cursor-pointer">
-            <span class="text-[10px] uppercase tracking-wider opacity-80 font-bold">Art. 2.2.4.6.15</span>
-            <p class="font-extrabold text-sm mt-0.5">Identificación de Peligros y Riesgos</p>
+          <button onclick="switchSubTab('diag', 'diag-15')" id="btn-diag-15" class="diag-tab-btn text-left p-4 rounded-2xl border-2 border-[#0B3B66] bg-[#0B3B66] text-white transition cursor-pointer">
+            <span class="text-xs uppercase tracking-wider opacity-85 font-bold">Art. 2.2.4.6.15</span>
+            <p class="font-extrabold text-base mt-0.5">Identificación de Peligros y Riesgos</p>
           </button>
-          <button onclick="switchSubTab('diag', 'diag-25')" id="btn-diag-25" class="diag-tab-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-[#0B3B66] hover:border-[#125B9A] transition cursor-pointer">
-            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Art. 2.2.4.6.25</span>
-            <p class="font-extrabold text-sm mt-0.5">Amenazas y Plan de Emergencias</p>
+          <button onclick="switchSubTab('diag', 'diag-25')" id="btn-diag-25" class="diag-tab-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-[#0B3B66] hover:border-[#125B9A] transition cursor-pointer">
+            <span class="text-xs uppercase tracking-wider text-slate-500 font-bold">Art. 2.2.4.6.25</span>
+            <p class="font-extrabold text-base mt-0.5">Amenazas y Plan de Emergencias</p>
           </button>
-          <button onclick="switchSubTab('diag', 'diag-22')" id="btn-diag-22" class="diag-tab-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white text-[#0B3B66] hover:border-[#125B9A] transition cursor-pointer">
-            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Art. 2.2.4.6.22</span>
-            <p class="font-extrabold text-sm mt-0.5">Efectividad de Medidas</p>
+          <button onclick="switchSubTab('diag', 'diag-22')" id="btn-diag-22" class="diag-tab-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white text-[#0B3B66] hover:border-[#125B9A] transition cursor-pointer">
+            <span class="text-xs uppercase tracking-wider text-slate-500 font-bold">Art. 2.2.4.6.22</span>
+            <p class="font-extrabold text-base mt-0.5">Efectividad de Medidas</p>
           </button>
         </div>
 
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
           <!-- Art. 2.2.4.6.15 -->
-          <div id="diag-15" class="diag-tab-panel grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. a — Matriz GTC 45</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Cumple Parcial</span></div>
-              <p class="text-xs text-slate-600">Matriz GTC 45 en Talento Humano, pero omite peligros reales de la PTAP y del Coliseo de Ferias.</p>
+          <div id="diag-15" class="diag-tab-panel grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. a — Matriz GTC 45</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900 shrink-0">Cumple Parcial</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Matriz GTC 45 en Talento Humano, pero omite peligros reales de la PTAP y del Coliseo de Ferias.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. b — Actualización ante cambios</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">Sin actualización ante traslados de Catastro Multipropósito y proyección de Agricultura al Coliseo.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. b — Actualización ante cambios</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin actualización ante traslados de Catastro Multipropósito y proyección de Agricultura al Coliseo.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. c — Metodologías complementarias</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Luxometría en 10 oficinas y batería psicosocial Formas A y B a 67 trabajadores con ARL Positiva.</p>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. c — Metodologías complementarias</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Luxometría en 10 oficinas y batería psicosocial Formas A y B a 67 trabajadores con ARL Positiva.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. d — Sustancias cancerígenas</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">No Aplica</span></div>
-              <p class="text-xs text-slate-600">Entidad pública sin procesos industriales con sustancias cancerígenas catalogadas.</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. d — Sustancias cancerígenas</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 shrink-0">No Aplica</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Entidad pública sin procesos industriales con sustancias cancerígenas catalogadas.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. e — Socialización al COPASST</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">No socializado al COPASST; ausencia de reuniones y actas mensuales.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. e — Socialización al COPASST</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">No socializado al COPASST; ausencia de reuniones y actas mensuales.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. f — Actividades Decreto 2090/2003</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">No Aplica</span></div>
-              <p class="text-xs text-slate-600">Sin actividades permanentes de alto riesgo contempladas en el Decreto 2090 de 2003.</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. f — Actividades Decreto 2090/2003</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700 shrink-0">No Aplica</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin actividades permanentes de alto riesgo contempladas en el Decreto 2090 de 2003.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 md:col-span-2">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Lit. g — Jerarquización de controles</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Cumple Parcial</span></div>
-              <p class="text-xs text-slate-600">Cumple controles administrativos, pausas activas y asesoría en EPP; falla en controles de ingeniería en Palacio Municipal, Coliseo de Ferias y PTAP.</p>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 md:col-span-2">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Lit. g — Jerarquización de controles</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900 shrink-0">Cumple Parcial</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Cumple controles administrativos, pausas activas y asesoría en EPP; falla en controles de ingeniería en Palacio Municipal, Coliseo de Ferias y PTAP.</p>
             </div>
           </div>
 
           <!-- Art. 2.2.4.6.25 -->
-          <div id="diag-25" class="diag-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 1 — Amenazas documentadas</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Amenazas naturales, tecnológicas y sociales identificadas y documentadas.</p>
+          <div id="diag-25" class="diag-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 1 — Amenazas documentadas</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Amenazas naturales, tecnológicas y sociales identificadas y documentadas.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 2, 3, 4 y 6 — Plan e Inventario</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Plan de Emergencias, análisis de vulnerabilidad e inventario físico de equipos.</p>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 2, 3, 4 y 6 — Plan e Inventario</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Plan de Emergencias, análisis de vulnerabilidad e inventario físico de equipos.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 5, 7 y 8 — Recursos y Vulnerabilidad</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">Sin ejecución presupuestal para recarga de extintores, botiquines, detectores de gas cloro PTAP y despeje de vías.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 5, 7 y 8 — Recursos y Vulnerabilidad</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin ejecución presupuestal para recarga de extintores, botiquines, detectores de gas cloro PTAP y despeje de vías.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 9, 10 y 11 — Simulacro y Brigada</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">Sin simulacro anual de evacuación y brigada sin entrenamiento práctico ni dotación.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 9, 10 y 11 — Simulacro y Brigada</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin simulacro anual de evacuación y brigada sin entrenamiento práctico ni dotación.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 md:col-span-2">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 12, 13 y 14 — Inspecciones y SNGRD</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Inspecciones SST a extintores/botiquines y articulación con Bomberos, Defensa Civil y Hospital Local.</p>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 md:col-span-2">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 12, 13 y 14 — Inspecciones y SNGRD</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Inspecciones SST a extintores/botiquines y articulación con Bomberos, Defensa Civil y Hospital Local.</p>
             </div>
           </div>
 
           <!-- Art. 2.2.4.6.22 -->
-          <div id="diag-22" class="diag-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 1, 2 y 3 — Matriz Legal y PTA</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Matriz legal, objetivos, Plan de Trabajo en ALISSTA y pausas activas con líderes.</p>
+          <div id="diag-22" class="diag-tab-panel hidden grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 1, 2 y 3 — Matriz Legal y PTA</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Matriz legal, objetivos, Plan de Trabajo en ALISSTA y pausas activas con líderes.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 4 y 5 — No Conformidades</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900">Cumple Parcial</span></div>
-              <p class="text-xs text-slate-600">Registra reportes en ALISSTA, pero no cierra no conformidades físicas detectadas.</p>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 4 y 5 — No Conformidades</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900 shrink-0">Cumple Parcial</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Registra reportes en ALISSTA, pero no cierra no conformidades físicas detectadas.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 6 — Vigilancia Epidemiológica</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">Sin exámenes médicos periódicos ni Programas de Vigilancia Epidemiológica (PVE) formales.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 6 — Vigilancia Epidemiológica</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin exámenes médicos periódicos ni Programas de Vigilancia Epidemiológica (PVE) formales.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 7, 8 y 10 — Seguimiento y ALISSTA</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-900">Cumple</span></div>
-              <p class="text-xs text-slate-600">Seguimiento a recomendaciones médicas, luxometría y módulos de ausentismo/accidentalidad en ALISSTA.</p>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 7, 8 y 10 — Seguimiento y ALISSTA</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 shrink-0">Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Seguimiento a recomendaciones médicas, luxometría y módulos de ausentismo/accidentalidad en ALISSTA.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200 md:col-span-2">
-              <div class="flex justify-between items-center gap-2 mb-1"><strong class="text-xs font-bold">Num. 9 — Auditoría y Revisión Alta Dirección</strong><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-200 text-red-900">No Cumple</span></div>
-              <p class="text-xs text-slate-600">Sin auditoría interna anual con el COPASST ni informe de Revisión por la Alta Dirección.</p>
+            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200 md:col-span-2">
+              <div class="flex justify-between items-center gap-2 mb-1.5"><strong class="text-sm sm:text-base font-bold text-[#0B3B66]">Num. 9 — Auditoría y Revisión Alta Dirección</strong><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-200 text-red-900 shrink-0">No Cumple</span></div>
+              <p class="text-sm sm:text-base text-slate-600 leading-snug">Sin auditoría interna anual con el COPASST ni informe de Revisión por la Alta Dirección.</p>
             </div>
           </div>
         </div>
@@ -699,42 +661,42 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-red-600">Sección 05 • Desarrollo del Informe</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Descripción de los Hallazgos Detectados</h2>
+            <span class="text-sm font-extrabold uppercase tracking-widest text-red-600">Sección 05 • Desarrollo del Informe</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Descripción de los Hallazgos Detectados</h2>
           </div>
           <div class="inline-flex p-1 rounded-xl bg-slate-200/90 self-start">
-            <button onclick="setFindingPanelMode('chart')" id="btn-fpanel-chart" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3B66] text-white transition cursor-pointer">Gráfico Luxometría</button>
-            <button onclick="setFindingPanelMode('detail')" id="btn-fpanel-detail" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Detalle del Hallazgo</button>
+            <button onclick="setFindingPanelMode('chart')" id="btn-fpanel-chart" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Gráfico Luxometría</button>
+            <button onclick="setFindingPanelMode('detail')" id="btn-fpanel-detail" class="px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Detalle del Hallazgo</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <!-- 6 Hallazgos Clicables -->
-          <div class="lg:col-span-5 space-y-2" id="findingsList"></div>
+          <div class="lg:col-span-5 space-y-2.5" id="findingsList"></div>
 
           <!-- Panel Derecho: Gráfico SVG de Luxometría o Detalle -->
           <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
             <div id="findingChartView" class="h-full flex flex-col justify-between gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 class="font-extrabold text-[#0B3B66] text-sm sm:text-base">Luxometría — Palacio Municipal (10 Oficinas)</h3>
-                  <p class="text-xs text-slate-500">Referencia mínima legal para trabajo de oficina: <strong class="text-red-600">300 lux</strong></p>
+                  <h3 class="font-extrabold text-[#0B3B66] text-base sm:text-lg">Luxometría — Palacio Municipal (10 Oficinas)</h3>
+                  <p class="text-sm text-slate-500">Referencia mínima legal para trabajo de oficina: <strong class="text-red-600">300 lux</strong></p>
                 </div>
-                <div class="px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-right">
-                  <p class="text-xs font-extrabold text-red-700">90% Incumplimiento</p>
-                  <p class="text-[10px] text-red-600 font-semibold">9 de 10 oficinas bajo norma</p>
+                <div class="px-3.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-right">
+                  <p class="text-sm font-extrabold text-red-700">90% Incumplimiento</p>
+                  <p class="text-xs text-red-600 font-semibold">9 de 10 oficinas bajo norma</p>
                 </div>
               </div>
               <div id="luxSvgContainer" class="w-full overflow-x-auto"></div>
-              <p class="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+              <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
                 Haz clic en cualquiera de los <strong>6 hallazgos</strong> de la izquierda para consultar su detalle técnico y sustento legal en el Decreto 1072 de 2015.
               </p>
             </div>
 
             <div id="findingDetailView" class="hidden h-full flex flex-col justify-between">
-              <div id="findingDetailContent" class="space-y-3"></div>
+              <div id="findingDetailContent" class="space-y-4"></div>
               <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
-                <button onclick="setFindingPanelMode('chart')" class="text-xs font-extrabold text-[#125B9A] hover:text-[#15803D] cursor-pointer">Volver al gráfico de luxometría →</button>
+                <button onclick="setFindingPanelMode('chart')" class="text-sm font-extrabold text-[#125B9A] hover:text-[#15803D] cursor-pointer">Volver al gráfico de luxometría →</button>
               </div>
             </div>
           </div>
@@ -749,22 +711,22 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 06 • Desarrollo del Informe</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Prioridades de SST — Decreto 1072 de 2015</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 06 • Desarrollo del Informe</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Prioridades de SST — Decreto 1072 de 2015</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- 1. Gestión de la Salud -->
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div class="p-4 sm:p-5 bg-[#15803D] text-white">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-lime-200">Prioridad 01</span>
-              <h3 class="font-extrabold text-lg">Gestión de la Salud</h3>
-              <p class="text-xs text-emerald-100">Prevención de Enfermedad Laboral</p>
+              <span class="text-xs font-bold uppercase tracking-widest text-lime-200">Prioridad 01</span>
+              <h3 class="font-extrabold text-xl">Gestión de la Salud</h3>
+              <p class="text-sm text-emerald-100">Prevención de Enfermedad Laboral</p>
             </div>
-            <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 flex-1">
+            <div class="p-5 space-y-3.5 text-sm sm:text-base text-slate-600 flex-1">
               <div>
-                <p class="font-extrabold text-[#0B3B66] text-xs uppercase mb-1">Identificación</p>
-                <ul class="list-disc pl-4 space-y-1">
+                <p class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1.5">Identificación</p>
+                <ul class="list-disc pl-4 space-y-1.5 leading-snug">
                   <li><strong>Físico:</strong> Déficit lumínico (89–250 lux) y estrés térmico (&gt;35 °C).</li>
                   <li><strong>Psicosocial:</strong> Carga mental, demandas cuantitativas y responsabilidad (67 trabajadores).</li>
                   <li><strong>Biomecánico:</strong> Sedente/digitación y sobreesfuerzos en PTAP.</li>
@@ -772,8 +734,8 @@
                 </ul>
               </div>
               <div class="pt-3 border-t border-slate-100">
-                <p class="font-extrabold text-[#15803D] text-xs uppercase mb-1">Intervención y Enfoque</p>
-                <p>Exámenes periódicos, paneles LED, PVE visual/ergonómico/psicosocial, líderes de pausas activas y gestión de EPP.</p>
+                <p class="font-extrabold text-[#15803D] text-sm uppercase mb-1">Intervención y Enfoque</p>
+                <p class="leading-snug">Exámenes periódicos, paneles LED, PVE visual/ergonómico/psicosocial, líderes de pausas activas y gestión de EPP.</p>
               </div>
             </div>
           </div>
@@ -781,14 +743,14 @@
           <!-- 2. Gestión de Peligros y Riesgos -->
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div class="p-4 sm:p-5 bg-[#0B3B66] text-white">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-sky-200">Prioridad 02</span>
-              <h3 class="font-extrabold text-lg">Gestión de Peligros y Riesgos</h3>
-              <p class="text-xs text-sky-100">Prevención de Accidentes de Trabajo</p>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-200">Prioridad 02</span>
+              <h3 class="font-extrabold text-xl">Gestión de Peligros y Riesgos</h3>
+              <p class="text-sm text-sky-100">Prevención de Accidentes de Trabajo</p>
             </div>
-            <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 flex-1">
+            <div class="p-5 space-y-3.5 text-sm sm:text-base text-slate-600 flex-1">
               <div>
-                <p class="font-extrabold text-[#0B3B66] text-xs uppercase mb-1">Identificación (PTAP y sedes externas)</p>
-                <ul class="list-disc pl-4 space-y-1">
+                <p class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1.5">Identificación (PTAP y sedes externas)</p>
+                <ul class="list-disc pl-4 space-y-1.5 leading-snug">
                   <li><strong>Locativo/caídas:</strong> Sin barandas/pasamanos, losas rotas, cajas destapadas.</li>
                   <li><strong>Eléctrico:</strong> Tablero principal expuesto.</li>
                   <li><strong>Mecánico:</strong> Cilindros de cloro (900–1.000 kg).</li>
@@ -796,8 +758,8 @@
                 </ul>
               </div>
               <div class="pt-3 border-t border-slate-100">
-                <p class="font-extrabold text-[#125B9A] text-xs uppercase mb-1">Controles y Enfoque</p>
-                <p>Barandas anticorrosivas con rodapié, cubierta dieléctrica, polipasto certificado, rocería y adecuación del Coliseo.</p>
+                <p class="font-extrabold text-[#125B9A] text-sm uppercase mb-1">Controles y Enfoque</p>
+                <p class="leading-snug">Barandas anticorrosivas con rodapié, cubierta dieléctrica, polipasto certificado, rocería y adecuación del Coliseo.</p>
               </div>
             </div>
           </div>
@@ -805,21 +767,21 @@
           <!-- 3. Gestión de la Amenaza -->
           <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <div class="p-4 sm:p-5 bg-[#D99B00] text-white">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-100">Prioridad 03</span>
-              <h3 class="font-extrabold text-lg">Gestión de la Amenaza</h3>
-              <p class="text-xs text-amber-50">Preparación y Respuesta ante Emergencias</p>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-100">Prioridad 03</span>
+              <h3 class="font-extrabold text-xl">Gestión de la Amenaza</h3>
+              <p class="text-sm text-amber-50">Preparación y Respuesta ante Emergencias</p>
             </div>
-            <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-600 flex-1">
+            <div class="p-5 space-y-3.5 text-sm sm:text-base text-slate-600 flex-1">
               <div>
-                <p class="font-extrabold text-[#0B3B66] text-xs uppercase mb-1">Identificación</p>
-                <ul class="list-disc pl-4 space-y-1">
+                <p class="font-extrabold text-[#0B3B66] text-sm uppercase mb-1.5">Identificación</p>
+                <ul class="list-disc pl-4 space-y-1.5 leading-snug">
                   <li><strong>Internas:</strong> Fuga gas cloro PTAP, incendio eléctrico/Archivo y colapso de losas.</li>
                   <li><strong>Externas:</strong> Inundaciones lentas, vendavales, incendios forestales, sismos y orden público/hurtos.</li>
                 </ul>
               </div>
               <div class="pt-3 border-t border-slate-100">
-                <p class="font-extrabold text-[#D99B00] text-xs uppercase mb-1">Planificación y Enfoque</p>
-                <p>PON actualizados, detectores fijos/portátiles gas cloro con alarma, recarga extintores y botiquines, brigada entrenada/dotada y simulacro anual.</p>
+                <p class="font-extrabold text-[#D99B00] text-sm uppercase mb-1">Planificación y Enfoque</p>
+                <p class="leading-snug">PON actualizados, detectores fijos/portátiles gas cloro con alarma, recarga extintores y botiquines, brigada entrenada/dotada y simulacro anual.</p>
               </div>
             </div>
           </div>
@@ -832,47 +794,47 @@
     <!-- ======================================================= -->
     <section id="slide-7" data-hash="07-plan-accion" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-3.5">
+      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 07 • Desarrollo del Informe</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Plan de Acción o Propuesta de Mejoramiento</h2>
+            <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 07 • Desarrollo del Informe</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Plan de Acción o Propuesta de Mejoramiento</h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="px-4 py-2 rounded-2xl bg-[#0B3B66] text-white flex items-center gap-2.5 shadow-xs">
-              <span class="text-[10px] uppercase tracking-wider text-lime-300 font-bold">Inversión Estimada</span>
-              <span class="font-extrabold text-sm sm:text-base">$131.000.000 COP</span>
+              <span class="text-xs uppercase tracking-wider text-lime-300 font-bold">Inversión Estimada</span>
+              <span class="font-extrabold text-base sm:text-lg">$131.000.000 COP</span>
             </div>
             <div class="inline-flex p-1 rounded-xl bg-slate-200/90">
-              <button onclick="switchSubTab('plan', 'plan-tabla')" id="btn-plan-tabla" class="plan-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B3B66] text-white transition cursor-pointer">Tabla Matriz Completa</button>
-              <button onclick="switchSubTab('plan', 'plan-grafico')" id="btn-plan-grafico" class="plan-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Distribución Presupuestal SVG</button>
+              <button onclick="switchSubTab('plan', 'plan-tabla')" id="btn-plan-tabla" class="plan-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Tabla Matriz Completa</button>
+              <button onclick="switchSubTab('plan', 'plan-grafico')" id="btn-plan-grafico" class="plan-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Distribución Presupuestal SVG</button>
             </div>
           </div>
         </div>
 
         <!-- Filtros de la Tabla -->
-        <div id="planFiltersBar" class="flex flex-wrap gap-1.5">
-          <button onclick="filterPlan('all')" id="pfilt-all" class="pfilt-btn px-3 py-1 rounded-full text-xs font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todos (6)</button>
-          <button onclick="filterPlan('ingenieria')" id="pfilt-ingenieria" class="pfilt-btn px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Ingeniería / Locativo (3)</button>
-          <button onclick="filterPlan('gestion')" id="pfilt-gestion" class="pfilt-btn px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Gestión / Salud (2)</button>
-          <button onclick="filterPlan('emergencias')" id="pfilt-emergencias" class="pfilt-btn px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Emergencias (1)</button>
+        <div id="planFiltersBar" class="flex flex-wrap gap-2">
+          <button onclick="filterPlan('all')" id="pfilt-all" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todos (6)</button>
+          <button onclick="filterPlan('ingenieria')" id="pfilt-ingenieria" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Ingeniería / Locativo (3)</button>
+          <button onclick="filterPlan('gestion')" id="pfilt-gestion" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Gestión / Salud (2)</button>
+          <button onclick="filterPlan('emergencias')" id="pfilt-emergencias" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Emergencias (1)</button>
         </div>
 
         <!-- Vista 1: Tabla Matriz -->
         <div id="plan-tabla" class="plan-tab-panel bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto thin-scroll max-h-[54vh]">
-            <table class="w-full text-left border-collapse min-w-[820px]">
-              <thead class="sticky top-0 z-10 bg-[#0B3B66] text-white text-[11px] uppercase tracking-wider">
+          <div class="overflow-x-auto thin-scroll max-h-[56vh]">
+            <table class="w-full text-left border-collapse min-w-[880px]">
+              <thead class="sticky top-0 z-10 bg-[#0B3B66] text-white text-xs sm:text-sm uppercase tracking-wider">
                 <tr>
-                  <th class="p-3 font-bold w-[20%]">Falencia de SST detectada</th>
-                  <th class="p-3 font-bold w-[27%]">Actividad propuesta</th>
-                  <th class="p-3 font-bold w-[20%]">Recurso Técnico</th>
-                  <th class="p-3 font-bold w-[19%]">Recurso Humano</th>
-                  <th class="p-3 font-bold text-right w-[14%]">Recurso Financiero</th>
+                  <th class="p-3.5 font-bold w-[20%]">Falencia de SST detectada</th>
+                  <th class="p-3.5 font-bold w-[27%]">Actividad propuesta</th>
+                  <th class="p-3.5 font-bold w-[20%]">Recurso Técnico</th>
+                  <th class="p-3.5 font-bold w-[19%]">Recurso Humano</th>
+                  <th class="p-3.5 font-bold text-right w-[14%]">Recurso Financiero</th>
                 </tr>
               </thead>
-              <tbody id="planTableBody" class="divide-y divide-slate-200 text-xs text-slate-700"></tbody>
+              <tbody id="planTableBody" class="divide-y divide-slate-200 text-sm leading-snug text-slate-700"></tbody>
             </table>
           </div>
         </div>
@@ -881,8 +843,8 @@
         <div id="plan-grafico" class="plan-tab-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-5 flex flex-col items-center justify-center" id="budgetDonutContainer"></div>
-            <div class="md:col-span-7 space-y-2.5">
-              <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+            <div class="md:col-span-7 space-y-3">
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm sm:text-base text-emerald-900">
                 <strong>Prioridad financiera:</strong> El <strong>42,2% ($55.300.000 COP)</strong> se destina a controles de ingeniería en la PTAP, mitigando el riesgo más crítico de accidente grave o mortal.
               </div>
               <div id="budgetLegendContainer" class="space-y-2"></div>
@@ -899,13 +861,13 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 08 • Proyección Académica</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Idea de Investigación</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 08 • Proyección Académica</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Idea de Investigación</h2>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-6 bg-gradient-to-r from-[#0B3B66] to-[#125B9A] text-white">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-lime-300">Título de la Propuesta</span>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-lime-300">Título de la Propuesta</span>
             <h3 class="text-lg sm:text-xl lg:text-2xl font-extrabold mt-1 leading-snug">
               “Incidencia de la deficiencia de iluminación en el rendimiento laboral de los funcionarios de las oficinas administrativas del Palacio Municipal de la Alcaldía de Chiriguaná, Cesar, en el periodo 2026-2027”
             </h3>
@@ -913,37 +875,37 @@
 
           <div class="p-6 space-y-5">
             <!-- Ficha de delimitación -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-4 rounded-2xl bg-red-50 border border-red-200">
-                <span class="text-[10px] font-extrabold uppercase text-red-700">Problemática SST</span>
-                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">90% de oficinas entre 89 y 250 lux (&lt; 300 lux mínimo legal)</p>
+                <span class="text-xs font-extrabold uppercase text-red-700">Problemática SST</span>
+                <p class="text-sm sm:text-base font-bold text-slate-800 mt-1">90% de oficinas entre 89 y 250 lux (&lt; 300 lux mínimo legal)</p>
               </div>
               <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
-                <span class="text-[10px] font-extrabold uppercase text-[#0B3B66]">Espacio</span>
-                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">Oficinas administrativas del Palacio Municipal de Chiriguaná, Cesar</p>
+                <span class="text-xs font-extrabold uppercase text-[#0B3B66]">Espacio</span>
+                <p class="text-sm sm:text-base font-bold text-slate-800 mt-1">Oficinas administrativas del Palacio Municipal de Chiriguaná, Cesar</p>
               </div>
               <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-                <span class="text-[10px] font-extrabold uppercase text-[#15803D]">Tiempo</span>
-                <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">Periodo 2026 – 2027</p>
+                <span class="text-xs font-extrabold uppercase text-[#15803D]">Tiempo</span>
+                <p class="text-sm sm:text-base font-bold text-slate-800 mt-1">Periodo 2026 – 2027</p>
               </div>
             </div>
 
             <!-- Justificación en 3 pilares -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span class="inline-block px-2 py-0.5 rounded-md bg-[#0B3B66] text-white text-[10px] font-extrabold mb-2">Pilar 01</span>
-                <h4 class="font-extrabold text-[#0B3B66] text-sm mb-1">Hallazgo Cuantitativo en Luxometría</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Registros críticos verificados desde Contabilidad (89 lux) hasta Secretaría Local de Salud (126 lux), evidenciando exposición generalizada.</p>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#0B3B66] text-white text-xs font-extrabold mb-2">Pilar 01</span>
+                <h4 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Hallazgo Cuantitativo en Luxometría</h4>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Registros críticos verificados desde Contabilidad (89 lux) hasta Secretaría Local de Salud (126 lux), evidenciando exposición generalizada.</p>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span class="inline-block px-2 py-0.5 rounded-md bg-[#125B9A] text-white text-[10px] font-extrabold mb-2">Pilar 02</span>
-                <h4 class="font-extrabold text-[#0B3B66] text-sm mb-1">Impacto en Jornadas de 8 Horas</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">La penumbra genera fatiga visual, lentitud de lectura, pérdida de concentración y errores de digitación contable y jurídica.</p>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#125B9A] text-white text-xs font-extrabold mb-2">Pilar 02</span>
+                <h4 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Impacto en Jornadas de 8 Horas</h4>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">La penumbra genera fatiga visual, lentitud de lectura, pérdida de concentración y errores de digitación contable y jurídica.</p>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                <span class="inline-block px-2 py-0.5 rounded-md bg-[#15803D] text-white text-[10px] font-extrabold mb-2">Pilar 03</span>
-                <h4 class="font-extrabold text-[#0B3B66] text-sm mb-1">Valor Institucional y Productividad</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Aporta sustento estadístico para validar cómo la mejora LED incrementa la productividad, la calidad del servicio público y el bienestar.</p>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#15803D] text-white text-xs font-extrabold mb-2">Pilar 03</span>
+                <h4 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Valor Institucional y Productividad</h4>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Aporta sustento estadístico para validar cómo la mejora LED incrementa la productividad, la calidad del servicio público y el bienestar.</p>
               </div>
             </div>
           </div>
@@ -958,36 +920,36 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 09 • Valor Agregado</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Aportes Realizados al SG-SST</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 09 • Valor Agregado</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Aportes Realizados al SG-SST</h2>
         </div>
 
-        <div class="bg-[#0B3B66] text-white rounded-2xl p-4 sm:p-5 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-lime-300">Gestión Cotidiana Realizada</span>
-          <p class="text-xs sm:text-sm text-slate-100 mt-1 leading-relaxed">
+        <div class="bg-[#0B3B66] text-white rounded-2xl p-5 shadow-xs">
+          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-lime-300">Gestión Cotidiana Realizada</span>
+          <p class="text-sm sm:text-base text-slate-100 mt-1.5 leading-relaxed">
             Apoyo en luxometría (10 oficinas) • Socialización de responsabilidades SG-SST • Actualización de ALISSTA (ausentismo y actos/condiciones inseguras) • Programa de pausas activas con líder por dependencia • Orientación técnica en selección, uso y almacenamiento de EPP.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#7FB800] border-x border-b border-slate-200 shadow-sm">
-            <span class="text-[11px] font-extrabold uppercase text-[#15803D]">Aporte Estratégico 01</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-base mt-1 mb-2">Capacitación y Transferencia en ALISSTA</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-xs font-extrabold uppercase text-[#15803D]">Aporte Estratégico 01</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-lg mt-1 mb-2">Capacitación y Transferencia en ALISSTA</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Formación práctica a la Secretaría y Oficina de Talento Humano para lograr <strong>autonomía institucional</strong> en la administración del Plan de Trabajo, investigación de AT, ausentismo e indicadores.
             </p>
           </div>
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#125B9A] border-x border-b border-slate-200 shadow-sm">
-            <span class="text-[11px] font-extrabold uppercase text-[#125B9A]">Aporte Estratégico 02</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-base mt-1 mb-2">Borrador del Reglamento Interno de Trabajo (SST)</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-xs font-extrabold uppercase text-[#125B9A]">Aporte Estratégico 02</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-lg mt-1 mb-2">Borrador del Reglamento Interno de Trabajo (SST)</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Incorporación de deberes preventivos, normas de higiene y seguridad industrial, uso de EPP, reporte de actos/condiciones inseguras, participación en COPASST/CCL y atención de recomendaciones médicas.
             </p>
           </div>
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#D99B00] border-x border-b border-slate-200 shadow-sm">
-            <span class="text-[11px] font-extrabold uppercase text-[#D99B00]">Aporte Estratégico 03</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-base mt-1 mb-2">Borrador del Manual de Funciones de la PTAP</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-xs font-extrabold uppercase text-[#D99B00]">Aporte Estratégico 03</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-lg mt-1 mb-2">Borrador del Manual de Funciones de la PTAP</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Lineamientos estandarizados para captación, coagulación, floculación, sedimentación, filtración y cloración, integrando protocolos seguros de cloro gaseoso, PAC, protección respiratoria y emergencias.
             </p>
           </div>
@@ -1002,40 +964,40 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 10 • Innovación y Gestión</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Recomendaciones Generales</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 10 • Innovación y Gestión</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Recomendaciones Generales</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex gap-4 items-start">
             <div class="w-11 h-11 rounded-2xl bg-[#0B3B66] text-[#7FB800] font-extrabold flex items-center justify-center shrink-0">01</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Sistema Digital de Reporte e Inspección por Códigos QR</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ubicados en secretarías, PTAP y Coliseo para reporte móvil en tiempo real (luminarias, daños locativos, vencimiento de cartuchos EPP) conectado a tableros en Talento Humano y ALISSTA.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-lg mb-1.5">Sistema Digital de Reporte e Inspección por Códigos QR</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Ubicados en secretarías, PTAP y Coliseo para reporte móvil en tiempo real (luminarias, daños locativos, vencimiento de cartuchos EPP) conectado a tableros en Talento Humano y ALISSTA.</p>
             </div>
           </div>
 
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex gap-4 items-start">
             <div class="w-11 h-11 rounded-2xl bg-[#125B9A] text-amber-300 font-extrabold flex items-center justify-center shrink-0">02</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Procedimiento “Visto Bueno Previo de SST”</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Aval técnico obligatorio entre Secretaría General, Planeación y Talento Humano antes de trasladar dependencias o entregar sedes, garantizando ≥300 lux, confort térmico y seguridad eléctrica.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-lg mb-1.5">Procedimiento “Visto Bueno Previo de SST”</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Aval técnico obligatorio entre Secretaría General, Planeación y Talento Humano antes de trasladar dependencias o entregar sedes, garantizando ≥300 lux, confort térmico y seguridad eléctrica.</p>
             </div>
           </div>
 
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex gap-4 items-start">
             <div class="w-11 h-11 rounded-2xl bg-[#15803D] text-white font-extrabold flex items-center justify-center shrink-0">03</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Red de Líderes y Programa “Oficina Segura y Saludable”</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Retos trimestrales articulados con COPASST y CCL (pausas activas, orden, reporte proactivo y buen trato) incentivados mediante salario emocional.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-lg mb-1.5">Red de Líderes y Programa “Oficina Segura y Saludable”</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Retos trimestrales articulados con COPASST y CCL (pausas activas, orden, reporte proactivo y buen trato) incentivados mediante salario emocional.</p>
             </div>
           </div>
 
           <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex gap-4 items-start">
             <div class="w-11 h-11 rounded-2xl bg-[#D99B00] text-white font-extrabold flex items-center justify-center shrink-0">04</div>
             <div>
-              <h3 class="font-extrabold text-[#0B3B66] text-base mb-1.5">Alianza Estratégica en Emergencias Químicas y Rescate</h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Convenio de cooperación con Bomberos Voluntarios de Chiriguaná, Defensa Civil Colombiana y brigadas del sector minero para prácticas reales de fugas de gas cloro y evacuación a bajo costo.</p>
+              <h3 class="font-extrabold text-[#0B3B66] text-lg mb-1.5">Alianza Estratégica en Emergencias Químicas y Rescate</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Convenio de cooperación con Bomberos Voluntarios de Chiriguaná, Defensa Civil Colombiana y brigadas del sector minero para prácticas reales de fugas de gas cloro y evacuación a bajo costo.</p>
             </div>
           </div>
         </div>
@@ -1049,35 +1011,35 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 11 • Síntesis Gerencial</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Conclusiones</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 11 • Síntesis Gerencial</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Conclusiones</h2>
         </div>
 
-        <div class="bg-gradient-to-r from-[#0B3B66] to-[#125B9A] text-white rounded-2xl p-5 shadow-xs">
-          <p class="text-xs sm:text-sm lg:text-base leading-relaxed text-slate-100">
+        <div class="bg-gradient-to-r from-[#0B3B66] to-[#125B9A] text-white rounded-2xl p-5 sm:p-6 shadow-xs">
+          <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-100">
             El diagnóstico del SG-SST bajo el Decreto 1072 de 2015, junto con las prioridades, el plan de acción y las recomendaciones formuladas, constituye una <strong>herramienta gerencial estratégica</strong> con beneficios directos en lo laboral, social y económico para la Alcaldía Municipal de Chiriguaná.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#15803D] border-x border-b border-slate-200 shadow-sm space-y-2">
-            <span class="text-xs font-extrabold uppercase text-[#15803D]">Dimensión 01 • Laboral</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-lg">Laboral y Preventiva</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-sm font-extrabold uppercase text-[#15803D]">Dimensión 01 • Laboral</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-xl">Laboral y Preventiva</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Control de raíz de peligros críticos en PTAP, Coliseo y Palacio Municipal protegiendo a los 67 funcionarios, trabajadores oficiales y contratistas; drástica reducción de accidentes graves/mortales y enfermedades laborales.
             </p>
           </div>
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#125B9A] border-x border-b border-slate-200 shadow-sm space-y-2">
-            <span class="text-xs font-extrabold uppercase text-[#125B9A]">Dimensión 02 • Social</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-lg">Social y Desempeño</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-sm font-extrabold uppercase text-[#125B9A]">Dimensión 02 • Social</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-xl">Social y Desempeño</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Menor ausentismo por fatiga visual, TME y sobrecarga mental gracias a exámenes periódicos, PVE, iluminación adecuada y pausas activas; mayor eficiencia administrativa y capacidad instalada (ALISSTA, RIT, Manual PTAP).
             </p>
           </div>
           <div class="bg-white rounded-3xl p-6 border-t-4 border-[#D99B00] border-x border-b border-slate-200 shadow-sm space-y-2">
-            <span class="text-xs font-extrabold uppercase text-[#D99B00]">Dimensión 03 • Económica</span>
-            <h3 class="font-extrabold text-[#0B3B66] text-lg">Seguridad Patrimonial</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <span class="text-sm font-extrabold uppercase text-[#D99B00]">Dimensión 03 • Económica</span>
+            <h3 class="font-extrabold text-[#0B3B66] text-xl">Seguridad Patrimonial</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
               Cumplimiento efectivo del Decreto 1072 de 2015, prevención de sanciones y multas del Ministerio del Trabajo y blindaje de las finanzas públicas ante demandas de reparación directa o culpa patronal.
             </p>
           </div>
@@ -1093,18 +1055,18 @@
       <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 12 • Evidencias de Práctica</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Registro Fotográfico</h2>
+            <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 12 • Evidencias de Práctica</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Registro Fotográfico</h2>
           </div>
           <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-200/90 self-start gap-1">
-            <button onclick="filterPhotos('all')" id="btn-pf-all" class="pf-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todas (10)</button>
-            <button onclick="filterPhotos('Emergencias')" id="btn-pf-Emergencias" class="pf-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Emergencias (2)</button>
-            <button onclick="filterPhotos('Locativo')" id="btn-pf-Locativo" class="pf-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Inspección Locativa y Aseo (5)</button>
-            <button onclick="filterPhotos('Gestión SG-SST')" id="btn-pf-Gestión SG-SST" class="pf-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Gestión SG-SST (3)</button>
+            <button onclick="filterPhotos('all')" id="btn-pf-all" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todas (10)</button>
+            <button onclick="filterPhotos('Emergencias')" id="btn-pf-Emergencias" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Emergencias (2)</button>
+            <button onclick="filterPhotos('Locativo')" id="btn-pf-Locativo" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Inspección Locativa y Aseo (5)</button>
+            <button onclick="filterPhotos('Gestión SG-SST')" id="btn-pf-Gestión SG-SST" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Gestión SG-SST (3)</button>
           </div>
         </div>
 
-        <div id="evidenceGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+        <div id="evidenceGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
       </div>
     </section>
 
@@ -1115,8 +1077,8 @@
       <div class="watermark-bg" data-slot="watermark"></div>
       <div class="relative z-10 max-w-5xl w-full mx-auto my-auto space-y-5">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-[#15803D]">Sección 13 • Fuentes Oficiales</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B3B66]">Referencias Bibliográficas</h2>
+          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 13 • Fuentes Oficiales</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Referencias Bibliográficas</h2>
         </div>
 
         <div class="space-y-3.5">
@@ -1133,9 +1095,9 @@
               <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
                 Decreto 1072 de 2015. <em>Por medio del cual se expide el Decreto Único Reglamentario del Sector Trabajo.</em> Ministerio de Trabajo. 26 de mayo de 2015.
               </p>
-              <a href="https://www.mintrabajo.gov.co" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0B3B66] hover:text-white text-[#0B3B66] text-xs font-bold transition">
+              <a href="https://www.mintrabajo.gov.co" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0B3B66] hover:text-white text-[#0B3B66] text-sm font-bold transition">
                 Consultar portal oficial del Ministerio del Trabajo
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
             </div>
           </div>
@@ -1143,19 +1105,19 @@
 
         <!-- Marco Técnico Normativo Complementario -->
         <div class="bg-[#0B3B66]/5 border border-[#0B3B66]/15 rounded-3xl p-5">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0B3B66] block mb-3">Marco Técnico Normativo Referenciado en la Práctica</span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
-              <strong class="text-[#0B3B66] block mb-0.5">GTC 45 (ICONTEC)</strong>
-              <span class="text-slate-600">Guía para la identificación de los peligros y la valoración de los riesgos en SST.</span>
+          <span class="text-sm font-extrabold uppercase tracking-wider text-[#0B3B66] block mb-3">Marco Técnico Normativo Referenciado en la Práctica</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200">
+              <strong class="text-[#0B3B66] text-base block mb-1">GTC 45 (ICONTEC)</strong>
+              <span class="text-slate-600 leading-snug">Guía para la identificación de los peligros y la valoración de los riesgos en SST.</span>
             </div>
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
-              <strong class="text-[#15803D] block mb-0.5">Batería de Riesgo Psicosocial</strong>
-              <span class="text-slate-600">Instrumentos de evaluación de factores de riesgo psicosocial (Formas A y B).</span>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200">
+              <strong class="text-[#15803D] text-base block mb-1">Batería de Riesgo Psicosocial</strong>
+              <span class="text-slate-600 leading-snug">Instrumentos de evaluación de factores de riesgo psicosocial (Formas A y B).</span>
             </div>
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
-              <strong class="text-[#D99B00] block mb-0.5">Decreto 2090 de 2003</strong>
-              <span class="text-slate-600">Definición de actividades de alto riesgo para la salud del trabajador.</span>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200">
+              <strong class="text-[#D99B00] text-base block mb-1">Decreto 2090 de 2003</strong>
+              <span class="text-slate-600 leading-snug">Definición de actividades de alto riesgo para la salud del trabajador.</span>
             </div>
           </div>
         </div>
@@ -1176,37 +1138,37 @@
           <!-- Franja de logos sobre tarjetas blancas nítidas -->
           <div class="flex flex-wrap items-center justify-center gap-4">
             <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center gap-3 shadow-sm">
-              <div data-slot="logo-ac-gracias" class="h-11 sm:h-12 flex items-center justify-center"></div>
+              <div data-slot="logo-ac-gracias" class="h-12 sm:h-14 flex items-center justify-center"></div>
               <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
-              <div data-slot="slogan-gracias" class="h-7 sm:h-8 flex items-center justify-center"></div>
+              <div data-slot="slogan-gracias" class="h-8 sm:h-9 flex items-center justify-center"></div>
             </div>
             <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center justify-center shadow-sm">
-              <div data-slot="banner-alcaldia-gracias" class="h-11 sm:h-12 flex items-center justify-center"></div>
+              <div data-slot="banner-alcaldia-gracias" class="h-12 sm:h-14 flex items-center justify-center"></div>
             </div>
           </div>
 
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs font-extrabold uppercase tracking-wider mb-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-sm font-extrabold uppercase tracking-wider mb-2">
               Fin de la Presentación
             </span>
             <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#061F3E]">¡Muchas Gracias!</h2>
-            <p class="text-sm sm:text-base text-[#004B8D] font-bold mt-2">Quedo atento a las preguntas y observaciones del jurado</p>
+            <p class="text-base sm:text-lg text-[#004B8D] font-bold mt-2">Quedo atento a las preguntas y observaciones del jurado</p>
           </div>
 
-          <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-5 text-xs sm:text-sm space-y-1.5 text-[#1E293B]">
-            <p class="text-base sm:text-lg font-extrabold text-[#061F3E]">
+          <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-5 text-sm sm:text-base space-y-1.5 text-[#1E293B]">
+            <p class="text-lg sm:text-xl font-extrabold text-[#061F3E]">
               Alvaro Javier Paba Fontalvo
-              <span class="ml-1.5 inline-block px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-extrabold align-middle">Código 20202231106</span>
+              <span class="ml-1.5 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs sm:text-sm font-extrabold align-middle">Código 20202231106</span>
             </p>
             <p class="text-[#334155] font-medium">Administración de la Seguridad y Salud en el Trabajo · Universidad del Magdalena — CREO</p>
             <p class="text-[#0C6B43] font-extrabold">Alcaldía Municipal de Chiriguaná, Cesar · Octubre de 2026</p>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button onclick="goToSlide(1)" class="px-6 py-2.5 rounded-xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm transition cursor-pointer shadow-sm">
+            <button onclick="goToSlide(1)" class="px-6 py-2.5 rounded-xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
               Volver al Inicio (01)
             </button>
-            <button onclick="goToSlide(12)" class="px-6 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-extrabold text-sm transition cursor-pointer shadow-sm">
+            <button onclick="goToSlide(12)" class="px-6 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
               Abrir Evidencias (12)
             </button>
           </div>
@@ -1305,7 +1267,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <div id="lbCaption" class="p-4 sm:p-5 text-xs sm:text-sm text-slate-700 bg-white leading-relaxed"></div>
+      <div id="lbCaption" class="p-4 sm:p-5 text-sm sm:text-base text-slate-700 bg-white leading-relaxed"></div>
     </div>
   </div>
 
@@ -1556,7 +1518,7 @@
         const el = document.querySelector(`[data-slot="${slotName}"]`);
         if (!el) return;
         el.innerHTML = f.loaded
-          ? `<img src="${f.src}" alt="Campus Universidad del Magdalena" class="w-full h-full object-cover" />`
+          ? `<img src="${f.src}" alt="Campus Universidad del Magdalena" class="w-full h-full object-cover object-[center_70%] saturate-[1.08] contrast-[1.03]" />`
           : `<div class="w-full h-full bg-gradient-to-br from-[#0B3B66] via-[#125B9A] to-[#072642]"></div>`;
       });
 
@@ -1679,11 +1641,11 @@
     function buildFindingsList() {
       document.getElementById('findingsList').innerHTML = FINDINGS.map(f => `
         <button onclick="selectFinding(${f.num})" id="fbtn-${f.num}"
-          class="f-item w-full text-left p-3 rounded-2xl border border-slate-200 bg-white hover:border-[#125B9A] transition cursor-pointer flex items-start gap-3">
-          <span class="w-6 h-6 rounded-lg bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">0${f.num}</span>
+          class="f-item w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-[#125B9A] transition cursor-pointer flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-red-100 text-red-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">0${f.num}</span>
           <div class="min-w-0">
-            <span class="text-[10px] font-bold text-slate-400 uppercase">${f.norm}</span>
-            <p class="text-xs font-bold text-[#0B3B66] leading-snug">${f.title}</p>
+            <span class="text-xs font-bold text-slate-500 uppercase">${f.norm}</span>
+            <p class="text-sm font-bold text-[#0B3B66] leading-snug mt-0.5">${f.title}</p>
           </div>
         </button>
       `).join('');
@@ -1699,11 +1661,11 @@
       });
       document.getElementById('findingDetailContent').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold">Hallazgo 0${f.num}</span>
-          <span class="px-2.5 py-1 rounded-full bg-slate-100 text-[#0B3B66] text-xs font-bold">${f.norm} — Decreto 1072/2015</span>
+          <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-extrabold">Hallazgo 0${f.num}</span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-[#0B3B66] text-xs sm:text-sm font-bold">${f.norm} — Decreto 1072/2015</span>
         </div>
-        <h3 class="font-extrabold text-lg text-[#0B3B66]">${f.title}</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">${f.detail}</p>
+        <h3 class="font-extrabold text-xl text-[#0B3B66] leading-snug">${f.title}</h3>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${f.detail}</p>
       `;
       setFindingPanelMode('detail');
     }
@@ -1712,8 +1674,8 @@
       const isChart = mode === 'chart';
       document.getElementById('findingChartView').classList.toggle('hidden', !isChart);
       document.getElementById('findingDetailView').classList.toggle('hidden', isChart);
-      document.getElementById('btn-fpanel-chart').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
-      document.getElementById('btn-fpanel-detail').className = `px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${!isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
+      document.getElementById('btn-fpanel-chart').className = `px-3.5 py-2 rounded-lg text-sm font-bold transition cursor-pointer ${isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
+      document.getElementById('btn-fpanel-detail').className = `px-3.5 py-2 rounded-lg text-sm font-bold transition cursor-pointer ${!isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
     }
 
     function renderLuxSvgChart() {
@@ -1729,28 +1691,28 @@
         { name: 'Planeación', val: 210, label: '<250 lux', color: '#D99B00' },
         { name: 'Talento Humano', val: 318, label: '318 lux ✓', color: '#15803D' }
       ];
-      const W = 540, H = 285, left = 112, right = 66, maxVal = 350, rowH = 24;
+      const W = 580, H = 310, left = 132, right = 82, maxVal = 350, rowH = 27;
       const chartW = W - left - right;
       const x300 = left + (300 / maxVal) * chartW;
 
       const bars = data.map((d, i) => {
-        const y = 24 + i * rowH;
+        const y = 26 + i * rowH;
         const bw = (d.val / maxVal) * chartW;
         return `
           <g>
-            <text x="${left - 8}" y="${y + 13}" text-anchor="end" font-size="11" font-weight="600" fill="#1E293B">${d.name}</text>
-            <rect x="${left}" y="${y + 2}" width="${chartW}" height="14" rx="4" fill="#F1F5F9" />
-            <rect x="${left}" y="${y + 2}" width="${bw}" height="14" rx="4" fill="${d.color}"><title>${d.name}: ${d.label}</title></rect>
-            <text x="${left + bw + 6}" y="${y + 13}" font-size="10.5" font-weight="700" fill="${d.color}">${d.label}</text>
+            <text x="${left - 10}" y="${y + 15}" text-anchor="end" font-size="13" font-weight="700" fill="#1E293B">${d.name}</text>
+            <rect x="${left}" y="${y + 3}" width="${chartW}" height="16" rx="4" fill="#F1F5F9" />
+            <rect x="${left}" y="${y + 3}" width="${bw}" height="16" rx="4" fill="${d.color}"><title>${d.name}: ${d.label}</title></rect>
+            <text x="${left + bw + 8}" y="${y + 15}" font-size="12.5" font-weight="800" fill="${d.color}">${d.label}</text>
           </g>
         `;
       }).join('');
 
       document.getElementById('luxSvgContainer').innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[290px]">
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[320px]">
           ${bars}
-          <line x1="${x300}" y1="15" x2="${x300}" y2="${H - 10}" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4" />
-          <text x="${x300}" y="11" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DC2626">Mínimo Legal: 300 lux</text>
+          <line x1="${x300}" y1="18" x2="${x300}" y2="${H - 10}" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4" />
+          <text x="${x300}" y="13" text-anchor="middle" font-size="12.5" font-weight="800" fill="#DC2626">Mínimo Legal: 300 lux</text>
         </svg>
       `;
     }
@@ -1774,11 +1736,11 @@
       const rows = currentPlanFilter === 'all' ? PLAN_ROWS : PLAN_ROWS.filter(r => r.cat === currentPlanFilter);
       document.getElementById('planTableBody').innerHTML = rows.map(r => `
         <tr class="${r.highlight ? 'bg-emerald-50/40 hover:bg-emerald-50/70' : 'hover:bg-slate-50'}">
-          <td class="p-3 align-top font-bold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'}">${r.falencia}</td>
-          <td class="p-3 align-top">${r.actividad}</td>
-          <td class="p-3 align-top">${r.tecnico}</td>
-          <td class="p-3 align-top">${r.humano}</td>
-          <td class="p-3 align-top text-right font-extrabold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'} whitespace-nowrap">${r.valor}<div class="text-[10px] font-semibold text-slate-400">${r.pct}</div></td>
+          <td class="p-3.5 align-top font-bold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'}">${r.falencia}</td>
+          <td class="p-3.5 align-top">${r.actividad}</td>
+          <td class="p-3.5 align-top">${r.tecnico}</td>
+          <td class="p-3.5 align-top">${r.humano}</td>
+          <td class="p-3.5 align-top text-right font-extrabold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'} whitespace-nowrap">${r.valor}<div class="text-xs font-semibold text-slate-500">${r.pct}</div></td>
         </tr>
       `).join('');
     }
@@ -1807,15 +1769,15 @@
       document.getElementById('budgetDonutContainer').innerHTML = `
         <svg viewBox="0 0 200 200" class="w-48 h-48 sm:w-56 sm:h-56">
           ${slices}
-          <text x="100" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">TOTAL</text>
-          <text x="100" y="114" text-anchor="middle" font-size="16" font-weight="800" fill="#0B3B66">$131M</text>
+          <text x="100" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#64748B">TOTAL</text>
+          <text x="100" y="115" text-anchor="middle" font-size="18" font-weight="800" fill="#0B3B66">$131M</text>
         </svg>
       `;
 
       document.getElementById('budgetLegendContainer').innerHTML = items.map(it => `
-        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3 h-3 rounded-full shrink-0" style="background:${it.color}"></span>
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${it.color}"></span>
             <span class="font-semibold text-slate-700 truncate">${it.label}</span>
           </div>
           <span class="font-extrabold text-[#0B3B66] whitespace-nowrap">$${it.val.toFixed(1)}M (${it.pct}%)</span>
@@ -1851,15 +1813,15 @@
                 ? `<img src="${asset.src}" alt="Fotografía ${pad}" class="evidence-thumb group-hover:scale-105 transition duration-300" />`
                 : `
                   <svg class="w-7 h-7 text-slate-400 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
-                  <span class="text-[11px] font-extrabold text-[#0B3B66]">Foto ${pad}</span>
-                  <span class="mt-1 px-2 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-mono text-slate-500">./${ev.file}</span>
+                  <span class="text-xs font-extrabold text-[#0B3B66]">Foto ${pad}</span>
+                  <span class="mt-1 px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-mono text-slate-500">./${ev.file}</span>
                 `
               }
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0B3B66]/90 text-white text-[10px] font-extrabold">Foto ${pad}</span>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0B3B66]/90 text-white text-xs font-extrabold">Foto ${pad}</span>
             </div>
-            <div class="p-2.5 flex-1">
-              <p class="text-[11px] font-extrabold text-[#0B3B66] leading-tight">${ev.title}</p>
-              <p class="text-[10px] text-slate-500 mt-0.5">${ev.cat}</p>
+            <div class="p-3 flex-1">
+              <p class="text-sm font-extrabold text-[#0B3B66] leading-snug">${ev.title}</p>
+              <p class="text-xs font-medium text-slate-500 mt-1">${ev.cat}</p>
             </div>
           </div>
         `;

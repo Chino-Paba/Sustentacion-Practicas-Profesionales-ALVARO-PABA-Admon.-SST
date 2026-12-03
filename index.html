@@ -236,26 +236,6 @@
     <p id="timerToastMsg" class="font-bold leading-snug"></p>
   </div>
 
-      <span id="topCounter" class="px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
-      <h1 id="topTitle" class="text-xs sm:text-sm md:text-base font-extrabold text-[#0B3B66] truncate">Hoja de Presentación</h1>
-    </div>
-
-    <!-- Derecha: Estado Archivos (16) + Pantalla Completa -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <button onclick="openAssetsModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Verificar los 16 archivos en la raíz de main">
-        <span id="assetsStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-        <span class="hidden md:inline">Estado Archivos (16)</span>
-        <span class="md:hidden">Archivos</span>
-        <span id="assetsCountBadge" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B3B66]">0/16</span>
-      </button>
-
-      <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Pantalla Completa (Tecla F)">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
-        <span class="hidden lg:inline">Pantalla Completa</span>
-      </button>
-    </div>
-  </header>
-
   <!-- Barra fina de progreso -->
   <div class="h-1 w-full bg-slate-200 shrink-0">
     <div id="progressBar" class="h-full bg-gradient-to-r from-[#0B3B66] via-[#7FB800] to-[#D99B00] transition-all duration-300" style="width: 7.14%;"></div>
@@ -481,6 +461,44 @@
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gobierno</span>
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Víctimas</span>
                 <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Salud</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Sisbén</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Servicios Públicos y PTAP</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Agricultura (Coliseo de Ferias)</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200">Gestión e Inclusión Social / Casa del Adulto Mayor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña B: Aspectos Organizacionales -->
+        <div id="gen-org" class="gen-tab-panel hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+                <span class="text-[11px] font-extrabold uppercase text-[#0B3B66]">Misión</span>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Asegurar la prestación de servicios públicos y sociales que demanda la comunidad, impulsando obras y programas que mejoren la calidad de vida en la cabecera municipal, corregimientos y veredas.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+                <span class="text-[11px] font-extrabold uppercase text-[#15803D]">Visión (PDM 2024–2027 "¡Unidos por Chiriguaná!")</span>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Posicionarse como una entidad organizada y eficiente en el Cesar, con avances en agua potable, saneamiento, apoyo al campo, prevención de desastres y trabajo seguro.</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase text-[#D99B00] block mb-1.5">5 Valores del Código de Integridad</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Honestidad</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Respeto</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Compromiso</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Diligencia</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">Justicia</span>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                  <strong class="text-[#15803D]">Política SST (TH-SST-D-001 · v04 · 18/07/2024):</strong> Cumplimiento legal, prevención de ATEL, COPASST, recursos y mejora continua.
+                </div>
+              </div>
+            </div>
+
             <!-- Banner institucional Alcaldia.jpg sobre fondo blanco limpio -->
             <div class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col justify-between">
               <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#004B8D]">Identidad Institucional</span>
@@ -1385,7 +1403,6 @@
         if (s !== currentSlide) goToSlide(s, false);
       });
       document.addEventListener('click', () => closeTimerPopover());
-    });
     });
 
     // =========================================================

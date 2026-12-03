@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Informe Prácticas Profesionales SG-SST | Alvaro Paba</title>
+  <title>Sustentación Prácticas SG-SST | Alcaldía de Chiriguaná - Alvaro Paba</title>
   
+  <!-- SEO & Social Open Graph for GitHub Pages -->
+  <meta name="description" content="Dashboard Ejecutivo y Sustentación de Informe Final de Prácticas Profesionales en Administración de la Seguridad y Salud en el Trabajo - Universidad del Magdalena.">
+  <meta name="author" content="Alvaro Javier Paba Fontalvo">
+
   <!-- Google Fonts & Tailwind CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +16,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Phosphor / Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Chart.js for interactive analytics -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <script>
     tailwind.config = {
@@ -25,20 +27,13 @@
             display: ['"Space Grotesk"', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              400: '#2dd4bf',
-              500: '#0d9488',
-              600: '#0f766e',
-              900: '#134e4a',
-            },
-            accent: {
-              blue: '#0284c7',
-              navy: '#1e293b',
-              dark: '#0f172a',
-              card: '#ffffff',
-              border: '#e2e8f0',
+            unimag: {
+              blue: '#004b87',
+              navy: '#002f5d',
+              dark: '#001e3d',
+              wine: '#8b1538',
+              gold: '#c8922c',
+              green: '#84cc16'
             }
           }
         }
@@ -47,33 +42,35 @@
   </script>
 
   <style>
-    /* Custom Scrollbars para tema claro */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #eaf0f6; }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #eaf1f7; }
     ::-webkit-scrollbar-thumb { background: #cbd8e6; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9bb6d0; }
+    ::-webkit-scrollbar-thumb:hover { background: #004b87; }
 
     /* Fondo temático Institucional Unimagdalena */
     body {
-      background: linear-gradient(135deg, #f0f5fb 0%, #f6f8fc 50%, #edf3f9 100%);
-      background-attachment: fixed;
+      background: linear-gradient(135deg, rgba(240, 245, 251, 0.96) 0%, rgba(246, 248, 252, 0.94) 50%, rgba(237, 243, 249, 0.96) 100%),
+                  url('img/fondo_unimag.jpg') center center / cover no-repeat fixed;
     }
 
     .unimag-bg-mesh {
       background-image: 
-        radial-gradient(at 0% 0%, rgba(0, 75, 135, 0.07) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(139, 21, 56, 0.05) 0px, transparent 45%),
-        radial-gradient(at 100% 100%, rgba(200, 146, 44, 0.06) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(0, 90, 160, 0.05) 0px, transparent 40%);
+        radial-gradient(at 0% 0%, rgba(0, 75, 135, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(139, 21, 56, 0.06) 0px, transparent 45%),
+        radial-gradient(at 100% 100%, rgba(200, 146, 44, 0.07) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(0, 90, 160, 0.06) 0px, transparent 40%);
     }
 
     .glass-panel {
-      background: #ffffff;
-      border: 1px solid #dbe5ef;
-      box-shadow: 0 4px 18px -2px rgba(0, 56, 107, 0.06);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid #d8e4f0;
+      box-shadow: 0 4px 20px -2px rgba(0, 47, 93, 0.05);
     }
     .glass-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
       border: 1px solid #dce5ef;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 0 2px 10px -2px rgba(0, 47, 93, 0.04);
@@ -81,39 +78,17 @@
     .glass-card:hover {
       transform: translateY(-2px);
       border-color: #004b87;
-      box-shadow: 0 10px 24px -6px rgba(0, 75, 135, 0.14);
+      box-shadow: 0 10px 24px -6px rgba(0, 75, 135, 0.12);
     }
     .tab-active {
-      background: linear-gradient(90deg, #e8f1f8 0%, #ffffff 100%);
+      background: linear-gradient(90deg, #eaf2f8 0%, #ffffff 100%);
       border-left: 4px solid #004b87;
-      color: #00386b !important;
+      color: #002f5d !important;
       font-weight: 700;
     }
-    /* Animaciones suaves para ambientación temática */
-    @keyframes pulse-subtle {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.02); }
-    }
-    .animate-ambient {
-      animation: pulse-subtle 6s ease-in-out infinite;
-    }
-    .hero-img-banner {
-      position: relative;
-      overflow: hidden;
-      border-radius: 0.85rem;
-    }
-    .hero-img-banner::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0, 47, 93, 0.15) 0%, rgba(0, 47, 93, 0.75) 100%);
-    }
-    /* Estilos para Modo Sustentación (Fallback) */
+    /* Estilos de Modo Sustentación */
     body.presentation-mode {
       overflow: hidden !important;
-    }
-    body.presentation-mode header {
-      border-bottom-color: #cbd5e1;
     }
     body.presentation-mode #sidebar {
       display: none !important;
@@ -122,52 +97,61 @@
       padding: 1.5rem 2.5rem !important;
     }
     @media print {
-      aside, #nav-controls, #timer-widget, #driveModal, .no-print { display: none !important; }
+      aside, #nav-controls, #ghGuideModal, #driveModal, .no-print { display: none !important; }
       body, main { background: white !important; color: black !important; padding: 0 !important; margin: 0 !important; }
       .section-view { display: block !important; margin-bottom: 2rem; page-break-after: always; }
-      .glass-panel, .glass-card { background: none !important; border: 1px solid #ccc !important; box-shadow: none !important; color: black !important; }
+      .glass-panel, .glass-card { background: none !important; border: 1px solid #ccc !important; box-shadow: none !important; }
     }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col font-sans unimag-bg-mesh selection:bg-[#004b87] selection:text-white">
 
-  <!-- TOP EXECUTIVE BANNER & APP BAR (UNIMAGDALENA THEME) -->
-  <header class="h-16 border-b border-[#d2dfec] bg-white/95 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-40 shadow-xs">
+  <!-- TOP APP BAR -->
+  <header class="h-16 border-b border-[#d2dfec] bg-white/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 shadow-xs">
     <div class="flex items-center gap-3">
       <button id="toggleSidebarBtn" class="text-slate-600 hover:text-[#004b87] p-2 rounded-lg bg-slate-100 lg:hidden">
         <i class="fa-solid fa-bars"></i>
       </button>
       
-      <!-- Logos Institucionales en Header -->
+      <!-- Logos Oficiales de la Cabecera -->
       <div class="flex items-center gap-2">
-        <div class="h-10 px-2.5 py-1 bg-white rounded-xl border border-[#c8d9e8] flex items-center gap-2 shadow-xs">
-          <img src="https://academica.unimagdalena.edu.co/imgs/logo-unimagdalena.png" alt="Universidad del Magdalena" class="h-7 w-auto object-contain" onerror="this.src='https://placehold.co/120x40/f0f5fb/004b87?text=UNIMAGDALENA'">
+        <div class="h-11 px-2.5 py-1 bg-white rounded-xl border border-[#c8d9e8] flex items-center gap-2 shadow-xs">
+          <!-- Logo Unimagdalena -->
+          <img src="img/escudo_unimag.png" alt="Universidad del Magdalena" class="h-8 w-auto object-contain" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_unimag_sm.png';">
+          
+          <!-- Lema: Aún + incluyente e innovadora -->
+          <div class="hidden sm:flex items-center border-l border-[#d2dfec] pl-2 h-7">
+            <img src="img/incluyente.png" alt="Aún + incluyente e innovadora" class="h-5 w-auto object-contain" onerror="this.onerror=null; this.style.display='none'; document.getElementById('txtLemaHeader').classList.remove('hidden');">
+            <span id="txtLemaHeader" class="hidden text-xs font-black tracking-tight"><span class="text-[#84cc16]">AÚN+</span> <span class="text-[#004b87] font-semibold">incluyente</span></span>
+          </div>
+
           <div class="h-5 w-px bg-[#c8d9e8]"></div>
-          <!-- Logo Oficial de la Alcaldía -->
-          <div class="flex items-center px-1.5 py-0.5 rounded-lg h-7">
-            <img id="headerAlcaldiaLogo" src="https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600" alt="Alcaldía de Chiriguaná" class="h-7 w-auto max-w-[140px] object-contain shrink-0" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF=w1600';">
+
+          <!-- Logo Alcaldía de Chiriguaná -->
+          <div class="flex items-center px-1 rounded-lg h-7">
+            <img id="headerAlcaldiaLogo" src="img/logo_alcaldia.png" alt="Alcaldía de Chiriguaná" class="h-7 w-auto max-w-[130px] object-contain shrink-0" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600';">
           </div>
         </div>
       </div>
 
       <div class="hidden xl:block">
         <h1 class="text-sm font-bold tracking-tight text-[#002f5d] flex items-center gap-2 font-display">
-          SG-SST <span class="text-slate-500 font-normal">| Evaluación Dec. 1072/2015</span>
-          <span class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#e8f1f8] text-[#004b87] border border-[#bcd2e6]">Informe Final</span>
+          SG-SST <span class="text-slate-500 font-normal">| Alcaldía de Chiriguaná</span>
+          <span class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#e8f1f8] text-[#004b87] border border-[#bcd2e6]">GitHub Pages Ready</span>
         </h1>
         <p class="text-[11px] text-slate-500">Tutor Académico: Eusebio De La Hoz Luna • Tutor Empresarial: Silvia Rivera Moreno</p>
       </div>
     </div>
 
-    <!-- Actions & Sustentation Timer -->
-    <div class="flex items-center gap-3" id="nav-controls">
-      <!-- Sustentation Timer Widget -->
+    <!-- Acciones & Timer de Sustentación -->
+    <div class="flex items-center gap-2 sm:gap-3" id="nav-controls">
+      <!-- Cronómetro de sustentación -->
       <div id="timer-widget" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#edf4fa] border border-[#d2dfec] text-xs">
         <i class="fa-regular fa-clock text-[#004b87]"></i>
         <span class="text-slate-600">Tiempo:</span>
         <span id="timerDisplay" class="font-mono font-bold text-[#004b87]">15:00</span>
         <div class="flex items-center gap-1 ml-1">
-          <button id="timerToggleBtn" title="Iniciar/Pausar cronómetro" class="text-slate-500 hover:text-emerald-700 transition-colors">
+          <button id="timerToggleBtn" title="Iniciar/Pausar" class="text-slate-500 hover:text-emerald-700 transition-colors">
             <i class="fa-solid fa-play text-[10px]" id="timerPlayIcon"></i>
           </button>
           <button id="timerResetBtn" title="Reiniciar" class="text-slate-500 hover:text-[#8b1538] transition-colors">
@@ -176,26 +160,20 @@
         </div>
       </div>
 
-      <!-- Google Drive Sync Button -->
-      <button onclick="openDriveModal()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold flex items-center gap-2 transition-all">
-        <i class="fa-brands fa-google-drive text-sm text-emerald-600"></i>
-        <span class="hidden sm:inline">Vincular Drive / Fotos</span>
+      <!-- Guía GitHub Pages Modal -->
+      <button onclick="openGitHubGuideModal()" title="Estructura de carpetas para subir a tu repositorio" class="px-3 py-1.5 rounded-lg bg-[#f0f5fb] hover:bg-[#e1edf7] text-[#004b87] border border-[#bcd2e6] text-xs font-semibold flex items-center gap-1.5 transition-all">
+        <i class="fa-brands fa-github text-sm"></i>
+        <span class="hidden sm:inline">Estructura GitHub</span>
       </button>
 
-      <!-- Botón para Descargar HTML y guardar en Drive -->
-      <button onclick="downloadDashboardHtml()" title="Descargar archivo HTML para subir a Drive" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-semibold flex items-center gap-2 transition-all">
-        <i class="fa-solid fa-cloud-arrow-down text-sky-600"></i>
-        <span class="hidden sm:inline">Descargar Dashboard</span>
-      </button>
-
-      <!-- Fullscreen Presentation Mode (Unimagdalena Blue) -->
-      <button onclick="toggleFullscreenPresentation()" id="btnFullscreen" class="px-3 py-1.5 rounded-lg bg-[#004b87] hover:bg-[#00386b] text-white text-xs font-semibold shadow-xs flex items-center gap-2 transition-all">
+      <!-- Botón Modo Sustentación -->
+      <button onclick="toggleFullscreenPresentation()" id="btnFullscreen" class="px-3 py-1.5 rounded-lg bg-[#004b87] hover:bg-[#002f5d] text-white text-xs font-semibold shadow-xs flex items-center gap-2 transition-all">
         <i class="fa-solid fa-expand text-xs" id="fsIcon"></i>
-        <span id="fsText" class="hidden sm:inline">Modo Sustentación</span>
+        <span id="fsText" class="hidden sm:inline">Sustentar</span>
       </button>
 
-      <!-- Print / PDF Report -->
-      <button onclick="window.print()" title="Imprimir o Guardar PDF" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition">
+      <!-- Imprimir / PDF -->
+      <button onclick="window.print()" title="Imprimir informe en PDF" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition">
         <i class="fa-solid fa-print text-xs"></i>
       </button>
     </div>
@@ -203,26 +181,32 @@
 
   <div class="flex flex-1 overflow-hidden relative">
     
-    <!-- SIDEBAR NAVIGATION (UNIMAGDALENA THEME) -->
+    <!-- SIDEBAR DE NAVEGACIÓN -->
     <aside id="sidebar" class="w-64 bg-white/95 backdrop-blur-md border-r border-[#d2dfec] flex flex-col z-30 transition-all duration-300 -translate-x-full lg:translate-x-0 absolute lg:relative h-full shadow-xs">
       <div class="p-4 border-b border-[#e2eaf2]">
-        <!-- Logos Institucionales en Sidebar -->
+        <!-- Insignias en Sidebar -->
         <div class="p-3 mb-3 rounded-xl bg-gradient-to-b from-[#f0f5fb] to-white border border-[#d0e0ee] flex flex-col items-center justify-center gap-2">
           <div class="flex items-center justify-between w-full px-1 gap-2">
-            <img src="https://academica.unimagdalena.edu.co/imgs/logo-unimagdalena.png" alt="Universidad del Magdalena" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/110x35/f0f5fb/004b87?text=UNIMAGDALENA'">
+            <img src="img/escudo_unimag.png" alt="Universidad del Magdalena" class="h-9 w-auto object-contain" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_unimag_sm.png';">
             <div class="flex items-center px-1 py-0.5 rounded-lg">
-              <img id="sidebarAlcaldiaLogo" src="https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600" alt="Alcaldía de Chiriguaná" class="h-8 w-auto max-w-[110px] object-contain shrink-0" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF=w1600';">
+              <img id="sidebarAlcaldiaLogo" src="img/logo_alcaldia.png" alt="Alcaldía de Chiriguaná" class="h-8 w-auto max-w-[110px] object-contain shrink-0" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600';">
             </div>
           </div>
-          <span class="text-[10px] font-bold text-[#004b87] tracking-wider uppercase text-center border-t border-[#dce6f0] w-full pt-1.5">Alcaldía de Chiriguaná • Unimagdalena</span>
+          <!-- Lema Incluyente -->
+          <div class="w-full text-center py-1 px-2 rounded-md bg-white border border-[#e2eaf2] flex items-center justify-center">
+            <img src="img/incluyente.png" alt="Aún + incluyente e innovadora" class="h-4 w-auto object-contain" onerror="this.onerror=null; this.style.display='none'; document.getElementById('txtLemaSidebar').classList.remove('hidden');">
+            <p id="txtLemaSidebar" class="hidden text-[11px] font-black"><span class="text-[#84cc16]">AÚN +</span> <span class="text-[#004b87] font-bold">incluyente</span></p>
+          </div>
+          <span class="text-[9px] font-bold text-slate-500 tracking-wider uppercase text-center border-t border-[#dce6f0] w-full pt-1">Alcaldía de Chiriguaná • Unimagdalena</span>
         </div>
 
+        <!-- Ficha de Datos del Estudiante y Tutores -->
         <div class="p-3 rounded-xl bg-gradient-to-br from-[#f2f7fc] via-white to-[#fff8ed] border border-[#d2dfec]">
           <p class="text-[11px] font-bold text-[#004b87] uppercase tracking-widest font-display">Estudiante Sustentante</p>
-          <p class="text-sm font-extrabold text-slate-900 mt-1">Alvaro Javier Paba Fontalvo</p>
+          <p class="text-sm font-extrabold text-slate-900 mt-0.5">Alvaro Javier Paba Fontalvo</p>
           <p class="text-xs text-slate-500">Cód: 20202231106</p>
           
-          <div class="mt-2.5 pt-2 border-t border-[#e2eaf2] flex flex-col gap-1 text-[11px] text-slate-600">
+          <div class="mt-2 pt-2 border-t border-[#e2eaf2] flex flex-col gap-1 text-[11px] text-slate-600">
             <div class="flex items-center justify-between">
               <span class="text-slate-500">Tutor Académico:</span>
               <span class="text-[#004b87] font-bold">Eusebio De La Hoz</span>
@@ -239,78 +223,74 @@
         </div>
       </div>
 
-      <!-- Navigation Links -->
-      <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-1" id="navList">
-        <button onclick="switchSection('sec-inicio')" data-target="sec-inicio" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition tab-active">
+      <!-- Menú de Secciones -->
+      <nav class="flex-1 overflow-y-auto py-2.5 px-2 space-y-1" id="navList">
+        <button onclick="switchSection('sec-inicio')" data-target="sec-inicio" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition tab-active">
           <i class="fa-solid fa-building-columns w-4 text-center"></i> <span>1. Presentación e Identidad</span>
         </button>
-        <button onclick="switchSection('sec-objetivos')" data-target="sec-objetivos" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-objetivos')" data-target="sec-objetivos" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-bullseye w-4 text-center"></i> <span>2. Objetivos del Estudio</span>
         </button>
-        <button onclick="switchSection('sec-diagnostico')" data-target="sec-diagnostico" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-diagnostico')" data-target="sec-diagnostico" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-chart-pie w-4 text-center"></i> <span>3. Diagnóstico Dec. 1072</span>
         </button>
-        <button onclick="switchSection('sec-hallazgos')" data-target="sec-hallazgos" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-hallazgos')" data-target="sec-hallazgos" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-triangle-exclamation w-4 text-center"></i> <span>4. Hallazgos Críticos</span>
         </button>
-        <button onclick="switchSection('sec-prioridades')" data-target="sec-prioridades" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-prioridades')" data-target="sec-prioridades" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-heart-pulse w-4 text-center"></i> <span>5. Prioridades de SST</span>
         </button>
-        <button onclick="switchSection('sec-plan')" data-target="sec-plan" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-plan')" data-target="sec-plan" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-list-check w-4 text-center"></i> <span>6. Plan de Acción ($131M)</span>
         </button>
-        <button onclick="switchSection('sec-investigacion')" data-target="sec-investigacion" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-investigacion')" data-target="sec-investigacion" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-lightbulb w-4 text-center"></i> <span>7. Idea de Investigación</span>
         </button>
-        <button onclick="switchSection('sec-aportes')" data-target="sec-aportes" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-aportes')" data-target="sec-aportes" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-award w-4 text-center"></i> <span>8. Aportes Realizados</span>
         </button>
-        <button onclick="switchSection('sec-recomendaciones')" data-target="sec-recomendaciones" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-recomendaciones')" data-target="sec-recomendaciones" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-compass w-4 text-center"></i> <span>9. Recomendaciones</span>
         </button>
-        <button onclick="switchSection('sec-conclusiones')" data-target="sec-conclusiones" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-conclusiones')" data-target="sec-conclusiones" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-circle-check w-4 text-center"></i> <span>10. Conclusiones</span>
         </button>
-        <button onclick="switchSection('sec-galeria')" data-target="sec-galeria" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button onclick="switchSection('sec-galeria')" data-target="sec-galeria" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <i class="fa-solid fa-camera w-4 text-center"></i> <span>11. Galería Fotográfica</span>
         </button>
       </nav>
 
-      <!-- Slide navigation shortcuts footer -->
+      <!-- Pie con número de diapositiva -->
       <div class="p-3 border-t border-[#d2dfec] text-[11px] text-slate-500 flex justify-between items-center bg-[#f4f8fc]">
-        <span>Usa <kbd class="px-1.5 py-0.5 bg-white border border-[#c8d9e8] rounded font-mono shadow-xs">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-[#c8d9e8] rounded font-mono shadow-xs">→</kbd></span>
+        <span>Teclas: <kbd class="px-1.5 py-0.5 bg-white border border-[#c8d9e8] rounded font-mono shadow-xs">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-[#c8d9e8] rounded font-mono shadow-xs">→</kbd></span>
         <span id="slideIndicator" class="font-mono font-bold text-[#004b87]">1 / 11</span>
       </div>
     </aside>
 
-    <!-- MAIN DASHBOARD CONTENT AREA (UNIMAGDALENA THEME) -->
+    <!-- ÁREA PRINCIPAL -->
     <main class="flex-1 overflow-y-auto p-4 lg:p-7 relative unimag-bg-mesh" id="mainContent">
 
       <!-- ==============================================
            SECCIÓN 1: PRESENTACIÓN E IDENTIDAD
       =============================================== -->
       <section id="sec-inicio" class="section-view space-y-6">
-        <div class="glass-panel p-6 lg:p-8 rounded-2xl relative overflow-hidden bg-white border-[#d2dfec] shadow-xs">
-          <!-- Halos con los tres colores heráldicos de Unimagdalena: Azul, Vinotinto y Dorado -->
-          <div class="absolute -right-10 -bottom-10 w-96 h-96 bg-[#004b87]/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute right-32 -top-16 w-80 h-80 bg-[#8b1538]/5 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-10 bottom-0 w-72 h-72 bg-[#c8922c]/10 rounded-full blur-3xl pointer-events-none"></div>
-          
-          <!-- Banner Superior de Logos Institucionales -->
+        <div class="glass-panel p-6 lg:p-8 rounded-2xl relative overflow-hidden bg-white border-[#d2dfec]">
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-100">
-            <!-- Logo Unimagdalena -->
+            <!-- Bloque Unimagdalena -->
             <div class="flex items-center gap-3 bg-gradient-to-r from-[#f0f5fb] to-white px-4 py-2.5 rounded-xl border border-[#c8d9e8] shadow-xs">
-              <img src="https://academica.unimagdalena.edu.co/imgs/logo-unimagdalena.png" alt="Universidad del Magdalena" class="h-12 w-auto object-contain" onerror="this.src='https://placehold.co/140x45/f0f5fb/004b87?text=UNIMAGDALENA'">
+              <img src="img/escudo_unimag.png" alt="Universidad del Magdalena" class="h-12 w-auto object-contain" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_unimag_sm.png';">
               <div>
                 <p class="text-xs font-bold text-[#002f5d] tracking-wide font-display">UNIVERSIDAD DEL MAGDALENA</p>
-                <p class="text-[10px] text-[#8b1538] uppercase tracking-widest font-extrabold">1962 • Acreditada por Alta Calidad</p>
-                <p class="text-[10px] text-slate-500">CREO • Facultad de Ciencias Empresariales</p>
+                <div class="flex items-center gap-1.5 my-0.5">
+                  <img src="img/incluyente.png" alt="Aún + incluyente" class="h-4 w-auto object-contain" onerror="this.onerror=null; this.style.display='none';">
+                </div>
+                <p class="text-[10px] text-slate-500">1962 • Acreditada por Alta Calidad • CREO</p>
               </div>
             </div>
 
-            <!-- Logo Oficial de la Alcaldía de Chiriguaná -->
+            <!-- Bloque Alcaldía de Chiriguaná -->
             <div class="flex items-center px-4 py-2 rounded-xl border border-[#c8d9e8] bg-white shadow-xs max-w-sm">
-              <img id="heroAlcaldiaLogo" src="https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600" alt="Alcaldía Municipal de Chiriguaná" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF=w1600';">
+              <img id="heroAlcaldiaLogo" src="img/logo_alcaldia.png" alt="Alcaldía Municipal de Chiriguaná" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600';">
             </div>
           </div>
 
@@ -327,9 +307,27 @@
           </div>
         </div>
 
-        <!-- Academic & Corporate Grid -->
+        <!-- Banner Panorámico del Campus Unimagdalena -->
+        <div class="rounded-2xl overflow-hidden shadow-sm border border-[#c8d9e8] relative p-6 text-white flex flex-col md:flex-row items-center justify-between gap-4" style="background: linear-gradient(180deg, rgba(0, 47, 93, 0.75) 0%, rgba(0, 47, 93, 0.92) 100%), url('img/fondo_unimag.jpg') center center / cover no-repeat;">
+          <div class="space-y-1.5 z-10 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-semibold text-sky-200">
+              <i class="fa-solid fa-location-dot text-amber-300"></i> Campus Principal Santa Marta D.T.C.H
+            </div>
+            <h3 class="text-xl font-bold tracking-tight font-display">Universidad del Magdalena • Compromiso con la Región</h3>
+            <p class="text-xs text-sky-100 max-w-xl">Formando profesionales con excelencia académica en Administración de la Seguridad y Salud en el Trabajo para liderar procesos de bienestar laboral en el Caribe colombiano.</p>
+          </div>
+          <div class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl text-slate-800 shadow-lg flex items-center gap-2.5 z-10 shrink-0">
+            <img src="img/escudo_unimag.png" alt="Escudo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/7/7b/Escudo_unimag_sm.png';">
+            <div class="text-left">
+              <p class="text-[11px] font-black leading-tight"><span class="text-[#84cc16]">AÚN +</span> <span class="text-[#004b87]">incluyente</span></p>
+              <p class="text-[10px] font-bold text-[#004b87] leading-tight">e innovadora</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjetas Académicas -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Card Estudiante -->
+          <!-- Estudiante -->
           <div class="glass-card p-5 rounded-xl border-[#d8e4f0] border-t-2 border-t-[#004b87]">
             <div class="flex items-center gap-3 mb-3">
               <div class="w-10 h-10 rounded-lg bg-[#e8f1f8] border border-[#bcd2e6] flex items-center justify-center text-[#004b87]">
@@ -348,7 +346,7 @@
             </div>
           </div>
 
-          <!-- Card Tutores (Con Tutor Académico Resaltado) -->
+          <!-- Tutores -->
           <div class="glass-card p-5 rounded-xl border-[#d8e4f0] border-l-4 border-l-[#004b87]">
             <div class="flex items-center gap-3 mb-3">
               <div class="w-10 h-10 rounded-lg bg-[#fff8ed] border border-[#f3d9a8] flex items-center justify-center text-[#c8922c]">
@@ -379,7 +377,7 @@
             </div>
           </div>
 
-          <!-- Card Datos Alcaldía -->
+          <!-- Entidad Patrocinadora -->
           <div class="glass-card p-5 rounded-xl border-[#d8e4f0] border-t-2 border-t-[#8b1538]">
             <div class="flex items-center gap-3 mb-3">
               <div class="w-10 h-10 rounded-lg bg-[#fdf2f4] border border-[#f5c6cb] flex items-center justify-center text-[#8b1538]">
@@ -408,11 +406,11 @@
             <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
               <div class="p-3 rounded-lg bg-[#f8fbfe] border border-[#dce6f0]">
                 <span class="font-bold text-[#002f5d] block mb-1">Misión:</span>
-                Garantizar la prestación de servicios públicos y sociales oportunos en cabecera y corregimientos, ejecutando obras sostenibles y promoviendo el bienestar integral con atención digna y transparencia presupuestal.
+                Garantizar la prestación de servicios públicos y sociales oportunos en cabecera y corregimientos, impulsando obras y atención digna con transparencia presupuestal.
               </div>
               <div class="p-3 rounded-lg bg-[#f8fbfe] border border-[#dce6f0]">
                 <span class="font-bold text-[#002f5d] block mb-1">Visión (Plan 2024-2027 "¡Unidos por Chiriguaná!"):</span>
-                Consolidarse como modelo territorial en agua potable, saneamiento básico, fortalecimiento agropecuario y condiciones laborales óptimas y seguras para sus trabajadores.
+                Consolidarse como modelo territorial en agua potable, saneamiento básico, apoyo al campo y condiciones laborales óptimas y seguras para los servidores públicos.
               </div>
               <div class="flex flex-wrap gap-2 pt-1">
                 <span class="px-2.5 py-1 rounded bg-[#e8f1f8] text-[#004b87] text-[11px] font-semibold border border-[#d2dfec]">Honestidad</span>
@@ -435,10 +433,10 @@
                 <span class="text-emerald-700 font-bold bg-emerald-100 px-2 py-0.5 rounded-full">Vigente</span>
               </div>
               <p>
-                La Administración Municipal se compromete formalmente con la prevención de incidentes, accidentes laborales y enfermedades ocupacionales mediante la asignación de recursos humanos, técnicos y financieros prioritarios.
+                La Administración Municipal se compromete formalmente con la prevención de incidentes, accidentes de trabajo y enfermedades ocupacionales mediante la asignación prioritaria de recursos humanos, técnicos y financieros.
               </p>
               <p>
-                Promueve la mejora continua del SG-SST, la protección de funcionarios directos, contratistas (OPS) y el respaldo incondicional a la gestión del <strong>COPASST</strong> y Comités institucionales.
+                Promueve la mejora continua del SG-SST, la protección integral de funcionarios directos, trabajadores oficiales y contratistas (OPS), y el funcionamiento permanente del <strong>COPASST</strong>.
               </p>
             </div>
           </div>
@@ -449,95 +447,60 @@
            SECCIÓN 2: OBJETIVOS DEL INFORME
       =============================================== -->
       <section id="sec-objetivos" class="section-view space-y-6 hidden">
-        <div class="glass-panel p-6 rounded-2xl border-[#d8e4f0] relative overflow-hidden">
-          <div class="absolute right-0 top-0 w-80 h-full opacity-15 pointer-events-none hidden md:block">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Planeación estratégica" class="w-full h-full object-cover">
-          </div>
+        <div class="glass-panel p-6 rounded-2xl border-[#d8e4f0]">
           <p class="text-xs font-bold text-[#004b87] uppercase tracking-widest font-display">Marco de Intervención</p>
           <h2 class="text-2xl font-bold text-[#002f5d] mt-1">Objetivos del Diagnóstico y Propuesta SG-SST</h2>
         </div>
 
-        <!-- Objetivo General Banner con ambientación fotográfica -->
-        <div class="glass-card rounded-2xl border-l-4 border-l-[#004b87] border-[#d8e4f0] overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-white">
-          <div class="p-6 lg:col-span-8 flex flex-col justify-center bg-gradient-to-r from-[#f0f5fb] via-white to-white">
-            <span class="text-xs font-extrabold text-[#004b87] uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-bullseye text-[#8b1538]"></i> Objetivo General
-            </span>
-            <p class="text-sm lg:text-base text-slate-800 font-semibold mt-2.5 leading-relaxed">
-              Realizar el diagnóstico del Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST) de la Alcaldía Municipal de Chiriguaná, Cesar, mediante la evaluación del nivel de cumplimiento de los requisitos legales establecidos en el Decreto 1072 de 2015, con el fin de formular propuestas de mejora continua y emitir recomendaciones que fortalezcan la gestión en seguridad y salud en el trabajo, para contribuir al cumplimiento normativo, la prevención de riesgos laborales y el bienestar de los trabajadores.
-            </p>
-          </div>
-          <div class="lg:col-span-4 h-48 lg:h-auto relative overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Supervisión e inspección laboral" class="w-full h-full object-cover animate-ambient">
-            <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-[#004b87]/30 to-[#002f5d]/70 flex items-end p-4">
-              <span class="text-white text-xs font-bold drop-shadow-md"><i class="fa-solid fa-shield-halved text-[#c8922c] mr-1.5"></i> Enfoque Preventivo Dec. 1072</span>
-            </div>
-          </div>
+        <!-- Objetivo General -->
+        <div class="glass-card rounded-2xl border-l-4 border-l-[#004b87] border-[#d8e4f0] p-6 bg-gradient-to-r from-[#f0f5fb] via-white to-white">
+          <span class="text-xs font-extrabold text-[#004b87] uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-bullseye text-[#8b1538]"></i> Objetivo General
+          </span>
+          <p class="text-sm lg:text-base text-slate-800 font-semibold mt-2.5 leading-relaxed">
+            Realizar el diagnóstico del Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST) de la Alcaldía Municipal de Chiriguaná, Cesar, mediante la evaluación del nivel de cumplimiento de los requisitos legales establecidos en el Decreto 1072 de 2015, con el fin de formular propuestas de mejora continua y emitir recomendaciones que fortalezcan la gestión en seguridad y salud en el trabajo, para contribuir al cumplimiento normativo, la prevención de riesgos laborales y el bienestar de los trabajadores.
+          </p>
         </div>
 
-        <!-- Objetivos Específicos Grid con Tarjetas Ilustradas -->
+        <!-- Objetivos Específicos -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4 relative overflow-hidden group">
-            <div class="w-10 h-10 rounded-lg bg-[#e8f1f8] text-[#004b87] flex items-center justify-center font-bold text-sm shrink-0 border border-[#bcd2e6] z-10">01</div>
-            <div class="z-10">
-              <h4 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-                <span>Verificación Normativa Rigurosa</span>
-                <i class="fa-solid fa-scale-balanced text-xs text-[#004b87]"></i>
-              </h4>
+          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4">
+            <div class="w-10 h-10 rounded-lg bg-[#e8f1f8] text-[#004b87] flex items-center justify-center font-bold text-sm shrink-0 border border-[#bcd2e6]">01</div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Verificación Normativa Rigurosa</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Verificar el cumplimiento de requisitos legales aplicables conforme a los artículos 2.2.4.6.15, 2.2.4.6.22 y 2.2.4.6.25 del Decreto 1072 de 2015.
+                Verificar el cumplimiento de los requisitos legales y normativos aplicables conforme a los artículos 2.2.4.6.15, 2.2.4.6.22 y 2.2.4.6.25 del Decreto 1072 de 2015.
               </p>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-20 h-20 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-gavel text-6xl text-[#004b87]"></i>
             </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4 relative overflow-hidden group">
-            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-200 z-10">02</div>
-            <div class="z-10">
-              <h4 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-                <span>Detección de Brechas y Amenazas</span>
-                <i class="fa-solid fa-magnifying-glass-chart text-xs text-emerald-600"></i>
-              </h4>
+          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0 border border-emerald-200">02</div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Detección de Brechas y Amenazas</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Identificar brechas de cumplimiento, peligros biomecánicos, físicos, químicos y locativos en Palacio Municipal, PTAP y Coliseo de Ferias.
+                Identificar brechas de cumplimiento, peligros biomecánicos, físicos, químicos y locativos en el Palacio Municipal, PTAP y Coliseo de Ferias.
               </p>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-20 h-20 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-triangle-exclamation text-6xl text-emerald-600"></i>
             </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4 relative overflow-hidden group">
-            <div class="w-10 h-10 rounded-lg bg-[#fff8ed] text-[#c8922c] flex items-center justify-center font-bold text-sm shrink-0 border border-[#f3d9a8] z-10">03</div>
-            <div class="z-10">
-              <h4 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-                <span>Diseño de Propuestas e Inversión</span>
-                <i class="fa-solid fa-coins text-xs text-[#c8922c]"></i>
-              </h4>
+          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4">
+            <div class="w-10 h-10 rounded-lg bg-[#fff8ed] text-[#c8922c] flex items-center justify-center font-bold text-sm shrink-0 border border-[#f3d9a8]">03</div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Diseño de Propuestas e Inversión</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Diseñar propuestas de intervención, jerarquización de controles y un plan de acción con costeo real de recursos técnicos y financieros.
               </p>
             </div>
-            <div class="absolute -right-4 -bottom-4 w-20 h-20 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-file-invoice-dollar text-6xl text-[#c8922c]"></i>
-            </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4 relative overflow-hidden group">
-            <div class="w-10 h-10 rounded-lg bg-[#fdf2f4] text-[#8b1538] flex items-center justify-center font-bold text-sm shrink-0 border border-[#f5c6cb] z-10">04</div>
-            <div class="z-10">
-              <h4 class="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-                <span>Consolidación del Informe Técnico</span>
-                <i class="fa-solid fa-file-signature text-xs text-[#8b1538]"></i>
-              </h4>
+          <div class="glass-card p-5 rounded-xl border-[#d8e4f0] flex gap-4">
+            <div class="w-10 h-10 rounded-lg bg-[#fdf2f4] text-[#8b1538] flex items-center justify-center font-bold text-sm shrink-0 border border-[#f5c6cb]">04</div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-1">Consolidación del Informe Técnico</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Elaborar el informe técnico con aportes tangibles (Manuales, Reglamentos, ALISSTA), idea de investigación y recomendaciones de gestión gerencial.
               </p>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-20 h-20 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-award text-6xl text-[#8b1538]"></i>
             </div>
           </div>
         </div>
@@ -552,51 +515,15 @@
             <p class="text-xs font-bold text-[#004b87] uppercase tracking-widest font-display">Evaluación Inicial y Periódica</p>
             <h2 class="text-2xl font-bold text-[#002f5d]">Diagnóstico Normativo (Decreto 1072 de 2015)</h2>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold flex items-center gap-1.5 shadow-xs">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Cumplimiento Parcial
-            </span>
-          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold flex items-center gap-1.5 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Cumplimiento Parcial
+          </span>
         </div>
 
-        <!-- Mini Banner Ambiental para Diagnóstico -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="relative h-24 rounded-xl overflow-hidden shadow-xs border border-slate-200">
-            <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=500&q=80" alt="Medición de peligros" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-[#002f5d]/75 p-3 flex items-center justify-between">
-              <div>
-                <p class="text-[10px] text-sky-200 font-bold uppercase">Evaluación Higiene</p>
-                <p class="text-xs font-extrabold text-white">Luxometría & Psicosocial</p>
-              </div>
-              <i class="fa-solid fa-lightbulb text-xl text-yellow-300"></i>
-            </div>
-          </div>
-          <div class="relative h-24 rounded-xl overflow-hidden shadow-xs border border-slate-200">
-            <img src="https://images.unsplash.com/photo-1599818434300-b517789437b0?auto=format&fit=crop&w=500&q=80" alt="Control de amenazas" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-[#8b1538]/80 p-3 flex items-center justify-between">
-              <div>
-                <p class="text-[10px] text-rose-200 font-bold uppercase">Plan Emergencias</p>
-                <p class="text-xs font-extrabold text-white">Extintores & Brigada</p>
-              </div>
-              <i class="fa-solid fa-fire-extinguisher text-xl text-rose-200"></i>
-            </div>
-          </div>
-          <div class="relative h-24 rounded-xl overflow-hidden shadow-xs border border-slate-200">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="Efectividad de medidas" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-[#0f766e]/80 p-3 flex items-center justify-between">
-              <div>
-                <p class="text-[10px] text-teal-200 font-bold uppercase">Seguimiento Digital</p>
-                <p class="text-xs font-extrabold text-white">ALISSTA & Pausas Activas</p>
-              </div>
-              <i class="fa-solid fa-chart-line text-xl text-emerald-200"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 KPIs Radiales / Métricas Clave -->
+        <!-- 3 KPIs Radiales -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- Art 2.2.4.6.15 -->
-          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center relative overflow-hidden">
+          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center">
             <span class="text-[11px] font-bold text-slate-500 uppercase block mb-1">Art. 2.2.4.6.15</span>
             <h4 class="text-sm font-bold text-slate-900">Identificación de Peligros y Riesgos</h4>
             <div class="my-4 flex items-center justify-center">
@@ -615,7 +542,7 @@
           </div>
 
           <!-- Art 2.2.4.6.25 -->
-          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center relative overflow-hidden">
+          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center">
             <span class="text-[11px] font-bold text-slate-500 uppercase block mb-1">Art. 2.2.4.6.25</span>
             <h4 class="text-sm font-bold text-slate-900">Amenazas y Plan de Emergencias</h4>
             <div class="my-4 flex items-center justify-center">
@@ -634,7 +561,7 @@
           </div>
 
           <!-- Art 2.2.4.6.22 -->
-          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center relative overflow-hidden">
+          <div class="glass-panel p-5 rounded-xl border-[#d8e4f0] text-center">
             <span class="text-[11px] font-bold text-slate-500 uppercase block mb-1">Art. 2.2.4.6.22</span>
             <h4 class="text-sm font-bold text-slate-900">Efectividad de Medidas de Control</h4>
             <div class="my-4 flex items-center justify-center">
@@ -653,7 +580,7 @@
           </div>
         </div>
 
-        <!-- Matriz de Evaluación Detallada -->
+        <!-- Tabla de Cumplimiento -->
         <div class="glass-panel p-5 rounded-xl border-[#d8e4f0]">
           <h4 class="text-sm font-bold text-[#002f5d] mb-3 flex items-center gap-2">
             <i class="fa-solid fa-list-check text-[#004b87]"></i> Desglose Técnico por Criterios Legales
@@ -715,126 +642,96 @@
             <h2 class="text-2xl font-bold text-slate-900">6 Hallazgos Críticos Identificados en Terreno</h2>
           </div>
           <span class="text-xs px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 rounded-full font-bold flex items-center gap-1.5 self-start">
-            <i class="fa-solid fa-triangle-exclamation animate-bounce"></i> Inspección Técnica Directa
+            <i class="fa-solid fa-triangle-exclamation"></i> Inspección Técnica Directa
           </span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Hallazgo 1 con Foto Ambiental -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Instalaciones y obras" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #01 • Locativo</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Matriz Desactualizada & Coliseo de Ferias</h4>
+          <!-- Hallazgo 1 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-rose-600 uppercase font-mono">Hallazgo #01 • Locativo</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">Matriz Desactualizada & Coliseo de Ferias</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Peligros omitidos en la matriz institucional. Reubicación proyectada de Agricultura al Coliseo de Ferias con pisos rústicos generadores de polvo, sin cielo raso, temperaturas &gt;35°C, sin energía formal ni vigilancia.
+                Peligros omitidos en la matriz. Traslado proyectado de Agricultura al Coliseo de Ferias con pisos rústicos generadores de polvo, sin cielo raso, temperaturas &gt;35°C, sin energía formal ni vigilancia.
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.15 (Lit. a, b)</span>
               <span class="text-rose-600 font-bold">Crítico</span>
             </div>
           </div>
 
-          <!-- Hallazgo 2 con Foto Ambiental -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-amber-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80" alt="Reunión COPASST" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #02 • Participación</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Inactividad del COPASST & Sin Actas</h4>
+          <!-- Hallazgo 2 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-amber-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-amber-600 uppercase font-mono">Hallazgo #02 • Participación</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">Inactividad del COPASST & Sin Actas</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                El Comité Paritario no cumple con sus reuniones ordinarias mensuales obligatorias. Los resultados de iluminación y batería de riesgo psicosocial de los 67 trabajadores no fueron analizados por el comité.
+                El Comité Paritario no cumple con sus sesiones ordinarias mensuales obligatorias. Los resultados de luminosidad y batería de riesgo psicosocial de los 67 trabajadores no fueron analizados por el comité.
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.15 (Lit. e)</span>
               <span class="text-amber-700 font-bold">Grave</span>
             </div>
           </div>
 
-          <!-- Hallazgo 3 con Foto Ambiental -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-cyan-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=600&q=80" alt="Deficiencia de iluminación" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #03 • Higiene Física</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">90% Oficinas con Iluminación Deficiente</h4>
+          <!-- Hallazgo 3 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-cyan-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-cyan-700 uppercase font-mono">Hallazgo #03 • Higiene Física</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">90% Oficinas con Iluminación Deficiente</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Medición técnica con luxómetro en 10 dependencias: 9 están bajo la norma (&lt;300 lux). Contabilidad (89 lux), Víctimas (108 lux), Hacienda (111 lux), Sisbén (121 lux), Salud (126 lux). Solo Talento Humano cumplió (318 lux).
+                Medición con luxómetro en 10 dependencias: 9 están bajo la norma (&lt;300 lux). Contabilidad (89 lux), Víctimas (108 lux), Hacienda (111 lux), Sisbén (121 lux), Salud (126 lux). Solo Talento Humano cumplió (318 lux).
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.15 (Lit. c, g)</span>
               <span class="text-cyan-700 font-bold">Ergonómico</span>
             </div>
           </div>
 
-          <!-- Hallazgo 4 con Foto Ambiental (PTAP) -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80" alt="Planta PTAP y tanques" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #04 • Seguridad PTAP</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">15 Condiciones Inseguras en la PTAP</h4>
+          <!-- Hallazgo 4 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-rose-600 uppercase font-mono">Hallazgo #04 • Seguridad PTAP</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">15 Condiciones Inseguras en la PTAP</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Escaleras y pasarelas sin barandas, placas fracturadas, registros destapados, tablero eléctrico abierto, izaje manual de cilindros de cloro de 1.000 kg sin polipasto, maleza &gt;1.50m con riesgo ofídico y sin sensor de cloro.
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.15 (Lit. g)</span>
               <span class="text-rose-600 font-bold">Peligro Mortal</span>
             </div>
           </div>
 
-          <!-- Hallazgo 5 con Foto Ambiental (Emergencias) -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="Extintores y brigada" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #05 • Emergencias</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Extintores Vencidos y Brigada sin Dotar</h4>
+          <!-- Hallazgo 5 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-rose-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-rose-600 uppercase font-mono">Hallazgo #05 • Emergencias</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">Extintores Vencidos y Brigada sin Dotar</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Falta de asignación presupuestal para recarga de extintores y botiquines. No se ha realizado el simulacro anual reglamentario y la brigada de emergencias carece de capacitación práctica y chalecos/camillas.
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.25 (Num. 5 al 11)</span>
               <span class="text-rose-600 font-bold">Vulnerabilidad</span>
             </div>
           </div>
 
-          <!-- Hallazgo 6 con Foto Ambiental (Médica) -->
-          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-amber-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Exámenes médicos ocupacionales" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
-                <span class="text-[11px] font-bold text-white uppercase font-mono">Hallazgo #06 • Medicina Preventiva</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h4 class="text-sm font-bold text-slate-900 mb-2">Sin Exámenes Ocupacionales ni Auditoría</h4>
+          <!-- Hallazgo 6 -->
+          <div class="glass-card rounded-xl border-slate-200 border-t-4 border-t-amber-500 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-amber-600 uppercase font-mono">Hallazgo #06 • Medicina Preventiva</span>
+              <h4 class="text-sm font-bold text-slate-900 my-1">Sin Exámenes Ocupacionales ni Auditoría</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 No se han practicado las evaluaciones médicas periódicas a los trabajadores. No existen PVE formales (visual, osteomuscular y psicosocial) y se omitió la auditoría anual con informe para la Alta Dirección.
               </p>
             </div>
-            <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
               <span>Art. 2.2.4.6.22 (Num. 4, 6, 9)</span>
               <span class="text-amber-700 font-bold">Grave</span>
             </div>
@@ -852,84 +749,78 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Columna 1: Salud con Ambientación -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=600&q=80" alt="Gestión de la salud ocupacional" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/80 via-cyan-900/40 to-transparent flex items-end p-4">
-                <div>
-                  <h3 class="text-base font-bold text-white">Gestión de la Salud</h3>
-                  <p class="text-[11px] font-semibold text-cyan-200 uppercase tracking-wide">Prevención de la Enfermedad Laboral</p>
+          <!-- Columna 1: Salud -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2 text-cyan-800">
+                <i class="fa-solid fa-heart-pulse text-lg"></i>
+                <h3 class="text-base font-bold text-slate-900">Gestión de la Salud</h3>
+              </div>
+              <p class="text-[11px] font-semibold text-cyan-700 uppercase mb-3">Prevención de la Enfermedad Laboral</p>
+              <div class="space-y-3 text-xs text-slate-600">
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Factores Identificados:</strong>
+                  Déficit de luz (89-250 lux) en 9 oficinas, temperaturas &gt;35°C, alta carga mental psicosocial en 67 trabajadores y riesgo biomecánico sedentario.
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Medidas de Intervención:</strong>
+                  Exámenes médicos periódicos, adecuación LED 48W, PVE visual y osteomuscular, pausas activas con líderes y cartuchos para gases ácidos.
                 </div>
               </div>
             </div>
-            <div class="p-5 text-xs text-slate-600 space-y-3">
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Factores Identificados:</strong>
-                Déficit de luz (89-250 lux) en 9 oficinas, temperaturas &gt;35°C, alta carga mental psicosocial en 67 trabajadores y riesgo biomecánico sedentario.
-              </div>
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Medidas de Intervención:</strong>
-                Exámenes médicos periódicos, adecuación LED 48W, PVE visual y osteomuscular, pausas activas con líderes y cartuchos para gases ácidos.
-              </div>
-            </div>
-            <div class="p-4 bg-cyan-50/50 border-t border-slate-100 flex items-center justify-between text-[11px] text-cyan-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-cyan-800 font-bold">
               <span>Foco: 67 Trabajadores</span>
-              <i class="fa-solid fa-heart-pulse"></i>
+              <i class="fa-solid fa-user-shield"></i>
             </div>
           </div>
 
-          <!-- Columna 2: Peligros y Riesgos con Ambientación -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-amber-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80" alt="Peligros y riesgos laborales" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-amber-950/80 via-amber-900/40 to-transparent flex items-end p-4">
-                <div>
-                  <h3 class="text-base font-bold text-white">Peligros y Riesgos</h3>
-                  <p class="text-[11px] font-semibold text-amber-200 uppercase tracking-wide">Prevención del Accidente de Trabajo</p>
+          <!-- Columna 2: Peligros y Riesgos -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-amber-500 p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2 text-amber-700">
+                <i class="fa-solid fa-helmet-safety text-lg"></i>
+                <h3 class="text-base font-bold text-slate-900">Peligros y Riesgos</h3>
+              </div>
+              <p class="text-[11px] font-semibold text-amber-700 uppercase mb-3">Prevención del Accidente de Trabajo</p>
+              <div class="space-y-3 text-xs text-slate-600">
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Riesgos Críticos en Terreno:</strong>
+                  Caídas en altura y tanques sin barandas, tablero eléctrico 440V expuesto, esfuerzo mecánico en izaje de cilindros de cloro (1 ton) y peligro ofídico por maleza.
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Medidas de Prevención:</strong>
+                  Instalación de barandas y pasamanos galvanizados, polipasto mecánico de 2 toneladas, aislamiento de tablero eléctrico y desmalezado continuo.
                 </div>
               </div>
             </div>
-            <div class="p-5 text-xs text-slate-600 space-y-3">
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Riesgos Críticos en Terreno:</strong>
-                Caídas en altura y tanques sin barandas, tablero eléctrico 440V expuesto, esfuerzo mecánico en izaje de cilindros de cloro (1 ton) y peligro ofídico por maleza.
-              </div>
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Medidas de Prevención:</strong>
-                Instalación de barandas y pasamanos galvanizados, polipasto mecánico de 2 toneladas, aislamiento de tablero eléctrico y desmalezado continuo.
-              </div>
-            </div>
-            <div class="p-4 bg-amber-50/50 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-800 font-bold">
               <span>Foco: PTAP & Obras</span>
-              <i class="fa-solid fa-helmet-safety"></i>
+              <i class="fa-solid fa-industry"></i>
             </div>
           </div>
 
-          <!-- Columna 3: Amenaza con Ambientación -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-rose-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1599818434300-b517789437b0?auto=format&fit=crop&w=600&q=80" alt="Emergencias y brigada" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-rose-950/80 via-rose-900/40 to-transparent flex items-end p-4">
-                <div>
-                  <h3 class="text-base font-bold text-white">Gestión de la Amenaza</h3>
-                  <p class="text-[11px] font-semibold text-rose-200 uppercase tracking-wide">Preparación y Respuesta a Emergencias</p>
+          <!-- Columna 3: Amenaza -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-rose-500 p-5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2 text-rose-600">
+                <i class="fa-solid fa-truck-medical text-lg"></i>
+                <h3 class="text-base font-bold text-slate-900">Gestión de la Amenaza</h3>
+              </div>
+              <p class="text-[11px] font-semibold text-rose-600 uppercase mb-3">Preparación y Respuesta a Emergencias</p>
+              <div class="space-y-3 text-xs text-slate-600">
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Amenazas Identificadas:</strong>
+                  Fuga catastrófica de gas cloro en PTAP, conato de incendio en archivo/redes, fallas estructurales, vendavales invernales y sequías estacionales.
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block mb-1">Acciones Requeridas:</strong>
+                  Detectores sonoros/visuales de cloro, recarga inmediata de extintores, dotación completa de botiquines, simulacro anual y brigada operativa.
                 </div>
               </div>
             </div>
-            <div class="p-5 text-xs text-slate-600 space-y-3">
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Amenazas Internas y Externas:</strong>
-                Fuga catastrófica de gas cloro en PTAP, conato de incendio en archivo/redes, fallas estructurales, vendavales invernales y sequías estacionales.
-              </div>
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <strong class="text-slate-900 block mb-1">Acciones Requeridas:</strong>
-                Detectores sonoros/visuales de cloro, recarga inmediata de extintores, dotación completa de botiquines, simulacro anual y brigada operativa.
-              </div>
-            </div>
-            <div class="p-4 bg-rose-50/50 border-t border-slate-100 flex items-center justify-between text-[11px] text-rose-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-rose-800 font-bold">
               <span>Foco: Palacio & Población</span>
-              <i class="fa-solid fa-truck-medical"></i>
+              <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
           </div>
         </div>
@@ -944,14 +835,12 @@
             <p class="text-xs font-bold text-emerald-800 uppercase tracking-widest font-display">Propuesta Financiera y Operativa</p>
             <h2 class="text-2xl font-bold text-slate-900">Plan de Acción y Presupuesto ($131.000.000 COP)</h2>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="text-sm font-bold text-emerald-800 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 shadow-xs flex items-center gap-2">
-              <i class="fa-solid fa-coins text-emerald-600"></i> Presupuesto Total: $131.000.000 COP
-            </span>
-          </div>
+          <span class="text-sm font-bold text-emerald-800 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200 shadow-xs flex items-center gap-2">
+            <i class="fa-solid fa-coins text-emerald-600"></i> Inversión Total: $131.000.000 COP
+          </span>
         </div>
 
-        <!-- Banner de Inversión Estratégica con Desglose Visual -->
+        <!-- Desglose por componentes -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-card p-4 rounded-xl border-[#d8e4f0] flex items-center gap-3">
             <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200 font-bold">
@@ -991,7 +880,7 @@
           </div>
         </div>
 
-        <!-- Tabla Interactiva -->
+        <!-- Tabla Detallada -->
         <div class="glass-panel rounded-2xl border-slate-200 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
@@ -1006,67 +895,43 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-slate-600">
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    1. Matriz desactualizada y sede Coliseo inadecuada
-                  </td>
-                  <td class="p-3.5">
-                    Actualizar matriz; adecuar oficina Coliseo (baldosa, cielo raso PVC, 2 aires split, eléctrica, cerraduras y vigilancia).
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">1. Matriz desactualizada y sede Coliseo inadecuada</td>
+                  <td class="p-3.5">Actualizar matriz; adecuar oficina Coliseo (baldosa, cielo raso PVC, 2 aires split, eléctrica, cerraduras y vigilancia).</td>
                   <td class="p-3.5 text-slate-500">Baldosas, cielo raso, 2 aires, cableado</td>
                   <td class="p-3.5 text-slate-500">SST, Obras, Vigilancia</td>
                   <td class="p-3.5 text-right font-mono font-bold text-cyan-800">$28.000.000</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    2. Inactividad mensual del COPASST
-                  </td>
-                  <td class="p-3.5">
-                    Reactivar reuniones ordinarias, socializar estudios de luz y riesgo psicosocial, registro y seguimiento en ALISSTA.
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">2. Inactividad mensual del COPASST</td>
+                  <td class="p-3.5">Reactivar reuniones ordinarias, socializar estudios de luz y riesgo psicosocial, registro y seguimiento en ALISSTA.</td>
                   <td class="p-3.5 text-slate-500">ALISSTA, actas, proyector</td>
                   <td class="p-3.5 text-slate-500">COPASST, Talento Humano</td>
                   <td class="p-3.5 text-right font-mono font-bold text-cyan-800">$1.200.000</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    3. Iluminación deficiente en 9 oficinas (&lt;300 lux)
-                  </td>
-                  <td class="p-3.5">
-                    Instalar luminarias LED 48W anti-reflejo, redistribuir puestos, eliminar sombras y verificación final con luxómetro.
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">3. Iluminación deficiente en 9 oficinas (&lt;300 lux)</td>
+                  <td class="p-3.5">Instalar luminarias LED 48W anti-reflejo, redistribuir puestos, eliminar sombras y verificación final con luxómetro.</td>
                   <td class="p-3.5 text-slate-500">Paneles LED 48W, luxómetro</td>
                   <td class="p-3.5 text-slate-500">Electricista, Asesor ARL</td>
                   <td class="p-3.5 text-right font-mono font-bold text-cyan-800">$14.200.000</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    4. Ausencia de controles de ingeniería en PTAP
-                  </td>
-                  <td class="p-3.5">
-                    Instalar barandas y pasamanos galvanizados, polipasto 2 Ton para cilindros de cloro, tapa de tablero y bomba PAC.
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">4. Ausencia de controles de ingeniería en PTAP</td>
+                  <td class="p-3.5">Instalar barandas y pasamanos galvanizados, polipasto 2 Ton para cilindros de cloro, tapa de tablero y bomba PAC.</td>
                   <td class="p-3.5 text-slate-500">Tubería galvanizada, polipasto 2T, bomba</td>
                   <td class="p-3.5 text-slate-500">Ing. Civil, soldador, electricista</td>
                   <td class="p-3.5 text-right font-mono font-bold text-emerald-700">$55.300.000</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    5. Vulnerabilidad en emergencias y brigada sin dotar
-                  </td>
-                  <td class="p-3.5">
-                    Detector sonoro/visual de cloro, recarga de extintores, dotar botiquines, conformar y entrenar brigada y simulacro anual.
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">5. Vulnerabilidad en emergencias y brigada sin dotar</td>
+                  <td class="p-3.5">Detector sonoro/visual de cloro, recarga de extintores, dotar botiquines, conformar y entrenar brigada y simulacro anual.</td>
                   <td class="p-3.5 text-slate-500">Detectores cloro, botiquines, camillas</td>
                   <td class="p-3.5 text-slate-500">Bomberos, Defensa Civil, Brigada</td>
                   <td class="p-3.5 text-right font-mono font-bold text-cyan-800">$16.500.000</td>
                 </tr>
                 <tr class="hover:bg-slate-50 transition">
-                  <td class="p-3.5 font-bold text-slate-900">
-                    6. Sin exámenes periódicos, PVE ni auditoría
-                  </td>
-                  <td class="p-3.5">
-                    Realizar exámenes ocupacionales y optometría a 67 trabajadores, estructurar PVE y auditoría formal con Alta Dirección.
-                  </td>
+                  <td class="p-3.5 font-bold text-slate-900">6. Sin exámenes periódicos, PVE ni auditoría</td>
+                  <td class="p-3.5">Realizar exámenes ocupacionales y optometría a 67 trabajadores, estructurar PVE y auditoría formal con Alta Dirección.</td>
                   <td class="p-3.5 text-slate-500">Baterías médicas, listas auditoría</td>
                   <td class="p-3.5 text-slate-500">Médico y Psicólogo SST, Alcalde</td>
                   <td class="p-3.5 text-right font-mono font-bold text-cyan-800">$15.800.000</td>
@@ -1092,38 +957,32 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 glass-panel rounded-2xl border-slate-200 overflow-hidden space-y-4">
-            <!-- Header Ilustrado con Fotografía de Oficinas Administrativas -->
-            <div class="h-44 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" alt="Espacio de oficina administrativa" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#002f5d] via-[#002f5d]/70 to-transparent p-5 flex flex-col justify-end">
-                <span class="text-[11px] font-bold text-yellow-300 uppercase tracking-widest">Línea de Investigación Ocupacional</span>
-                <h3 class="text-base lg:text-lg font-bold text-white leading-snug mt-1">
-                  "Incidencia de la deficiencia de iluminación en el rendimiento laboral de los funcionarios de las oficinas administrativas del Palacio Municipal de la Alcaldía de Chiriguaná, Cesar, en el periodo 2026-2027"
-                </h3>
+          <div class="lg:col-span-2 glass-panel rounded-2xl border-slate-200 p-6 space-y-4">
+            <div class="p-4 rounded-xl bg-gradient-to-r from-[#002f5d] to-[#004b87] text-white">
+              <span class="text-[11px] font-bold text-yellow-300 uppercase tracking-widest">Título Propuesto</span>
+              <h3 class="text-base lg:text-lg font-bold leading-snug mt-1">
+                "Incidencia de la deficiencia de iluminación en el rendimiento laboral de los funcionarios de las oficinas administrativas del Palacio Municipal de la Alcaldía de Chiriguaná, Cesar, en el periodo 2026-2027"
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-slate-500 block font-semibold">Espacio Geográfico:</span>
+                <span class="text-slate-900 font-medium">Oficinas del Palacio Municipal de Chiriguaná, Cesar.</span>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-slate-500 block font-semibold">Ventana Temporal:</span>
+                <span class="text-slate-900 font-medium">Periodo 2026 - 2027.</span>
               </div>
             </div>
 
-            <div class="p-6 pt-2 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="text-slate-500 block font-semibold">Espacio Geográfico:</span>
-                  <span class="text-slate-900 font-medium">Oficinas administrativas del Palacio Municipal de Chiriguaná, Cesar.</span>
-                </div>
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="text-slate-500 block font-semibold">Ventana Temporal:</span>
-                  <span class="text-slate-900 font-medium">Periodo 2026 - 2027.</span>
-                </div>
-              </div>
-
-              <div class="text-xs text-slate-600 leading-relaxed space-y-2">
-                <p>
-                  <strong>Justificación:</strong> En una administración territorial donde las labores implican lectura exhaustiva de expedientes jurídicos, análisis contable, digitación continua y atención a usuarios durante 8 horas diarias, los niveles de iluminación registrados (entre 89 y 250 lux) generan fatiga acomodativa visual, cefaleas e incrementan la tasa de errores documentales.
-                </p>
-                <p>
-                  Esta investigación permitirá cuantificar con rigor estadístico el impacto directo de la reconversión lumínica LED sobre la productividad y calidad del servicio público.
-                </p>
-              </div>
+            <div class="text-xs text-slate-600 leading-relaxed space-y-2">
+              <p>
+                <strong>Justificación:</strong> En una administración territorial donde las labores implican lectura exhaustiva de expedientes jurídicos, análisis contable, digitación continua y atención a usuarios durante 8 horas diarias, los niveles de iluminación registrados (entre 89 y 250 lux) generan fatiga acomodativa visual, cefaleas e incrementan la tasa de errores documentales.
+              </p>
+              <p>
+                Esta investigación permitirá cuantificar con rigor estadístico el impacto directo de la reconversión lumínica LED sobre la productividad y calidad del servicio público.
+              </p>
             </div>
           </div>
 
@@ -1166,65 +1025,50 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Aporte 1 con Foto Ambiental -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Capacitación digital ALISSTA" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-4">
-                <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <i class="fa-solid fa-laptop-code text-cyan-300"></i> Plataforma ARL Positiva
-                </span>
+          <!-- Aporte 1 -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-cyan-50 text-cyan-700 flex items-center justify-center font-bold text-sm mb-3 border border-cyan-200">
+                <i class="fa-solid fa-laptop-code"></i>
               </div>
-            </div>
-            <div class="p-5">
               <h3 class="text-base font-bold text-slate-900 mb-2">1. Transferencia Tecnológica ALISSTA</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Capacitación integral a la Secretaría y equipo de Talento Humano en la administración de la plataforma ALISSTA de ARL Positiva. Transferencia práctica para registro de incidentes, ausentismo laboral, plan de trabajo anual e indicadores sin depender de asesorías externas.
               </p>
             </div>
-            <div class="p-4 pt-3 border-t border-slate-100 text-[11px] text-cyan-800 font-bold bg-slate-50">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-cyan-800 font-bold">
               Autonomía Institucional Garantizada
             </div>
           </div>
 
-          <!-- Aporte 2 con Foto Ambiental -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-emerald-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80" alt="Normas y reglamentos laborales" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-4">
-                <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <i class="fa-solid fa-book-bookmark text-emerald-300"></i> Enfoque Preventivo
-                </span>
+          <!-- Aporte 2 -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-emerald-600 p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3 border border-emerald-200">
+                <i class="fa-solid fa-book-bookmark"></i>
               </div>
-            </div>
-            <div class="p-5">
               <h3 class="text-base font-bold text-slate-900 mb-2">2. Borrador Reglamento Interno</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Estructuración del borrador del Reglamento Interno de Trabajo incorporando directrices preventivas en SST, normas de higiene, uso y conservación de EPP, deber de reporte de condiciones inseguras y fortalecimiento disciplinario del autocuidado.
               </p>
             </div>
-            <div class="p-4 pt-3 border-t border-slate-100 text-[11px] text-emerald-800 font-bold bg-slate-50">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-emerald-800 font-bold">
               Instrumento Jurídico Preventivo
             </div>
           </div>
 
-          <!-- Aporte 3 con Foto Ambiental -->
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-indigo-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Operaciones seguras en planta de agua" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-4">
-                <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <i class="fa-solid fa-faucet-drip text-indigo-300"></i> Seguridad en PTAP
-                </span>
+          <!-- Aporte 3 -->
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-indigo-600 p-5 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm mb-3 border border-indigo-200">
+                <i class="fa-solid fa-faucet-drip"></i>
               </div>
-            </div>
-            <div class="p-5">
               <h3 class="text-base font-bold text-slate-900 mb-2">3. Manual de Funciones PTAP con SST</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Elaboración del manual operativo estandarizado para los operarios de la Planta de Tratamiento de Agua Potable, integrando protocolos de seguridad en trasvase de coagulantes (PAC), manipulación de cloro gaseoso y respuesta rápida a fugas.
               </p>
             </div>
-            <div class="p-4 pt-3 border-t border-slate-100 text-[11px] text-indigo-800 font-bold bg-slate-50">
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-indigo-800 font-bold">
               Estandarización de Operaciones Críticas
             </div>
           </div>
@@ -1241,63 +1085,51 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 shrink-0 text-xl z-10">
+          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 shrink-0 text-xl">
               <i class="fa-solid fa-qrcode"></i>
             </div>
-            <div class="space-y-1 z-10">
+            <div class="space-y-1">
               <h4 class="text-sm font-bold text-slate-900">1. Sistema Digital QR de Reporte Inmediato</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Instalar códigos QR en oficinas, PTAP y Coliseo de Ferias para que cualquier servidor u operario reporte actos y condiciones inseguras o EPP deteriorados desde su móvil hacia Talento Humano.
               </p>
             </div>
-            <div class="absolute -right-4 -bottom-4 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-mobile-screen-button text-7xl text-cyan-700"></i>
-            </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0 text-xl z-10">
+          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0 text-xl">
               <i class="fa-solid fa-stamp"></i>
             </div>
-            <div class="space-y-1 z-10">
+            <div class="space-y-1">
               <h4 class="text-sm font-bold text-slate-900">2. Aval Previo de SST en Traslados Locativos</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Institucionalizar un protocolo administrativo obligatorio donde ninguna oficina sea trasladada o reubicada sin la inspección previa y visto bueno del área de SST (iluminación, confort térmico y seguridad).
               </p>
             </div>
-            <div class="absolute -right-4 -bottom-4 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-clipboard-check text-7xl text-emerald-700"></i>
-            </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 text-xl z-10">
+          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 text-xl">
               <i class="fa-solid fa-award"></i>
             </div>
-            <div class="space-y-1 z-10">
+            <div class="space-y-1">
               <h4 class="text-sm font-bold text-slate-900">3. Red de Líderes y "Oficina Segura"</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Consolidar la red de líderes de pausas activas con el COPASST y promover trimestralmente el reto "Oficina Segura y Saludable", otorgando incentivos de salario emocional por orden, aseo y prevención.
               </p>
             </div>
-            <div class="absolute -right-4 -bottom-4 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-people-group text-7xl text-amber-700"></i>
-            </div>
           </div>
 
-          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0 text-xl z-10">
+          <div class="glass-card p-5 rounded-xl border-slate-200 flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0 text-xl">
               <i class="fa-solid fa-handshake"></i>
             </div>
-            <div class="space-y-1 z-10">
+            <div class="space-y-1">
               <h4 class="text-sm font-bold text-slate-900">4. Alianza Técnica para Emergencias Químicas</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
                 Suscribir convenio de asistencia con Bomberos de Chiriguaná, Defensa Civil y brigadas mineras regionales para entrenar a los brigadistas en rescate y manejo de gas cloro sin incurrir en elevados costos externos.
               </p>
-            </div>
-            <div class="absolute -right-4 -bottom-4 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
-              <i class="fa-solid fa-fire-flame-curved text-7xl text-rose-700"></i>
             </div>
           </div>
         </div>
@@ -1313,56 +1145,38 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-emerald-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80" alt="Control de siniestralidad" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-emerald-950/70 p-4 flex items-end">
-                <span class="text-white text-xs font-bold uppercase"><i class="fa-solid fa-shield-virus mr-1 text-emerald-300"></i> Seguridad Preventiva</span>
-              </div>
-            </div>
-            <div class="p-5 space-y-2">
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-emerald-600 p-5 flex flex-col justify-between space-y-3">
+            <div>
               <h3 class="text-base font-bold text-slate-900">Control de la Siniestralidad</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">
                 La ejecución del plan de acción elimina los peligros de fatalidad en la PTAP (cloro gaseoso y caídas en tanques) y reduce drásticamente las lesiones osteomusculares y fatiga visual en servidores administrativos.
               </p>
             </div>
-            <div class="p-3 bg-emerald-50 border-t border-slate-100 text-[11px] text-emerald-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 text-[11px] text-emerald-800 font-bold">
               Cero Accidentes Mortales
             </div>
           </div>
 
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Bienestar laboral y productividad" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-cyan-950/70 p-4 flex items-end">
-                <span class="text-white text-xs font-bold uppercase"><i class="fa-solid fa-chart-line mr-1 text-cyan-300"></i> Salud y Productividad</span>
-              </div>
-            </div>
-            <div class="p-5 space-y-2">
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-cyan-600 p-5 flex flex-col justify-between space-y-3">
+            <div>
               <h3 class="text-base font-bold text-slate-900">Rendimiento y Bienestar</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">
                 La implementación de exámenes médicos periódicos, el programa de pausas activas y la reconversión lumínica LED reducen los índices de ausentismo médico y optimizan la atención ciudadana.
               </p>
             </div>
-            <div class="p-3 bg-cyan-50 border-t border-slate-100 text-[11px] text-cyan-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 text-[11px] text-cyan-800 font-bold">
               Reducción del Ausentismo
             </div>
           </div>
 
-          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-amber-500 overflow-hidden flex flex-col justify-between">
-            <div class="h-32 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=600&q=80" alt="Blindaje legal y patrimonial" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-amber-950/70 p-4 flex items-end">
-                <span class="text-white text-xs font-bold uppercase"><i class="fa-solid fa-scale-balanced mr-1 text-amber-300"></i> Protección Institucional</span>
-              </div>
-            </div>
-            <div class="p-5 space-y-2">
+          <div class="glass-panel rounded-2xl border-slate-200 border-t-4 border-t-amber-500 p-5 flex flex-col justify-between space-y-3">
+            <div>
               <h3 class="text-base font-bold text-slate-900">Seguridad Patrimonial y Legal</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">
                 El cumplimiento del Decreto 1072 blinda a la Alcaldía Municipal frente a severas multas del Ministerio del Trabajo y demandas de reparación directa o culpa patronal, protegiendo las finanzas públicas del municipio.
               </p>
             </div>
-            <div class="p-3 bg-amber-50 border-t border-slate-100 text-[11px] text-amber-800 font-bold">
+            <div class="pt-3 border-t border-slate-100 text-[11px] text-amber-800 font-bold">
               Blindaje Legal del Municipio
             </div>
           </div>
@@ -1378,14 +1192,19 @@
             <p class="text-xs font-bold text-cyan-800 uppercase tracking-widest font-display">Evidencias en Terreno</p>
             <h2 class="text-2xl font-bold text-slate-900">Galería de Registros Fotográficos de Práctica</h2>
           </div>
-          <button onclick="openDriveModal()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition">
-            <i class="fa-brands fa-google-drive"></i> Modificar / Vincular desde Google Drive
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openGitHubGuideModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-folder-tree"></i> Ver Nombres de Archivo
+            </button>
+            <button onclick="openDriveModal()" class="px-3.5 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+              <i class="fa-solid fa-pen-to-square"></i> Personalizar Enlaces
+            </button>
+          </div>
         </div>
 
         <!-- Dynamic Photo Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="photoGrid">
-          <!-- Photos rendered dynamically via JavaScript with fallback data -->
+          <!-- Renderizado dinámico vía JS -->
         </div>
       </section>
 
@@ -1393,19 +1212,81 @@
   </div>
 
   <!-- ==============================================================
-       MODAL: VINCULAR / EDITAR FOTOS DESDE GOOGLE DRIVE (LIGHT THEME)
+       MODAL 1: GUÍA DE ESTRUCTURA PARA GITHUB PAGES
+  =============================================================== -->
+  <div id="ghGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#004b87] text-white flex items-center justify-center font-bold text-lg">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Estructura para tu Repositorio en GitHub</h3>
+            <p class="text-xs text-slate-500">Crea la carpeta <code class="bg-slate-200 px-1 rounded font-mono">img/</code> y coloca las imágenes con estos nombres:</p>
+          </div>
+        </div>
+        <button onclick="closeGitHubGuideModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs text-slate-600">
+        <div class="p-3.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-slate-700 space-y-1">
+          <p class="font-bold text-cyan-900"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Organización limpia de archivos</p>
+          <p>En la raíz de tu repositorio de GitHub sube este archivo como <code>index.html</code> y una carpeta llamada <code>img/</code> con las siguientes imágenes:</p>
+        </div>
+
+        <div class="bg-slate-900 text-slate-200 p-4 rounded-xl font-mono text-[11px] space-y-1 overflow-x-auto">
+          <p class="text-emerald-400">mi-sustentacion-sst/  (Tu repositorio)</p>
+          <p>├── <span class="text-sky-300 font-bold">index.html</span>  (Este archivo)</p>
+          <p>└── <span class="text-yellow-300 font-bold">img/</span></p>
+          <p>    ├── <span class="text-slate-300">logo_alcaldia.png</span>  (Logo oficial Alcaldía de Chiriguaná)</p>
+          <p>    ├── <span class="text-slate-300">escudo_unimag.png</span>  (Escudo oficial 1962 Unimagdalena)</p>
+          <p>    ├── <span class="text-slate-300">incluyente.png</span>    (Lema Aún + incluyente e innovadora)</p>
+          <p>    ├── <span class="text-slate-300">fondo_unimag.jpg</span>   (Foto aérea panorámica del Campus)</p>
+          <p>    ├── <span class="text-slate-400">foto1.jpg</span>  (Extintores Piso 2)</p>
+          <p>    ├── <span class="text-slate-400">foto2.jpg</span>  (Extintores Piso 1)</p>
+          <p>    ├── <span class="text-slate-400">foto3.jpg</span>  (Rampa movilidad reducida)</p>
+          <p>    ├── <span class="text-slate-400">foto4.jpg</span>  (Ascensor del Palacio)</p>
+          <p>    ├── <span class="text-slate-400">foto5.jpg</span>  (Baño de funcionarios)</p>
+          <p>    ├── <span class="text-slate-400">foto6.jpg</span>  (Patio trasero orden y aseo)</p>
+          <p>    ├── <span class="text-slate-400">foto7.jpg</span>  (Archivo auxiliar luz baja)</p>
+          <p>    ├── <span class="text-slate-400">foto8.jpg</span>  (Expedientes laborales)</p>
+          <p>    ├── <span class="text-slate-400">foto9.jpg</span>  (Plan de Trabajo Anual)</p>
+          <p>    └── <span class="text-slate-400">foto10.jpg</span> (Plataforma ALISSTA)</p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <span class="font-bold text-slate-800 block">¿Cómo activarlo gratis en GitHub?</span>
+          <p>1. Ve a tu repositorio en GitHub > pestaña <strong>Settings</strong>.</p>
+          <p>2. En el menú izquierdo selecciona <strong>Pages</strong>.</p>
+          <p>3. En <em>Branch</em> elige <strong>main</strong> (o master) / carpeta <strong>/(root)</strong> y haz clic en <strong>Save</strong>.</p>
+          <p>4. En 1 minuto tendrás tu enlace público oficial: <code>https://tu-usuario.github.io/tu-repositorio/</code>.</p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end">
+        <button onclick="closeGitHubGuideModal()" class="px-4 py-2 rounded-lg bg-[#004b87] text-white font-semibold text-xs transition">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       MODAL 2: VINCULAR / EDITAR FOTOS DESDE DRIVE O LOCAL
   =============================================================== -->
   <div id="driveModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
       <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
-            <i class="fa-brands fa-google-drive text-lg"></i>
+          <div class="w-9 h-9 rounded-lg bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700">
+            <i class="fa-solid fa-photo-film"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">Vincular Imágenes desde Google Drive / Local</h3>
-            <p class="text-xs text-slate-500">Pega el enlace compartido de Drive o el ID del archivo</p>
+            <h3 class="text-base font-bold text-slate-900">Personalizar Fotografía</h3>
+            <p class="text-xs text-slate-500">Puedes usar ruta relativa de GitHub (ej. <code class="font-mono">img/foto1.jpg</code>), Google Drive o URL web</p>
           </div>
         </div>
         <button onclick="closeDriveModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition">
@@ -1413,61 +1294,46 @@
         </button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
-        <div class="p-3.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-slate-700 space-y-1.5">
-          <p class="font-bold text-cyan-900"><i class="fa-solid fa-circle-info mr-1"></i> ¿Cómo usar tus fotos de Google Drive?</p>
-          <p>1. En tu Google Drive, da clic derecho en la imagen y selecciona <strong>"Compartir"</strong> &gt; Cambiar a <strong>"Cualquier persona con el enlace"</strong>.</p>
-          <p>2. Copia el enlace y pégalo abajo. El sistema convertirá automáticamente el enlace a visualización directa.</p>
-        </div>
-
-        <!-- Selector de Foto a Modificar -->
         <div>
-          <label class="block text-slate-700 font-semibold mb-1">Selecciona la fotografía a personalizar:</label>
+          <label class="block text-slate-700 font-semibold mb-1">Selecciona el registro fotográfico a editar:</label>
           <select id="modalPhotoSelect" onchange="loadPhotoToEditor()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-cyan-600">
-            <!-- Options populated dynamically -->
           </select>
         </div>
 
-        <!-- Input URL Google Drive -->
         <div>
-          <label class="block text-slate-700 font-semibold mb-1">Enlace de Google Drive o URL de imagen:</label>
-          <input type="text" id="modalPhotoUrl" placeholder="https://drive.google.com/file/d/1ABCXYZ.../view?usp=sharing" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-cyan-600 font-mono text-[11px]">
-          <p id="driveHelperText" class="text-[11px] text-slate-500 mt-1">Asegúrate de que el archivo en Drive esté en: <em>"Cualquier persona con el enlace (Lector)"</em>.</p>
+          <label class="block text-slate-700 font-semibold mb-1">Ruta local de GitHub o Enlace (Drive / Web):</label>
+          <input type="text" id="modalPhotoUrl" placeholder="img/foto1.jpg ó https://drive.google.com/..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-cyan-600 font-mono text-[11px]">
         </div>
 
-        <!-- Input Descripción -->
         <div>
-          <label class="block text-slate-700 font-semibold mb-1">Descripción del Registro Fotográfico:</label>
+          <label class="block text-slate-700 font-semibold mb-1">Descripción de la Actividad:</label>
           <textarea id="modalPhotoDesc" rows="2" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-cyan-600 text-xs"></textarea>
         </div>
 
-        <!-- Carga Local Alternativa -->
         <div>
-          <label class="block text-slate-700 font-semibold mb-1">O sube un archivo local desde tu dispositivo:</label>
+          <label class="block text-slate-700 font-semibold mb-1">O sube un archivo temporal desde tu dispositivo:</label>
           <input type="file" id="modalFileInput" accept="image/*" onchange="handleLocalFileUpload(event)" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-600 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-700">
         </div>
 
-        <!-- Previsualización -->
         <div>
-          <span class="block text-slate-700 font-semibold mb-1">Previsualización inmediata:</span>
+          <span class="block text-slate-700 font-semibold mb-1">Previsualización:</span>
           <div class="h-44 w-full bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center">
             <img id="modalPreviewImg" src="" alt="Previsualización" class="h-full w-full object-cover hidden">
-            <span id="modalPreviewPlaceholder" class="text-slate-400">Ingresa una URL válida para previsualizar</span>
+            <span id="modalPreviewPlaceholder" class="text-slate-400">Ingresa una ruta válida para previsualizar</span>
           </div>
         </div>
       </div>
 
-      <!-- Modal Footer -->
       <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
         <button onclick="resetPhotosToDefault()" class="text-rose-600 hover:text-rose-700 font-medium text-xs">
-          Restablecer fotos predeterminadas
+          Restablecer rutas estándar
         </button>
         <div class="flex items-center gap-2">
           <button onclick="closeDriveModal()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs transition">
             Cancelar
           </button>
-          <button onclick="savePhotoFromModal()" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition">
+          <button onclick="savePhotoFromModal()" class="px-4 py-2 rounded-lg bg-[#004b87] hover:bg-[#002f5d] text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition">
             <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
           </button>
         </div>
@@ -1483,95 +1349,84 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT: LOGICA DEL DASHBOARD, DRIVE & NAVEGACIÓN -->
+  <!-- JAVASCRIPT: LOGICA DEL DASHBOARD, GITHUB ARCHITECTURE & NAVEGACIÓN -->
   <script>
-    // URL directa del logo oficial desde Google Drive suministrado por el usuario
-    const OFFICIAL_ALCALDIA_DRIVE_URL = 'https://drive.google.com/thumbnail?id=11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF&sz=w1600';
-    const OFFICIAL_ALCALDIA_FALLBACK_URL = 'https://lh3.googleusercontent.com/d/11Ocr-WO3DaFPaU2JQ1Xjj_wsR7hkmJSF=w1600';
-
-    function initLogos() {
-      const headerLogo = document.getElementById('headerAlcaldiaLogo');
-      const sidebarLogo = document.getElementById('sidebarAlcaldiaLogo');
-      const heroLogo = document.getElementById('heroAlcaldiaLogo');
-
-      [headerLogo, sidebarLogo, heroLogo].forEach(img => {
-        if (img) {
-          img.src = OFFICIAL_ALCALDIA_DRIVE_URL;
-          img.onerror = function() {
-            this.onerror = null;
-            this.src = OFFICIAL_ALCALDIA_FALLBACK_URL;
-          };
-        }
-      });
-    }
-
-    // --- 1. DATOS PREDETERMINADOS DE FOTOGRAFÍAS (Según Informe) ---
+    // 1. DATOS PREDETERMINADOS (Rutas relativas optimizadas para GitHub Pages con fallback en la nube)
     const DEFAULT_PHOTOS = [
       {
         id: 1,
         title: "Fotografía No 1: Inspección Extintores Piso 2",
         desc: "Evidencia de la realización de inspecciones a elementos contra incendios (extintores) en las instalaciones del Palacio Municipal (segundo piso).",
-        url: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto1.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 2,
         title: "Fotografía No 2: Inspección Extintores Piso 1",
         desc: "Inspección técnica de estado de carga, señalización y tarjetas de mantenimiento de extintores en el primer piso del Palacio Municipal.",
-        url: "https://images.unsplash.com/photo-1599818434300-b517789437b0?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto2.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1599818434300-b517789437b0?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 3,
         title: "Fotografía No 3: Inspección Rampa de Movilidad",
         desc: "Inspección locativa a la rampa para personas con movilidad reducida del Palacio Municipal por quejas y reportes de usuarios.",
-        url: "https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto3.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 4,
         title: "Fotografía No 4: Inspección Locativa al Ascensor",
         desc: "Verificación de las condiciones de seguridad, botoneras y funcionamiento del ascensor del Palacio Municipal.",
-        url: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto4.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 5,
         title: "Fotografía No 5: Inspección de Baño Primer Piso",
         desc: "Inspección higiénica y locativa en el baño de hombres del primer piso ante múltiples reportes de funcionarios de la administración.",
-        url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto5.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 6,
         title: "Fotografía No 6: Orden y Aseo en Patio Trasero",
         desc: "Inspección de orden y aseo en el patio trasero del Palacio Municipal debido a un incidente de tropiezo con objeto móvil.",
-        url: "https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto6.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 7,
         title: "Fotografía No 7: Inspección Archivo Auxiliar",
         desc: "Inspección locativa al archivo auxiliar del Palacio Municipal por reporte de condiciones deficientes de luz e iluminación.",
-        url: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto7.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 8,
         title: "Fotografía No 8: Búsqueda en Expedientes Laborales",
         desc: "Participación activa en la búsqueda y consolidación de información en expedientes laborales de funcionarios de la alcaldía.",
-        url: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto8.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 9,
         title: "Fotografía No 9: Plan de Trabajo Anual",
         desc: "Revisión sistemática y programación de actividades del Plan de Trabajo Anual del SG-SST junto a la tutoría empresarial.",
-        url: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto9.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
       },
       {
         id: 10,
         title: "Fotografía No 10: Actualización en ALISSTA",
         desc: "Actualización de indicadores de gestión, ausentismo laboral e incidentes en la plataforma ALISSTA de ARL Positiva.",
-        url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+        url: "img/foto10.jpg",
+        fallbackUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
       }
     ];
 
-    // Cargar fotos desde LocalStorage o usar predeterminadas
     function getStoredPhotos() {
-      const stored = localStorage.getItem('chiriguana_sst_photos');
+      const stored = localStorage.getItem('chiriguana_sst_photos_gh');
       if (stored) {
         try { return JSON.parse(stored); } catch (e) { return DEFAULT_PHOTOS; }
       }
@@ -1579,10 +1434,9 @@
     }
 
     function saveStoredPhotos(photos) {
-      localStorage.setItem('chiriguana_sst_photos', JSON.stringify(photos));
+      localStorage.setItem('chiriguana_sst_photos_gh', JSON.stringify(photos));
     }
 
-    // Extractor infalible del File ID de Google Drive
     function extractGoogleDriveId(url) {
       if (!url) return null;
       const patterns = [
@@ -1598,34 +1452,30 @@
       return null;
     }
 
-    // Convertidor inteligente y resiliente de Google Drive URL a Enlace Directo
-    function convertDriveUrl(url) {
+    function resolveImageUrl(url) {
       if (!url) return '';
       const trimmed = url.trim();
-      if (trimmed.startsWith('data:') || trimmed.includes('unsplash.com') || trimmed.includes('placehold.co')) {
+      if (trimmed.startsWith('data:') || trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+        const driveId = extractGoogleDriveId(trimmed);
+        if (driveId) return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
         return trimmed;
       }
-
-      const fileId = extractGoogleDriveId(trimmed);
-      if (fileId) {
-        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
-      }
+      // Si es una ruta local de GitHub (ej. img/foto1.jpg)
       return trimmed;
     }
 
-    // Renderizar Galería Fotográfica
     function renderGallery() {
       const grid = document.getElementById('photoGrid');
       const photos = getStoredPhotos();
       grid.innerHTML = '';
 
       photos.forEach((p, idx) => {
-        const directUrl = convertDriveUrl(p.url);
+        const directUrl = resolveImageUrl(p.url);
         const card = document.createElement('div');
         card.className = 'glass-card rounded-xl overflow-hidden border-slate-200 flex flex-col group';
         card.innerHTML = `
           <div class="h-48 overflow-hidden relative cursor-pointer bg-slate-100" onclick="openLightbox('${directUrl}', '${p.title.replace(/'/g, "\\'")}: ${p.desc.replace(/'/g, "\\'")}')">
-            <img src="${directUrl}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="handleImageError(this, ${p.id}, ${idx+1})">
+            <img src="${directUrl}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="handlePhotoFallback(this, ${p.id}, '${p.fallbackUrl}')">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-3">
               <span class="text-xs font-bold text-white">${p.title}</span>
             </div>
@@ -1633,9 +1483,9 @@
           <div class="p-3.5 flex-1 flex flex-col justify-between text-xs">
             <p class="text-slate-600 leading-relaxed">${p.desc}</p>
             <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px]">
-              <span class="text-cyan-800 font-mono font-bold">Registro #${p.id}</span>
+              <span class="text-cyan-800 font-mono font-bold">img/foto${p.id}.jpg</span>
               <button onclick="editSinglePhoto(${p.id})" class="text-slate-500 hover:text-cyan-700 flex items-center gap-1 transition font-medium">
-                <i class="fa-solid fa-pen-to-square"></i> Editar / Cambiar Foto
+                <i class="fa-solid fa-pen-to-square"></i> Cambiar Ruta
               </button>
             </div>
           </div>
@@ -1644,23 +1494,17 @@
       });
     }
 
-    // Manejo de error de carga en caso de enlace privado en Drive
-    function handleImageError(imgEl, photoId, fallbackNumber) {
-      imgEl.onerror = null;
-      const photos = getStoredPhotos();
-      const p = photos.find(item => item.id === photoId);
-      const fileId = p ? extractGoogleDriveId(p.url) : null;
-      
-      if (fileId && !imgEl.dataset.retried) {
-        imgEl.dataset.retried = "true";
-        imgEl.src = `https://lh3.googleusercontent.com/d/${fileId}=w1600`;
-        return;
+    function handlePhotoFallback(imgEl, photoId, fallbackUrl) {
+      if (!imgEl.dataset.fallbackApplied) {
+        imgEl.dataset.fallbackApplied = "true";
+        imgEl.src = fallbackUrl;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `https://placehold.co/800x600/f0f5fb/004b87?text=Foto+${photoId}+(Subir+a+img/)`;
       }
-      
-      imgEl.src = `https://placehold.co/800x600/f8fafc/0284c7?text=Verifica+Permisos+en+Drive+(Foto+${fallbackNumber})`;
     }
 
-    // --- 2. NAVEGACIÓN ENTRE SECCIONES / DIAPOSITIVAS ---
+    // 2. NAVEGACIÓN ENTRE SECCIONES
     const sections = [
       'sec-inicio', 'sec-objetivos', 'sec-diagnostico', 'sec-hallazgos', 
       'sec-prioridades', 'sec-plan', 'sec-investigacion', 'sec-aportes', 
@@ -1672,17 +1516,14 @@
       const idx = sections.indexOf(targetId);
       if (idx !== -1) currentSectionIndex = idx;
 
-      // Ocultar todas las secciones
       document.querySelectorAll('.section-view').forEach(sec => sec.classList.add('hidden'));
 
-      // Mostrar sección activa
       const activeSec = document.getElementById(targetId);
       if (activeSec) {
         activeSec.classList.remove('hidden');
         document.getElementById('mainContent').scrollTop = 0;
       }
 
-      // Actualizar Tabs en el Sidebar
       document.querySelectorAll('.nav-item').forEach(btn => {
         if (btn.getAttribute('data-target') === targetId) {
           btn.classList.add('tab-active');
@@ -1691,11 +1532,9 @@
         }
       });
 
-      // Indicador numérico
       document.getElementById('slideIndicator').textContent = `${currentSectionIndex + 1} / ${sections.length}`;
     }
 
-    // Navegación con teclado
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
 
@@ -1710,7 +1549,7 @@
       }
     });
 
-    // --- 3. CRONÓMETRO DE SUSTENTACIÓN ---
+    // 3. CRONÓMETRO DE SUSTENTACIÓN
     let timerSeconds = 15 * 60;
     let timerInterval = null;
     let isTimerRunning = false;
@@ -1722,11 +1561,9 @@
         `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
       
       if (timerSeconds <= 180 && timerSeconds > 0) {
-        document.getElementById('timerDisplay').classList.remove('text-cyan-700');
-        document.getElementById('timerDisplay').classList.add('text-amber-600', 'animate-pulse');
+        document.getElementById('timerDisplay').className = 'font-mono font-bold text-amber-600 animate-pulse';
       } else if (timerSeconds <= 0) {
-        document.getElementById('timerDisplay').classList.remove('text-amber-600');
-        document.getElementById('timerDisplay').classList.add('text-rose-600');
+        document.getElementById('timerDisplay').className = 'font-mono font-bold text-rose-600';
       }
     }
 
@@ -1754,11 +1591,11 @@
       isTimerRunning = false;
       timerSeconds = 15 * 60;
       document.getElementById('timerPlayIcon').className = 'fa-solid fa-play text-[10px]';
-      document.getElementById('timerDisplay').className = 'font-mono font-bold text-cyan-700';
+      document.getElementById('timerDisplay').className = 'font-mono font-bold text-[#004b87]';
       updateTimerDisplay();
     });
 
-    // --- 4. MODO SUSTENTACIÓN CON FALLBACK SEGURO ---
+    // 4. MODO SUSTENTACIÓN
     let isPseudoFullscreen = false;
 
     async function toggleFullscreenPresentation() {
@@ -1791,7 +1628,7 @@
       const fsIcon = document.getElementById('fsIcon');
       const fsText = document.getElementById('fsText');
       if (fsIcon) fsIcon.className = 'fa-solid fa-compress text-xs';
-      if (fsText) fsText.textContent = 'Salir de Modo';
+      if (fsText) fsText.textContent = 'Salir';
     }
 
     function deactivatePseudoFullscreen() {
@@ -1800,27 +1637,32 @@
       const fsIcon = document.getElementById('fsIcon');
       const fsText = document.getElementById('fsText');
       if (fsIcon) fsIcon.className = 'fa-solid fa-expand text-xs';
-      if (fsText) fsText.textContent = 'Modo Sustentación';
+      if (fsText) fsText.textContent = 'Sustentar';
     }
 
     document.addEventListener('fullscreenchange', () => {
-      const fsIcon = document.getElementById('fsIcon');
-      const fsText = document.getElementById('fsText');
       if (!document.fullscreenElement) {
         deactivatePseudoFullscreen();
       } else {
+        const fsIcon = document.getElementById('fsIcon');
+        const fsText = document.getElementById('fsText');
         if (fsIcon) fsIcon.className = 'fa-solid fa-compress text-xs';
-        if (fsText) fsText.textContent = 'Salir de Pantalla Completa';
+        if (fsText) fsText.textContent = 'Salir';
       }
     });
 
-    // Toggle Sidebar en móvil
     document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.toggle('-translate-x-full');
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
     });
 
-    // --- 5. MODAL DE GESTIÓN DE GOOGLE DRIVE & FOTOS ---
+    // 5. MODALES
+    function openGitHubGuideModal() {
+      document.getElementById('ghGuideModal').classList.remove('hidden');
+    }
+    function closeGitHubGuideModal() {
+      document.getElementById('ghGuideModal').classList.add('hidden');
+    }
+
     function openDriveModal(photoId = 1) {
       const modal = document.getElementById('driveModal');
       const select = document.getElementById('modalPhotoSelect');
@@ -1863,34 +1705,21 @@
     function updateModalPreview(url) {
       const previewImg = document.getElementById('modalPreviewImg');
       const placeholder = document.getElementById('modalPreviewPlaceholder');
-      const helper = document.getElementById('driveHelperText');
-      const converted = convertDriveUrl(url);
+      const resolved = resolveImageUrl(url);
 
-      if (converted && converted.trim() !== '') {
-        const fileId = extractGoogleDriveId(url);
-        if (fileId && helper) {
-          helper.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-check mr-1"></i> ID detectado (${fileId}).</span> Asegúrate de que el archivo tenga acceso general: <strong>"Cualquier persona con el enlace"</strong>.`;
-        }
-
+      if (resolved && resolved.trim() !== '') {
         previewImg.onerror = () => {
-          if (fileId && !previewImg.dataset.retried) {
-            previewImg.dataset.retried = "true";
-            previewImg.src = `https://lh3.googleusercontent.com/d/${fileId}=w1600`;
-          } else {
-            previewImg.classList.add('hidden');
-            placeholder.classList.remove('hidden');
-            placeholder.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> No se pudo cargar. Revisa que el enlace sea público en Google Drive.</span>`;
-          }
+          previewImg.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+          placeholder.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Imagen no encontrada en esa ruta. Asegúrate de colocarla en la carpeta img/ de tu repositorio.</span>`;
         };
-
-        delete previewImg.dataset.retried;
-        previewImg.src = converted;
+        previewImg.src = resolved;
         previewImg.classList.remove('hidden');
         placeholder.classList.add('hidden');
       } else {
         previewImg.classList.add('hidden');
         placeholder.classList.remove('hidden');
-        placeholder.textContent = "Ingresa una URL válida para previsualizar";
+        placeholder.textContent = "Ingresa una ruta válida para previsualizar";
       }
     }
 
@@ -1930,12 +1759,12 @@
     }
 
     function resetPhotosToDefault() {
-      localStorage.removeItem('chiriguana_sst_photos');
+      localStorage.removeItem('chiriguana_sst_photos_gh');
       renderGallery();
       closeDriveModal();
     }
 
-    // --- 6. LIGHTBOX ---
+    // 6. LIGHTBOX
     function openLightbox(url, caption) {
       const modal = document.getElementById('lightboxModal');
       document.getElementById('lightboxImg').src = url;
@@ -1947,23 +1776,7 @@
       document.getElementById('lightboxModal').classList.add('hidden');
     }
 
-    // --- FUNCIÓN PARA DESCARGAR EL DASHBOARD COMPLETO EN 1 CLIC ---
-    function downloadDashboardHtml() {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const downloadUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = downloadUrl;
-      a.download = 'Dashboard_Sustentacion_SST_Chiriguana.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(downloadUrl);
-    }
-
-    // Inicialización al cargar la ventana
     window.addEventListener('DOMContentLoaded', () => {
-      initLogos();
       renderGallery();
       updateTimerDisplay();
     });

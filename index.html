@@ -41,6 +41,7 @@
     }
 
     html, body {
+      height: 100vh;
       height: 100dvh;
       width: 100%;
       margin: 0;
@@ -49,6 +50,7 @@
       background-color: var(--bg-ice);
       color: #0F172A;
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Diapositiva 100% independiente: nunca avanza a otra sección por scroll */
@@ -58,6 +60,7 @@
       width: 100%;
       overflow-y: auto;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
       position: relative;
       -webkit-overflow-scrolling: touch;
     }
@@ -144,86 +147,93 @@
       background-image: radial-gradient(rgba(11, 59, 102, 0.09) 1px, transparent 1px);
       background-size: 14px 14px;
     }
+
+    /* Soporte seguro para barras inferiores en iOS/Android */
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-full overflow-hidden">
 
   <!-- ========================================================= -->
-  <!-- BARRA SUPERIOR FIJA COMPACTA                              -->
+  <!-- BARRA SUPERIOR FIJA COMPACTA (OPTIMIZADA PC + MÓVIL)      -->
   <!-- ========================================================= -->
-  <header class="h-14 shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-5 flex items-center justify-between gap-2 z-30 shadow-xs">
-    <!-- Izquierda: Logos compactos + Índice + Contador + Título -->
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-      <button onclick="toggleDrawer(true)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#0B3B66] hover:bg-[#125B9A] text-white text-xs font-bold transition cursor-pointer shrink-0" title="Abrir Índice (Tecla M)">
+  <header class="h-14 sm:h-15 shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 px-2.5 sm:px-5 flex items-center justify-between gap-2 z-30 shadow-sm">
+    <!-- Izquierda: Índice + Mini logos + Contador + Título -->
+    <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
+      <button onclick="toggleDrawer(true)" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#0B3B66] hover:bg-[#125B9A] text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0" title="Abrir Índice (Tecla M)" aria-label="Abrir índice de 14 secciones">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span class="hidden sm:inline">Índice</span>
       </button>
 
-      <!-- Mini logos institucionales en barra superior -->
-      <div class="hidden md:flex items-center gap-1.5 shrink-0 pr-1 border-r border-slate-200">
+      <!-- Mini logos institucionales en barra superior (tablet y PC) -->
+      <div class="hidden lg:flex items-center gap-1.5 shrink-0 pr-2 border-r border-slate-200">
         <div data-slot="logo-bg-header" class="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
         <div data-slot="logo-alcaldia-header" class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-0.5"></div>
       </div>
 
-      <span id="topCounter" class="px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
+      <span id="topCounter" class="px-2 sm:px-2.5 py-1 rounded-lg bg-[#0B3B66]/10 border border-[#0B3B66]/20 text-[#0B3B66] font-extrabold text-xs shrink-0">01 / 14</span>
       <h1 id="topTitle" class="text-xs sm:text-sm md:text-base font-extrabold text-[#0B3B66] truncate">Hoja de Presentación</h1>
     </div>
 
     <!-- Derecha: Temporizador 15 min + Estado Archivos (16) + Pantalla Completa -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <!-- Widget Temporizador de Sustentación (15:00 + opción +5 min al min 10) -->
-      <div class="relative flex items-center gap-1 px-2 py-1 rounded-xl border border-slate-200 bg-slate-50" id="timerWidget">
-        <button onclick="toggleTimerPopover(event)" id="timerDisplayBtn" class="px-2 py-0.5 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm text-[#061F3E] hover:bg-white transition cursor-pointer" title="Clic para detalles del temporizador y prueba de hito 10 min">
+      <div class="relative flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl border border-slate-200 bg-slate-50" id="timerWidget">
+        <button onclick="toggleTimerPopover(event)" id="timerDisplayBtn" class="px-1.5 sm:px-2 py-1 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm text-[#061F3E] hover:bg-white transition cursor-pointer" title="Clic para detalles del temporizador y prueba de hito 10 min">
           15:00
         </button>
 
-        <button onclick="toggleTimer()" id="timerPlayBtn" class="w-6 h-6 rounded-lg bg-[#0B3B66] hover:bg-[#125B9A] text-white text-[11px] font-bold flex items-center justify-center transition cursor-pointer" title="Iniciar / Pausar (Tecla T)">
+        <button onclick="toggleTimer()" id="timerPlayBtn" class="w-7 h-7 sm:w-7 sm:h-7 rounded-lg bg-[#0B3B66] hover:bg-[#125B9A] text-white text-xs font-bold flex items-center justify-center transition cursor-pointer" title="Iniciar / Pausar (Tecla T)" aria-label="Iniciar o pausar temporizador">
           ▶
         </button>
 
-        <button onclick="resetTimer()" class="w-6 h-6 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center transition cursor-pointer" title="Reiniciar a 15:00">
+        <button onclick="resetTimer()" class="hidden sm:flex w-7 h-7 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-slate-600 text-xs font-bold items-center justify-center transition cursor-pointer" title="Reiniciar a 15:00" aria-label="Reiniciar temporizador">
           ↺
         </button>
 
-        <button onclick="addFiveMinutes()" id="timerPlus5Btn" disabled class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition" title="Disponible al cumplirse los 10 minutos transcurridos">
-          +5 min
+        <button onclick="addFiveMinutes()" id="timerPlus5Btn" disabled class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition" title="Disponible al cumplirse los 10 minutos transcurridos">
+          +5m
         </button>
 
-        <!-- Popover de detalles del temporizador -->
-        <div id="timerPopover" class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-50 text-xs space-y-2.5" onclick="event.stopPropagation()">
+        <!-- Popover de detalles del temporizador (accesible en PC y móvil) -->
+        <div id="timerPopover" class="hidden absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl border border-slate-200 shadow-xl p-3.5 z-50 text-xs space-y-2.5" onclick="event.stopPropagation()">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <span class="font-extrabold text-[#061F3E]">Temporizador Sustentación</span>
-            <span id="timerStateBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">En pausa</span>
+            <span id="timerStateBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">En pausa</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-center">
             <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-              <p class="text-[10px] text-slate-500 font-semibold">Transcurrido</p>
+              <p class="text-[11px] text-slate-500 font-semibold">Transcurrido</p>
               <p id="timerElapsedText" class="font-mono tabular-nums font-extrabold text-[#061F3E] text-sm">00:00</p>
             </div>
             <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-              <p class="text-[10px] text-slate-500 font-semibold">Total asignado</p>
+              <p class="text-[11px] text-slate-500 font-semibold">Total asignado</p>
               <p id="timerTotalText" class="font-mono tabular-nums font-extrabold text-[#004B8D] text-sm">15:00</p>
             </div>
           </div>
           <div class="space-y-1.5 pt-1">
-            <button onclick="simulateTenMinMilestone()" class="w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-[11px] transition cursor-pointer">
+            <button onclick="addFiveMinutes()" id="popoverPlus5Btn" disabled class="w-full py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-extrabold text-xs cursor-not-allowed transition">
+              Agregar +5 min (al min 10)
+            </button>
+            <button onclick="simulateTenMinMilestone()" class="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-xs transition cursor-pointer">
               Probar hito de 10 min
             </button>
-            <button onclick="resetTimer(); closeTimerPopover();" class="w-full py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition cursor-pointer">
+            <button onclick="resetTimer(); closeTimerPopover();" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
               Reiniciar a 15:00
             </button>
           </div>
         </div>
       </div>
 
-      <button onclick="openAssetsModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Verificar los 16 archivos en la raíz de main">
-        <span id="assetsStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-        <span class="hidden md:inline">Archivos (16)</span>
-        <span class="md:hidden">16</span>
-        <span id="assetsCountBadge" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B3B66]">0/16</span>
+      <button onclick="openAssetsModal()" class="inline-flex items-center gap-1.5 min-h-[38px] px-2 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Verificar los 16 archivos en la raíz de main" aria-label="Estado de los 16 archivos">
+        <span id="assetsStatusDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+        <span class="hidden md:inline">Archivos</span>
+        <span id="assetsCountBadge" class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-extrabold text-[#0B3B66]">0/16</span>
       </button>
 
-      <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Pantalla Completa (Tecla F)">
+      <button onclick="toggleFullscreen()" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition cursor-pointer" title="Pantalla Completa (Tecla F)" aria-label="Alternar pantalla completa">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
         <span class="hidden xl:inline">Pantalla Completa</span>
       </button>
@@ -231,7 +241,7 @@
   </header>
 
   <!-- Notificación Toast no intrusiva para el temporizador -->
-  <div id="timerToast" class="fixed top-16 right-4 z-50 hidden max-w-sm bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-3 shadow-xl flex items-start gap-2.5 text-xs">
+  <div id="timerToast" class="fixed top-16 left-3 right-3 sm:left-auto sm:right-4 z-50 hidden sm:max-w-sm bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-3 shadow-xl flex items-start gap-2.5 text-xs sm:text-sm">
     <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mt-1 shrink-0"></span>
     <p id="timerToastMsg" class="font-bold leading-snug"></p>
   </div>
@@ -249,73 +259,73 @@
     <!-- ======================================================= -->
     <!-- SLIDE 01: PORTADA (#01-portada)                         -->
     <!-- ======================================================= -->
-    <section id="slide-1" data-hash="01-portada" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#EEF6FF]">
+    <section id="slide-1" data-hash="01-portada" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8 bg-[#EEF6FF]">
       <!-- Fondo panorámico Fondo UNIMAG.jpg luminoso + velo claro traslúcido -->
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div data-slot="fondo-portada" class="w-full h-full"></div>
         <div class="absolute inset-0 hero-light-veil"></div>
       </div>
 
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <!-- Franja superior de logos institucionales sobre tarjetas blancas limpias -->
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="bg-white/95 rounded-2xl px-5 py-3 shadow-lg border border-[#061F3E]/12 flex flex-wrap items-center gap-4 sm:gap-5">
-            <div data-slot="logo-ac-portada" class="h-20 sm:h-24 flex items-center justify-center"></div>
+        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-between gap-3 sm:gap-4">
+          <div class="w-full sm:w-auto bg-white/95 rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 shadow-lg border border-[#061F3E]/12 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+            <div data-slot="logo-ac-portada" class="h-14 sm:h-20 lg:h-24 flex items-center justify-center"></div>
             <div class="hidden sm:block h-14 w-px bg-slate-200"></div>
-            <div data-slot="slogan-portada" class="h-10 sm:h-12 flex items-center justify-center"></div>
+            <div data-slot="slogan-portada" class="h-8 sm:h-10 lg:h-12 flex items-center justify-center"></div>
           </div>
 
-          <div class="bg-white/95 rounded-2xl px-5 py-3 shadow-lg border border-[#061F3E]/12 flex items-center justify-center">
-            <div data-slot="banner-alcaldia-portada" class="h-14 sm:h-16 flex items-center justify-center"></div>
+          <div class="w-full sm:w-auto bg-white/95 rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 shadow-lg border border-[#061F3E]/12 flex items-center justify-center">
+            <div data-slot="banner-alcaldia-portada" class="h-11 sm:h-14 lg:h-16 flex items-center justify-center"></div>
           </div>
         </div>
 
         <!-- Tarjeta Central de Portada (Cristal Claro + Tipografía AAA) -->
-        <div class="hero-glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
-          <div class="max-w-4xl space-y-4">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-sm font-extrabold tracking-wider uppercase">
+        <div class="hero-glass-card rounded-3xl p-5 sm:p-8 lg:p-10">
+          <div class="max-w-4xl space-y-3.5 sm:space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs sm:text-sm font-extrabold tracking-wider uppercase">
               Sustentación de Prácticas Profesionales • SG-SST
             </span>
 
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-[#061F3E]">
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-[#061F3E]">
               Presentación Sustentación Informe de Prácticas Empresariales en la Alcaldía Municipal de Chiriguaná
             </h2>
 
-            <div class="pt-1 space-y-1.5 text-base sm:text-lg text-[#1E293B]">
-              <p class="text-lg sm:text-xl font-extrabold text-[#061F3E]">
-                Alvaro Javier Paba Fontalvo
-                <span class="ml-2 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-[#92400E]/25 text-[#92400E] text-xs sm:text-sm font-extrabold align-middle">Código: 20202231106</span>
+            <div class="pt-1 space-y-1.5 text-sm sm:text-base lg:text-lg text-[#1E293B]">
+              <p class="text-base sm:text-xl font-extrabold text-[#061F3E] flex flex-wrap items-center gap-2">
+                <span>Alvaro Javier Paba Fontalvo</span>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] border border-[#92400E]/25 text-[#92400E] text-xs sm:text-sm font-extrabold">Código: 20202231106</span>
               </p>
               <p><strong class="text-[#004B8D]">Universidad:</strong> Universidad del Magdalena — CREO — Facultad de Ciencias Empresariales</p>
               <p><strong class="text-[#0C6B43]">Ciclo Profesional:</strong> Administración de la Seguridad y Salud en el Trabajo</p>
             </div>
 
             <!-- Metadatos en 4 tarjetas claras -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
-              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-2 sm:pt-4">
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3 sm:p-3.5">
                 <p class="text-xs uppercase tracking-wider text-[#004B8D] font-extrabold">Tutor de Prácticas</p>
                 <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Eusebio Segundo De La Hoz Luna</p>
               </div>
-              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3 sm:p-3.5">
                 <p class="text-xs uppercase tracking-wider text-[#0C6B43] font-extrabold">Tutor Empresarial</p>
                 <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Silvia Mileth Rivera Moreno</p>
               </div>
-              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3 sm:p-3.5">
                 <p class="text-xs uppercase tracking-wider text-[#9A3412] font-extrabold">Periodo de Práctica</p>
                 <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">5 jun – 4 oct de 2026 (480 h)</p>
               </div>
-              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3.5">
+              <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-3 sm:p-3.5">
                 <p class="text-xs uppercase tracking-wider text-[#92400E] font-extrabold">Lugar y Fecha</p>
                 <p class="text-sm sm:text-base font-bold text-[#061F3E] mt-0.5">Santa Marta / Chiriguaná · Oct 2026</p>
               </div>
             </div>
 
-            <div class="pt-3 flex flex-wrap items-center gap-3">
-              <button onclick="goToSlide(2)" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
+            <div class="pt-2 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+              <button onclick="goToSlide(2)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer">
                 Iniciar Sustentación
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
               </button>
-              <button onclick="goToSlide(12)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-bold text-sm sm:text-base transition cursor-pointer">
+              <button onclick="goToSlide(12)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-bold text-sm sm:text-base transition cursor-pointer">
                 Ver Evidencias (10)
               </button>
             </div>
@@ -327,9 +337,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 02: OBJETIVOS (#02-objetivos)                     -->
     <!-- ======================================================= -->
-    <section id="slide-2" data-hash="02-objetivos" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-2" data-hash="02-objetivos" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <div>
           <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 02 • Marco Direccional</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Objetivos de la Práctica Profesional</h2>
@@ -378,21 +388,21 @@
     <!-- ======================================================= -->
     <!-- SLIDE 03: GENERALIDADES DE LA EMPRESA (#03-generalidades) -->
     <!-- ======================================================= -->
-    <section id="slide-3" data-hash="03-generalidades" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-3" data-hash="03-generalidades" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div data-slot="logo-alcaldia-s3" class="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden p-1 shrink-0"></div>
+            <div data-slot="logo-alcaldia-s3" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0"></div>
             <div>
-              <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 03 • Entidad Receptora</span>
-              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Generalidades de la Empresa</h2>
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 03 • Entidad Receptora</span>
+              <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Generalidades de la Empresa</h2>
             </div>
           </div>
 
-          <div class="inline-flex p-1 rounded-xl bg-slate-200/90 self-start">
-            <button onclick="switchSubTab('gen', 'gen-datos')" id="btn-gen-datos" class="gen-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Ficha Técnica (13 Ítems Oficiales)</button>
-            <button onclick="switchSubTab('gen', 'gen-org')" id="btn-gen-org" class="gen-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Aspectos Organizacionales</button>
+          <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-slate-200/90 w-full md:w-auto gap-1">
+            <button onclick="switchSubTab('gen', 'gen-datos')" id="btn-gen-datos" class="gen-tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer text-center">Ficha Técnica (13)</button>
+            <button onclick="switchSubTab('gen', 'gen-org')" id="btn-gen-org" class="gen-tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer text-center">Organización</button>
           </div>
         </div>
 
@@ -527,7 +537,7 @@
                 </div>
                 <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. Agricultura, Des. Econ. y Amb.</div>
                 <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. de Gobierno</div>
-                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center">Sec. de Obras Públicas</div>
+                <div class="p-2.5 rounded-lg bg-[#125B9A] text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center col-span-2 sm:col-span-2 lg:col-span-1">Sec. de Obras Públicas</div>
               </div>
             </div>
           </div>
@@ -538,9 +548,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 04: DIAGNÓSTICO DECRETO 1072/2015 (#04-diagnostico) -->
     <!-- ======================================================= -->
-    <section id="slide-4" data-hash="04-diagnostico" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-4" data-hash="04-diagnostico" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
             <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 04 • Desarrollo del Informe</span>
@@ -656,47 +666,50 @@
     <!-- ======================================================= -->
     <!-- SLIDE 05: HALLAZGOS DETECTADOS (#05-hallazgos)          -->
     <!-- ======================================================= -->
-    <section id="slide-5" data-hash="05-hallazgos" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-5" data-hash="05-hallazgos" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
           <div>
-            <span class="text-sm font-extrabold uppercase tracking-widest text-red-600">Sección 05 • Desarrollo del Informe</span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Descripción de los Hallazgos Detectados</h2>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-red-600">Sección 05 • Desarrollo del Informe</span>
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Descripción de los Hallazgos Detectados</h2>
           </div>
-          <div class="inline-flex p-1 rounded-xl bg-slate-200/90 self-start">
-            <button onclick="setFindingPanelMode('chart')" id="btn-fpanel-chart" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Gráfico Luxometría</button>
-            <button onclick="setFindingPanelMode('detail')" id="btn-fpanel-detail" class="px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Detalle del Hallazgo</button>
+          <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-slate-200/90 w-full sm:w-auto gap-1">
+            <button onclick="setFindingPanelMode('chart')" id="btn-fpanel-chart" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Gráfico Luxometría</button>
+            <button onclick="setFindingPanelMode('detail')" id="btn-fpanel-detail" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Detalle Hallazgo</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
           <!-- 6 Hallazgos Clicables -->
           <div class="lg:col-span-5 space-y-2.5" id="findingsList"></div>
 
-          <!-- Panel Derecho: Gráfico SVG de Luxometría o Detalle -->
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
+          <!-- Panel Derecho: Gráfico Luxometría (Responsive Móvil + SVG PC) o Detalle -->
+          <div id="findingRightPanel" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between">
             <div id="findingChartView" class="h-full flex flex-col justify-between gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="font-extrabold text-[#0B3B66] text-base sm:text-lg">Luxometría — Palacio Municipal (10 Oficinas)</h3>
-                  <p class="text-sm text-slate-500">Referencia mínima legal para trabajo de oficina: <strong class="text-red-600">300 lux</strong></p>
+                  <p class="text-xs sm:text-sm text-slate-500">Referencia mínima legal para trabajo de oficina: <strong class="text-red-600">300 lux</strong></p>
                 </div>
-                <div class="px-3.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-right">
-                  <p class="text-sm font-extrabold text-red-700">90% Incumplimiento</p>
+                <div class="px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-left sm:text-right">
+                  <p class="text-xs sm:text-sm font-extrabold text-red-700">90% Incumplimiento</p>
                   <p class="text-xs text-red-600 font-semibold">9 de 10 oficinas bajo norma</p>
                 </div>
               </div>
-              <div id="luxSvgContainer" class="w-full overflow-x-auto"></div>
-              <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                Haz clic en cualquiera de los <strong>6 hallazgos</strong> de la izquierda para consultar su detalle técnico y sustento legal en el Decreto 1072 de 2015.
+              <!-- Barras nativas nítidas para móvil (sin scroll horizontal ni texto diminuto) -->
+              <div id="luxMobileContainer" class="sm:hidden space-y-2.5 pt-1"></div>
+              <!-- Gráfico SVG de alta precisión para tablet y PC -->
+              <div id="luxSvgContainer" class="hidden sm:block w-full overflow-x-auto"></div>
+              <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                Toca o haz clic en cualquiera de los <strong>6 hallazgos</strong> para consultar su detalle técnico y sustento legal en el Decreto 1072 de 2015.
               </p>
             </div>
 
             <div id="findingDetailView" class="hidden h-full flex flex-col justify-between">
               <div id="findingDetailContent" class="space-y-4"></div>
               <div class="pt-4 mt-4 border-t border-slate-100 flex justify-end">
-                <button onclick="setFindingPanelMode('chart')" class="text-sm font-extrabold text-[#125B9A] hover:text-[#15803D] cursor-pointer">Volver al gráfico de luxometría →</button>
+                <button onclick="setFindingPanelMode('chart')" class="text-sm font-extrabold text-[#125B9A] hover:text-[#15803D] cursor-pointer py-1">Volver al gráfico de luxometría →</button>
               </div>
             </div>
           </div>
@@ -707,12 +720,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 06: PRIORIDADES DE SST (#06-prioridades)          -->
     <!-- ======================================================= -->
-    <section id="slide-6" data-hash="06-prioridades" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-6" data-hash="06-prioridades" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
-        <div>
-          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 06 • Desarrollo del Informe</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Prioridades de SST — Decreto 1072 de 2015</h2>
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -792,56 +802,62 @@
     <!-- ======================================================= -->
     <!-- SLIDE 07: PLAN DE ACCIÓN (#07-plan-accion)              -->
     <!-- ======================================================= -->
-    <section id="slide-7" data-hash="07-plan-accion" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-7" data-hash="07-plan-accion" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 07 • Desarrollo del Informe</span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Plan de Acción o Propuesta de Mejoramiento</h2>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 07 • Desarrollo del Informe</span>
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Plan de Acción o Propuesta de Mejoramiento</h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="px-4 py-2 rounded-2xl bg-[#0B3B66] text-white flex items-center gap-2.5 shadow-xs">
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+            <div class="px-4 py-2 rounded-2xl bg-[#0B3B66] text-white flex items-center justify-between sm:justify-start gap-2.5 shadow-sm">
               <span class="text-xs uppercase tracking-wider text-lime-300 font-bold">Inversión Estimada</span>
               <span class="font-extrabold text-base sm:text-lg">$131.000.000 COP</span>
             </div>
-            <div class="inline-flex p-1 rounded-xl bg-slate-200/90">
-              <button onclick="switchSubTab('plan', 'plan-tabla')" id="btn-plan-tabla" class="plan-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Tabla Matriz Completa</button>
-              <button onclick="switchSubTab('plan', 'plan-grafico')" id="btn-plan-grafico" class="plan-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Distribución Presupuestal SVG</button>
+            <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-slate-200/90 gap-1">
+              <button onclick="switchSubTab('plan', 'plan-tabla')" id="btn-plan-tabla" class="plan-tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Matriz Plan</button>
+              <button onclick="switchSubTab('plan', 'plan-grafico')" id="btn-plan-grafico" class="plan-tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Presupuesto SVG</button>
             </div>
           </div>
         </div>
 
-        <!-- Filtros de la Tabla -->
-        <div id="planFiltersBar" class="flex flex-wrap gap-2">
-          <button onclick="filterPlan('all')" id="pfilt-all" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todos (6)</button>
-          <button onclick="filterPlan('ingenieria')" id="pfilt-ingenieria" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Ingeniería / Locativo (3)</button>
-          <button onclick="filterPlan('gestion')" id="pfilt-gestion" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Gestión / Salud (2)</button>
-          <button onclick="filterPlan('emergencias')" id="pfilt-emergencias" class="pfilt-btn px-3.5 py-1.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Emergencias (1)</button>
+        <!-- Filtros de la Tabla / Tarjetas -->
+        <div id="planFiltersBar" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button onclick="filterPlan('all')" id="pfilt-all" class="pfilt-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todos (6)</button>
+          <button onclick="filterPlan('ingenieria')" id="pfilt-ingenieria" class="pfilt-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Ingeniería / Locativo (3)</button>
+          <button onclick="filterPlan('gestion')" id="pfilt-gestion" class="pfilt-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Gestión / Salud (2)</button>
+          <button onclick="filterPlan('emergencias')" id="pfilt-emergencias" class="pfilt-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-600 hover:border-[#0B3B66] transition cursor-pointer">Emergencias (1)</button>
         </div>
 
-        <!-- Vista 1: Tabla Matriz -->
-        <div id="plan-tabla" class="plan-tab-panel bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto thin-scroll max-h-[56vh]">
-            <table class="w-full text-left border-collapse min-w-[880px]">
-              <thead class="sticky top-0 z-10 bg-[#0B3B66] text-white text-xs sm:text-sm uppercase tracking-wider">
-                <tr>
-                  <th class="p-3.5 font-bold w-[20%]">Falencia de SST detectada</th>
-                  <th class="p-3.5 font-bold w-[27%]">Actividad propuesta</th>
-                  <th class="p-3.5 font-bold w-[20%]">Recurso Técnico</th>
-                  <th class="p-3.5 font-bold w-[19%]">Recurso Humano</th>
-                  <th class="p-3.5 font-bold text-right w-[14%]">Recurso Financiero</th>
-                </tr>
-              </thead>
-              <tbody id="planTableBody" class="divide-y divide-slate-200 text-sm leading-snug text-slate-700"></tbody>
-            </table>
+        <!-- Vista 1: Tarjetas en Móvil/Tablet + Tabla Matriz en PC -->
+        <div id="plan-tabla" class="plan-tab-panel">
+          <!-- Tarjetas apiladas sin scroll horizontal para móvil y tablet -->
+          <div id="planCardsContainer" class="lg:hidden space-y-3"></div>
+
+          <!-- Tabla matriz completa para PC / proyector -->
+          <div class="hidden lg:block bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto thin-scroll max-h-[58vh]">
+              <table class="w-full text-left border-collapse min-w-[880px]">
+                <thead class="sticky top-0 z-10 bg-[#0B3B66] text-white text-xs sm:text-sm uppercase tracking-wider">
+                  <tr>
+                    <th class="p-3.5 font-bold w-[20%]">Falencia de SST detectada</th>
+                    <th class="p-3.5 font-bold w-[27%]">Actividad propuesta</th>
+                    <th class="p-3.5 font-bold w-[20%]">Recurso Técnico</th>
+                    <th class="p-3.5 font-bold w-[19%]">Recurso Humano</th>
+                    <th class="p-3.5 font-bold text-right w-[14%]">Recurso Financiero</th>
+                  </tr>
+                </thead>
+                <tbody id="planTableBody" class="divide-y divide-slate-200 text-sm leading-snug text-slate-700"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
         <!-- Vista 2: Distribución Presupuestal SVG -->
-        <div id="plan-grafico" class="plan-tab-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div id="plan-grafico" class="plan-tab-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
             <div class="md:col-span-5 flex flex-col items-center justify-center" id="budgetDonutContainer"></div>
             <div class="md:col-span-7 space-y-3">
               <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm sm:text-base text-emerald-900">
@@ -857,15 +873,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 08: IDEA DE INVESTIGACIÓN (#08-investigacion)     -->
     <!-- ======================================================= -->
-    <section id="slide-8" data-hash="08-investigacion" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-8" data-hash="08-investigacion" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
-        <div>
-          <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 08 • Proyección Académica</span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Idea de Investigación</h2>
-        </div>
-
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
           <div class="p-6 bg-gradient-to-r from-[#0B3B66] to-[#125B9A] text-white">
             <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-lime-300">Título de la Propuesta</span>
             <h3 class="text-lg sm:text-xl lg:text-2xl font-extrabold mt-1 leading-snug">
@@ -916,9 +926,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 09: APORTES REALIZADOS AL SG-SST (#09-aportes)    -->
     <!-- ======================================================= -->
-    <section id="slide-9" data-hash="09-aportes" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-9" data-hash="09-aportes" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <div>
           <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 09 • Valor Agregado</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Aportes Realizados al SG-SST</h2>
@@ -960,9 +970,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 10: RECOMENDACIONES GENERALES (#10-recomendaciones) -->
     <!-- ======================================================= -->
-    <section id="slide-10" data-hash="10-recomendaciones" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-10" data-hash="10-recomendaciones" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <div>
           <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 10 • Innovación y Gestión</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Recomendaciones Generales</h2>
@@ -1007,9 +1017,9 @@
     <!-- ======================================================= -->
     <!-- SLIDE 11: CONCLUSIONES (#11-conclusiones)               -->
     <!-- ======================================================= -->
-    <section id="slide-11" data-hash="11-conclusiones" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-11" data-hash="11-conclusiones" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <div>
           <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 11 • Síntesis Gerencial</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Conclusiones</h2>
@@ -1050,32 +1060,32 @@
     <!-- ======================================================= -->
     <!-- SLIDE 12: REGISTRO FOTOGRÁFICO (#12-evidencias)         -->
     <!-- ======================================================= -->
-    <section id="slide-12" data-hash="12-evidencias" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-12" data-hash="12-evidencias" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-6xl w-full mx-auto my-auto space-y-4">
+      <div class="relative z-10 max-w-6xl xl:max-w-7xl w-full mx-auto my-auto space-y-4">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 12 • Evidencias de Práctica</span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Registro Fotográfico</h2>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 12 • Evidencias de Práctica</span>
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Registro Fotográfico</h2>
           </div>
-          <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-200/90 self-start gap-1">
-            <button onclick="filterPhotos('all')" id="btn-pf-all" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todas (10)</button>
-            <button onclick="filterPhotos('Emergencias')" id="btn-pf-Emergencias" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Emergencias (2)</button>
-            <button onclick="filterPhotos('Locativo')" id="btn-pf-Locativo" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Inspección Locativa y Aseo (5)</button>
-            <button onclick="filterPhotos('Gestión SG-SST')" id="btn-pf-Gestión SG-SST" class="pf-btn px-3.5 py-1.5 rounded-lg text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Gestión SG-SST (3)</button>
+          <div class="flex flex-wrap p-1 rounded-xl bg-slate-200/90 self-start gap-1 w-full md:w-auto">
+            <button onclick="filterPhotos('all')" id="btn-pf-all" class="pf-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0B3B66] text-white transition cursor-pointer">Todas (10)</button>
+            <button onclick="filterPhotos('Emergencias')" id="btn-pf-Emergencias" class="pf-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Emergencias (2)</button>
+            <button onclick="filterPhotos('Locativo')" id="btn-pf-Locativo" class="pf-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">Locativo (5)</button>
+            <button onclick="filterPhotos('Gestión SG-SST')" id="btn-pf-Gestión SG-SST" class="pf-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0B3B66] transition cursor-pointer">SG-SST (3)</button>
           </div>
         </div>
 
-        <div id="evidenceGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5"></div>
+        <div id="evidenceGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5"></div>
       </div>
     </section>
 
     <!-- ======================================================= -->
     <!-- SLIDE 13: REFERENCIAS BIBLIOGRÁFICAS (#13-referencias)  -->
     <!-- ======================================================= -->
-    <section id="slide-13" data-hash="13-referencias" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8">
+    <section id="slide-13" data-hash="13-referencias" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8">
       <div class="watermark-bg" data-slot="watermark"></div>
-      <div class="relative z-10 max-w-5xl w-full mx-auto my-auto space-y-5">
+      <div class="relative z-10 max-w-5xl w-full mx-auto my-auto space-y-4 sm:space-y-5">
         <div>
           <span class="text-sm font-extrabold uppercase tracking-widest text-[#15803D]">Sección 13 • Fuentes Oficiales</span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B3B66]">Referencias Bibliográficas</h2>
@@ -1127,48 +1137,48 @@
     <!-- ======================================================= -->
     <!-- SLIDE 14: CIERRE / GRACIAS (#14-gracias)                -->
     <!-- ======================================================= -->
-    <section id="slide-14" data-hash="14-gracias" class="slide-view thin-scroll p-4 sm:p-6 lg:p-8 bg-[#EEF6FF]">
+    <section id="slide-14" data-hash="14-gracias" class="slide-view thin-scroll px-3.5 py-4 pb-6 sm:p-6 lg:p-8 bg-[#EEF6FF]">
       <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div data-slot="fondo-gracias" class="w-full h-full"></div>
         <div class="absolute inset-0 hero-light-veil"></div>
       </div>
 
       <div class="relative z-10 max-w-4xl w-full mx-auto my-auto">
-        <div class="hero-glass-card rounded-3xl p-7 sm:p-10 text-center space-y-6">
+        <div class="hero-glass-card rounded-3xl p-5 sm:p-10 text-center space-y-5 sm:space-y-6">
           <!-- Franja de logos sobre tarjetas blancas nítidas -->
-          <div class="flex flex-wrap items-center justify-center gap-4">
-            <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center gap-3 shadow-sm">
-              <div data-slot="logo-ac-gracias" class="h-12 sm:h-14 flex items-center justify-center"></div>
-              <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
-              <div data-slot="slogan-gracias" class="h-8 sm:h-9 flex items-center justify-center"></div>
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div class="w-full sm:w-auto bg-white rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 border border-[#061F3E]/10 flex flex-wrap items-center justify-center gap-3 sm:gap-4 shadow-sm">
+              <div data-slot="logo-ac-gracias" class="h-16 sm:h-20 lg:h-24 flex items-center justify-center"></div>
+              <div class="h-12 w-px bg-slate-200 hidden sm:block"></div>
+              <div data-slot="slogan-gracias" class="h-8 sm:h-10 lg:h-12 flex items-center justify-center"></div>
             </div>
-            <div class="bg-white rounded-2xl px-4 py-2.5 border border-[#061F3E]/10 flex items-center justify-center shadow-sm">
-              <div data-slot="banner-alcaldia-gracias" class="h-12 sm:h-14 flex items-center justify-center"></div>
+            <div class="w-full sm:w-auto bg-white rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 border border-[#061F3E]/10 flex items-center justify-center shadow-sm">
+              <div data-slot="banner-alcaldia-gracias" class="h-12 sm:h-16 flex items-center justify-center"></div>
             </div>
           </div>
 
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-sm font-extrabold uppercase tracking-wider mb-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#DCFCE7] border border-[#0C6B43]/25 text-[#0C6B43] text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2">
               Fin de la Presentación
             </span>
-            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#061F3E]">¡Muchas Gracias!</h2>
-            <p class="text-base sm:text-lg text-[#004B8D] font-bold mt-2">Quedo atento a las preguntas y observaciones del jurado</p>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#061F3E]">¡Muchas Gracias!</h2>
+            <p class="text-sm sm:text-lg text-[#004B8D] font-bold mt-2">Quedo atento a las preguntas y observaciones del jurado</p>
           </div>
 
-          <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-5 text-sm sm:text-base space-y-1.5 text-[#1E293B]">
-            <p class="text-lg sm:text-xl font-extrabold text-[#061F3E]">
-              Alvaro Javier Paba Fontalvo
-              <span class="ml-1.5 inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs sm:text-sm font-extrabold align-middle">Código 20202231106</span>
+          <div class="bg-[#F8FBFF] border border-[#061F3E]/12 rounded-2xl p-4 sm:p-5 text-sm sm:text-base space-y-1.5 text-[#1E293B]">
+            <p class="text-base sm:text-xl font-extrabold text-[#061F3E] flex flex-wrap items-center justify-center gap-2">
+              <span>Alvaro Javier Paba Fontalvo</span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs sm:text-sm font-extrabold">Código 20202231106</span>
             </p>
             <p class="text-[#334155] font-medium">Administración de la Seguridad y Salud en el Trabajo · Universidad del Magdalena — CREO</p>
             <p class="text-[#0C6B43] font-extrabold">Alcaldía Municipal de Chiriguaná, Cesar · Octubre de 2026</p>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button onclick="goToSlide(1)" class="px-6 py-2.5 rounded-xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1">
+            <button onclick="goToSlide(1)" class="px-6 py-3 rounded-xl bg-[#061F3E] hover:bg-[#004B8D] text-white font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
               Volver al Inicio (01)
             </button>
-            <button onclick="goToSlide(12)" class="px-6 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
+            <button onclick="goToSlide(12)" class="px-6 py-3 rounded-xl bg-[#E0F2FE] hover:bg-sky-200/80 border border-[#004B8D]/20 text-[#061F3E] font-extrabold text-sm sm:text-base transition cursor-pointer shadow-sm">
               Abrir Evidencias (12)
             </button>
           </div>
@@ -1179,18 +1189,26 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- BARRA INFERIOR FIJA COMPACTA                              -->
+  <!-- BARRA INFERIOR FIJA COMPACTA (TÁCTIL EN MÓVIL + DOTS PC)  -->
   <!-- ========================================================= -->
-  <footer class="h-14 shrink-0 bg-white border-t border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 z-30">
-    <button id="btnPrev" onclick="prevSlide()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-[#0B3B66] text-xs sm:text-sm font-bold disabled:opacity-35 transition cursor-pointer">
+  <footer class="min-h-[56px] shrink-0 bg-white border-t border-slate-200 px-3 sm:px-6 py-2 safe-bottom flex items-center justify-between gap-2 z-30">
+    <button id="btnPrev" onclick="prevSlide()" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-[#0B3B66] text-xs sm:text-sm font-bold disabled:opacity-35 transition cursor-pointer">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-      <span class="hidden sm:inline">Anterior</span>
+      <span>Anterior</span>
     </button>
 
-    <div id="bottomDots" class="flex items-center justify-center gap-1 sm:gap-1.5" role="tablist" aria-label="Navegación 14 diapositivas"></div>
+    <!-- Indicador móvil táctil que abre el índice -->
+    <button id="mobileSlidePill" onclick="toggleDrawer(true)" class="md:hidden inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B3B66] text-xs font-extrabold transition cursor-pointer">
+      <span>01 / 14</span>
+      <span class="text-slate-400">·</span>
+      <span class="text-[#125B9A]">Secciones ▾</span>
+    </button>
 
-    <button id="btnNext" onclick="nextSlide()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#0B3B66] hover:bg-[#125B9A] text-white text-xs sm:text-sm font-bold disabled:opacity-35 transition cursor-pointer">
-      <span class="hidden sm:inline">Siguiente</span>
+    <!-- 14 indicadores interactivos para Tablet y PC -->
+    <div id="bottomDots" class="hidden md:flex items-center justify-center gap-1.5" role="tablist" aria-label="Navegación 14 diapositivas"></div>
+
+    <button id="btnNext" onclick="nextSlide()" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl bg-[#0B3B66] hover:bg-[#125B9A] text-white text-xs sm:text-sm font-bold disabled:opacity-35 transition cursor-pointer">
+      <span>Siguiente</span>
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
     </button>
   </footer>
@@ -1198,37 +1216,29 @@
   <!-- ========================================================= -->
   <!-- MENÚ LATERAL DESLIZABLE (ÍNDICE 14 SECCIONES)             -->
   <!-- ========================================================= -->
-  <div id="drawerOverlay" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden" onclick="toggleDrawer(false)"></div>
-  <aside id="indexDrawer" class="fixed top-0 left-0 bottom-0 w-72 sm:w-80 bg-[#0B3B66] text-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+  <div id="drawerOverlay" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-40 hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="indexDrawer" class="fixed top-0 left-0 bottom-0 w-[84vw] max-w-80 bg-[#0B3B66] text-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
     <div class="p-4 border-b border-white/10 flex items-center justify-between">
       <div>
-        <span class="text-[10px] uppercase tracking-widest text-[#7FB800] font-bold">Esquema Oficial</span>
+        <span class="text-xs uppercase tracking-widest text-[#7FB800] font-bold">Esquema Oficial</span>
         <h3 class="font-extrabold text-base">Índice (14 Secciones)</h3>
       </div>
-      <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer" aria-label="Cerrar índice">
+      <button onclick="toggleDrawer(false)" class="p-2 rounded-lg hover:bg-white/10 cursor-pointer" aria-label="Cerrar índice">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
     <nav id="drawerNav" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-1"></nav>
-    <div class="p-3.5 border-t border-white/10 text-[11px] text-slate-300 bg-black/20">
-      Atajos: <strong>← / →</strong> navegar · <strong>T</strong> temporizador · <strong>F</strong> fullscreen · <strong>M</strong> índice · <strong>Esc</strong> cerrar
+    <div class="p-3.5 border-t border-white/10 text-xs text-slate-300 bg-black/20">
+      <span class="hidden sm:inline">Atajos: <strong>← / →</strong> navegar · <strong>T</strong> temporizador · <strong>F</strong> fullscreen · <strong>M</strong> índice</span>
+      <span class="sm:hidden">Consejo: desliza <strong>← / →</strong> en pantalla para cambiar de diapositiva.</span>
     </div>
   </aside>
 
   <!-- ========================================================= -->
   <!-- MODAL: ESTADO ARCHIVOS (16) EN LA RAÍZ DE MAIN            -->
   <!-- ========================================================= -->
-  <div id="assetsModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeAssetsModal()">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div class="px-5 py-4 bg-[#0B3B66] text-white flex items-center justify-between gap-3">
-        <div>
-          <h3 class="font-extrabold text-base">Estado de Archivos en la Raíz de <code class="text-lime-300">main</code> (16)</h3>
-          <p class="text-xs text-slate-300">Rutas codificadas con <code class="text-amber-300">'./' + encodeURIComponent(nombre)</code> para GitHub Pages</p>
-        </div>
-        <button onclick="closeAssetsModal()" class="p-1.5 rounded-lg hover:bg-white/15 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
+  <div id="assetsModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4" onclick="closeAssetsModal()">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88dvh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
 
       <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs text-slate-600">¿Aún no subes los archivos a GitHub? Selecciónalos juntos desde tu PC para previsualizarlos ahora:</p>
@@ -1244,30 +1254,30 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- LIGHTBOX DE EVIDENCIAS FOTOGRÁFICAS                       -->
+  <!-- LIGHTBOX DE EVIDENCIAS FOTOGRÁFICAS (PC + SWIPE MÓVIL)    -->
   <!-- ========================================================= -->
-  <div id="lightboxModal" class="fixed inset-0 bg-slate-950/88 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <div class="px-5 py-3 bg-[#0B3B66] text-white flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
+  <div id="lightboxModal" class="fixed inset-0 bg-slate-950/88 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full max-h-[92dvh] flex flex-col bg-white rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="px-4 sm:px-5 py-3 bg-[#0B3B66] text-white flex items-center justify-between gap-2.5 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
           <span id="lbNum" class="px-2.5 py-0.5 rounded-lg bg-[#7FB800] text-[#072642] font-extrabold text-xs shrink-0">Foto 01</span>
-          <span id="lbTitle" class="font-extrabold text-sm truncate">Título</span>
-          <span id="lbCat" class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-semibold">Categoría</span>
+          <span id="lbTitle" class="font-extrabold text-xs sm:text-sm truncate">Título</span>
+          <span id="lbCat" class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-white/15 text-xs font-semibold">Categoría</span>
         </div>
-        <button onclick="closeLightbox()" class="p-1.5 rounded-lg hover:bg-white/15 cursor-pointer shrink-0">
+        <button onclick="closeLightbox()" class="p-2 rounded-lg hover:bg-white/15 cursor-pointer shrink-0" aria-label="Cerrar visor fotográfico">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="bg-slate-950 relative flex items-center justify-center min-h-[320px] max-h-[68vh]">
-        <button onclick="stepLightbox(-1)" class="absolute left-3 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white cursor-pointer z-10" title="Anterior">
+      <div id="lbTouchArea" class="bg-slate-950 relative flex items-center justify-center min-h-[240px] sm:min-h-[320px] flex-1 overflow-hidden">
+        <button onclick="stepLightbox(-1)" class="absolute left-2 sm:left-3 p-2.5 sm:p-3 rounded-full bg-black/60 hover:bg-black/90 text-white cursor-pointer z-10" title="Anterior" aria-label="Foto anterior">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <div id="lbMedia" class="flex items-center justify-center w-full h-full p-4"></div>
-        <button onclick="stepLightbox(1)" class="absolute right-3 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white cursor-pointer z-10" title="Siguiente">
+        <div id="lbMedia" class="flex items-center justify-center w-full h-full p-3 sm:p-4"></div>
+        <button onclick="stepLightbox(1)" class="absolute right-2 sm:right-3 p-2.5 sm:p-3 rounded-full bg-black/60 hover:bg-black/90 text-white cursor-pointer z-10" title="Siguiente" aria-label="Foto siguiente">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
-      <div id="lbCaption" class="p-4 sm:p-5 text-sm sm:text-base text-slate-700 bg-white leading-relaxed"></div>
+      <div id="lbCaption" class="p-3.5 sm:p-5 text-xs sm:text-base text-slate-700 bg-white leading-relaxed shrink-0 overflow-y-auto max-h-28 sm:max-h-36"></div>
     </div>
   </div>
 
@@ -1358,6 +1368,7 @@
       renderEvidenceGrid();
       probeAllRootAssets();
       updateTimerUI();
+      initTouchGestures();
 
       goToSlide(getSlideFromHash(), false);
       window.addEventListener('hashchange', () => {
@@ -1413,6 +1424,10 @@
 
       document.getElementById('topCounter').textContent = `${String(num).padStart(2, '0')} / 14`;
       document.getElementById('topTitle').textContent = slideObj.title;
+      const mobilePill = document.getElementById('mobileSlidePill');
+      if (mobilePill) {
+        mobilePill.innerHTML = `<span>${String(num).padStart(2, '0')} / 14</span><span class="text-slate-400">·</span><span class="text-[#125B9A]">Secciones ▾</span>`;
+      }
       document.getElementById('progressBar').style.width = `${(num / 14) * 100}%`;
       document.getElementById('btnPrev').disabled = (num === 1);
       document.getElementById('btnNext').disabled = (num === 14);
@@ -1444,13 +1459,75 @@
     function nextSlide() { if (currentSlide < 14) goToSlide(currentSlide + 1); }
     function prevSlide() { if (currentSlide > 1) goToSlide(currentSlide - 1); }
 
+    // Gestos táctiles (swipe) para dispositivos móviles y tabletas
+    function initTouchGestures() {
+      const attachSwipe = (el, onLeft, onRight, ignoreScrollables = false) => {
+        if (!el) return;
+        let startX = 0, startY = 0, tracking = false;
+
+        el.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          // No interferir con tablas o contenedores con scroll horizontal propio
+          if (ignoreScrollables && e.target.closest('.overflow-x-auto')) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+        }, { passive: true });
+
+        el.addEventListener('touchend', (e) => {
+          if (!tracking || !e.changedTouches.length) return;
+          tracking = false;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+            if (dx < 0) onLeft();
+            else onRight();
+          }
+        }, { passive: true });
+      };
+
+      // Swipe en el escenario principal (desactivado si hay modales abiertos)
+      attachSwipe(
+        document.getElementById('stage'),
+        () => { if (!isAnyOverlayOpen()) nextSlide(); },
+        () => { if (!isAnyOverlayOpen()) prevSlide(); },
+        true
+      );
+
+      // Swipe dentro del visor fotográfico (Lightbox)
+      attachSwipe(
+        document.getElementById('lbTouchArea'),
+        () => stepLightbox(1),
+        () => stepLightbox(-1),
+        false
+      );
+    }
+
+    function isLightboxOpen() {
+      return !document.getElementById('lightboxModal').classList.contains('hidden');
+    }
+
+    function isAnyOverlayOpen() {
+      const drawerOpen = !document.getElementById('indexDrawer').classList.contains('-translate-x-full');
+      const assetsOpen = !document.getElementById('assetsModal').classList.contains('hidden');
+      return drawerOpen || assetsOpen || isLightboxOpen();
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'Escape') { toggleDrawer(false); closeAssetsModal(); closeLightbox(); closeTimerPopover(); return; }
+
+      // Si el lightbox está abierto, las flechas navegan las fotografías
+      if (isLightboxOpen()) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+        return;
+      }
+
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
       else if (e.key === 'Home') { e.preventDefault(); goToSlide(1); }
       else if (e.key === 'End') { e.preventDefault(); goToSlide(14); }
-      else if (e.key === 'Escape') { toggleDrawer(false); closeAssetsModal(); closeLightbox(); closeTimerPopover(); }
       else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
       else if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTimer(); }
       else if (e.key === 'm' || e.key === 'M') {
@@ -1661,13 +1738,145 @@
       });
       document.getElementById('findingDetailContent').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-extrabold">Hallazgo 0${f.num}</span>
+          <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs sm:text-sm font-extrabold">Hallazgo 0${f.num}</span>
           <span class="px-3 py-1 rounded-full bg-slate-100 text-[#0B3B66] text-xs sm:text-sm font-bold">${f.norm} — Decreto 1072/2015</span>
         </div>
-        <h3 class="font-extrabold text-xl text-[#0B3B66] leading-snug">${f.title}</h3>
+        <h3 class="font-extrabold text-lg sm:text-xl text-[#0B3B66] leading-snug">${f.title}</h3>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${f.detail}</p>
       `;
       setFindingPanelMode('detail');
+      if (window.innerWidth < 1024) {
+        document.getElementById('findingRightPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function setFindingPanelMode(mode) {
+      const isChart = mode === 'chart';
+      document.getElementById('findingChartView').classList.toggle('hidden', !isChart);
+      document.getElementById('findingDetailView').classList.toggle('hidden', isChart);
+      document.getElementById('btn-fpanel-chart').className = `px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
+      document.getElementById('btn-fpanel-detail').className = `px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer ${!isChart ? 'bg-[#0B3B66] text-white' : 'text-slate-600 hover:text-[#0B3B66]'}`;
+    }
+
+    function renderLuxSvgChart() {
+      const data = [
+        { name: 'Contabilidad', val: 89, label: '89 lux', color: '#DC2626' },
+        { name: 'Víctimas', val: 108, label: '108 lux', color: '#DC2626' },
+        { name: 'Hacienda', val: 111, label: '111 lux', color: '#DC2626' },
+        { name: 'Sisbén', val: 121, label: '121 lux', color: '#EA580C' },
+        { name: 'Salud', val: 126, label: '126 lux', color: '#EA580C' },
+        { name: 'Archivo General', val: 210, label: '<250 lux', color: '#D99B00' },
+        { name: 'Jurídica', val: 210, label: '<250 lux', color: '#D99B00' },
+        { name: 'Obras Públicas', val: 210, label: '<250 lux', color: '#D99B00' },
+        { name: 'Planeación', val: 210, label: '<250 lux', color: '#D99B00' },
+        { name: 'Talento Humano', val: 318, label: '318 lux ✓', color: '#15803D' }
+      ];
+      const W = 580, H = 310, left = 132, right = 82, maxVal = 350, rowH = 27;
+      const chartW = W - left - right;
+      const x300 = left + (300 / maxVal) * chartW;
+
+      const bars = data.map((d, i) => {
+        const y = 26 + i * rowH;
+        const bw = (d.val / maxVal) * chartW;
+        return `
+          <g>
+            <text x="${left - 10}" y="${y + 15}" text-anchor="end" font-size="13" font-weight="700" fill="#1E293B">${d.name}</text>
+            <rect x="${left}" y="${y + 3}" width="${chartW}" height="16" rx="4" fill="#F1F5F9" />
+            <rect x="${left}" y="${y + 3}" width="${bw}" height="16" rx="4" fill="${d.color}"><title>${d.name}: ${d.label}</title></rect>
+            <text x="${left + bw + 8}" y="${y + 15}" font-size="12.5" font-weight="800" fill="${d.color}">${d.label}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('luxSvgContainer').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[320px]">
+          ${bars}
+          <line x1="${x300}" y1="18" x2="${x300}" y2="${H - 10}" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4" />
+          <text x="${x300}" y="13" text-anchor="middle" font-size="12.5" font-weight="800" fill="#DC2626">Mínimo Legal: 300 lux</text>
+        </svg>
+      `;
+
+      // Versión móvil nativa de alta legibilidad con línea de referencia en 300 lux
+      const pct300 = (300 / maxVal) * 100;
+      const mobileEl = document.getElementById('luxMobileContainer');
+      if (mobileEl) {
+        mobileEl.innerHTML = data.map(d => {
+          const pct = Math.min(100, (d.val / maxVal) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-800">${d.name}</span>
+                <span class="font-extrabold" style="color:${d.color}">${d.label}</span>
+              </div>
+              <div class="relative h-2.5 w-full rounded-full bg-slate-100 overflow-visible">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${d.color};"></div>
+                <div class="absolute top-[-3px] bottom-[-3px] w-0.5 bg-red-600/80" style="left:${pct300}%;" title="Mínimo 300 lux"></div>
+              </div>
+            </div>
+          `;
+        }).join('') + `
+          <p class="text-[11px] font-bold text-red-600 text-right pt-1">Línea roja vertical = Mínimo legal (300 lux)</p>
+        `;
+      }
+    }
+
+    // =========================================================
+    // 6. SLIDE 07: PLAN DE ACCIÓN + GRÁFICO PRESUPUESTAL SVG
+    // =========================================================
+    function filterPlan(cat) {
+      currentPlanFilter = cat;
+      document.querySelectorAll('.pfilt-btn').forEach(b => {
+        const act = b.id === `pfilt-${cat}`;
+        b.classList.toggle('bg-[#0B3B66]', act);
+        b.classList.toggle('text-white', act);
+        b.classList.toggle('bg-white', !act);
+        b.classList.toggle('text-slate-600', !act);
+      });
+      renderPlanTable();
+    }
+
+    function renderPlanTable() {
+      const rows = currentPlanFilter === 'all' ? PLAN_ROWS : PLAN_ROWS.filter(r => r.cat === currentPlanFilter);
+
+      // Tabla para PC / proyector
+      document.getElementById('planTableBody').innerHTML = rows.map(r => `
+        <tr class="${r.highlight ? 'bg-emerald-50/40 hover:bg-emerald-50/70' : 'hover:bg-slate-50'}">
+          <td class="p-3.5 align-top font-bold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'}">${r.falencia}</td>
+          <td class="p-3.5 align-top">${r.actividad}</td>
+          <td class="p-3.5 align-top">${r.tecnico}</td>
+          <td class="p-3.5 align-top">${r.humano}</td>
+          <td class="p-3.5 align-top text-right font-extrabold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'} whitespace-nowrap">${r.valor}<div class="text-xs font-semibold text-slate-500">${r.pct}</div></td>
+        </tr>
+      `).join('');
+
+      // Tarjetas estructuradas para móvil y tablet (cero scroll horizontal)
+      const cardsEl = document.getElementById('planCardsContainer');
+      if (cardsEl) {
+        cardsEl.innerHTML = rows.map(r => `
+          <article class="bg-white rounded-2xl border ${r.highlight ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-sm p-4 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2 border-b border-slate-100">
+              <h3 class="text-sm font-extrabold ${r.highlight ? 'text-[#15803D]' : 'text-[#0B3B66]'} leading-snug flex-1 min-w-[200px]">${r.falencia}</h3>
+              <span class="px-2.5 py-1 rounded-xl ${r.highlight ? 'bg-emerald-100 text-[#15803D]' : 'bg-[#0B3B66]/10 text-[#0B3B66]'} font-extrabold text-xs whitespace-nowrap">
+                ${r.valor} · ${r.pct}
+              </span>
+            </div>
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Actividad Propuesta</p>
+              <p class="text-sm text-slate-700 leading-snug mt-0.5">${r.actividad}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <p class="text-[11px] font-extrabold uppercase text-[#0B3B66]">Recurso Técnico</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">${r.tecnico}</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <p class="text-[11px] font-extrabold uppercase text-[#15803D]">Recurso Humano</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">${r.humano}</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
     }
 
     function setFindingPanelMode(mode) {
@@ -1775,12 +1984,12 @@
       `;
 
       document.getElementById('budgetLegendContainer').innerHTML = items.map(it => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${it.color}"></span>
-            <span class="font-semibold text-slate-700 truncate">${it.label}</span>
+        <div class="flex items-start sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm">
+          <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 mt-0.5 sm:mt-0" style="background:${it.color}"></span>
+            <span class="font-semibold text-slate-700 leading-snug">${it.label}</span>
           </div>
-          <span class="font-extrabold text-[#0B3B66] whitespace-nowrap">$${it.val.toFixed(1)}M (${it.pct}%)</span>
+          <span class="font-extrabold text-[#0B3B66] whitespace-nowrap shrink-0">$${it.val.toFixed(1)}M (${it.pct}%)</span>
         </div>
       `).join('');
     }
@@ -1819,9 +2028,9 @@
               }
               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#0B3B66]/90 text-white text-xs font-extrabold">Foto ${pad}</span>
             </div>
-            <div class="p-3 flex-1">
-              <p class="text-sm font-extrabold text-[#0B3B66] leading-snug">${ev.title}</p>
-              <p class="text-xs font-medium text-slate-500 mt-1">${ev.cat}</p>
+            <div class="p-2.5 sm:p-3 flex-1">
+              <p class="text-xs sm:text-sm font-extrabold text-[#0B3B66] leading-snug">${ev.title}</p>
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-1">${ev.cat}</p>
             </div>
           </div>
         `;
@@ -1890,6 +2099,7 @@
       const displayBtn = document.getElementById('timerDisplayBtn');
       const playBtn = document.getElementById('timerPlayBtn');
       const plus5Btn = document.getElementById('timerPlus5Btn');
+      const popoverPlus5Btn = document.getElementById('popoverPlus5Btn');
       const widget = document.getElementById('timerWidget');
       const stateBadge = document.getElementById('timerStateBadge');
 
@@ -1899,8 +2109,8 @@
       document.getElementById('timerTotalText').textContent = formatMMSS(totalAllocatedSeconds);
 
       // Estado visual del reloj según tiempo restante / hito 10 min
-      widget.className = 'relative flex items-center gap-1 px-2 py-1 rounded-xl border transition ';
-      displayBtn.className = 'px-2 py-0.5 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm hover:bg-white transition cursor-pointer ';
+      widget.className = 'relative flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl border transition ';
+      displayBtn.className = 'px-1.5 sm:px-2 py-1 rounded-lg font-mono tabular-nums font-extrabold text-xs sm:text-sm hover:bg-white transition cursor-pointer ';
 
       if (remainingSeconds <= 120) {
         widget.className += 'border-red-300 bg-red-50';
@@ -1917,15 +2127,27 @@
       if (elapsedSeconds >= 600) {
         plus5Btn.disabled = false;
         plus5Btn.title = 'Agregar 5 minutos adicionales (+5:00)';
-        plus5Btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-amber-400 bg-amber-500 hover:bg-amber-600 text-white cursor-pointer transition pulse-amber';
+        plus5Btn.className = 'inline-flex items-center px-2 py-1 rounded-lg text-xs font-extrabold border border-amber-400 bg-amber-500 hover:bg-amber-600 text-white cursor-pointer transition pulse-amber';
+
+        if (popoverPlus5Btn) {
+          popoverPlus5Btn.disabled = false;
+          popoverPlus5Btn.textContent = 'Agregar +5 min ahora';
+          popoverPlus5Btn.className = 'w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs cursor-pointer transition';
+        }
       } else {
         plus5Btn.disabled = true;
         plus5Btn.title = 'Disponible al cumplirse los 10 minutos transcurridos';
-        plus5Btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition';
+        plus5Btn.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-xs font-extrabold border border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed transition';
+
+        if (popoverPlus5Btn) {
+          popoverPlus5Btn.disabled = true;
+          popoverPlus5Btn.textContent = 'Agregar +5 min (al min 10)';
+          popoverPlus5Btn.className = 'w-full py-2 px-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-extrabold text-xs cursor-not-allowed transition';
+        }
       }
 
       stateBadge.textContent = remainingSeconds === 0 ? 'Finalizado' : timerRunning ? 'En curso' : 'En pausa';
-      stateBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${
+      stateBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${
         remainingSeconds === 0 ? 'bg-red-100 text-red-700' : timerRunning ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
       }`;
     }
